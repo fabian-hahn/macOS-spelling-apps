@@ -51,46 +51,47 @@ int main(int argc, const char *argv[]) {
         NSString *bgDst = [bgDir stringByAppendingPathComponent:@"wood.png"];
         [fm copyItemAtPath:woodSrc toPath:bgDst error:NULL];
 
-        /* 3. Create 42 red glass tile files:
-         *    Top row:       D A S B U R O . C O M  (11 tiles, centered)
+        /* 3. Create 41 red glass tile files:
+         *    Top row:       D A S B U R O . C O M  (11 tiles, centered; DASBURO tagged with 7 Finder colors)
          *    Underneath:    2 0 2 7                (4 tiles, centered)
+         *    (generous wood space between top banner and keyboard)
          *    Keyboard rows: Q W E R T Y U I O P    (10 tiles)
          *                   A S D F G H J K L      (9 tiles, staggered)
-         *                   [Shift App] Z X C V B N M .  (Shift at x=120, Z..M+. at 204..736)
+         *                   [Shift App] Z X C V B N M  (Shift at x=129, Z..M at 207..675)
          */
         NSMutableArray *placements = [NSMutableArray array];
-        const int W = 940;
-        const int H = 572;
-        const int stepX = 76;
+        const int W = 960;
+        const int H = 664;
+        const int stepX = 78;
 
         NSArray *brandExts = @[@"_D", @"_A", @"_S", @"_B", @"_U", @"_R", @"_O", @"_-", @"_C", @"_O", @"_M"];
-        int brandStartX = (W - ((int)[brandExts count] - 1) * stepX) / 2; /* 90..850 */
+        int brandStartX = (W - ((int)[brandExts count] - 1) * stepX) / 2; /* 90..870 */
         for (NSUInteger i = 0; i < [brandExts count]; i++) {
-            [placements addObject:@[brandExts[i], @(brandStartX + (int)i * stepX), @(84)]];
+            [placements addObject:@[brandExts[i], @(brandStartX + (int)i * stepX), @(86)]];
         }
 
         NSArray *yearExts = @[@"_2", @"_0", @"_2", @"_7"];
-        int yearStartX = (W - ((int)[yearExts count] - 1) * stepX) / 2; /* 356..584 */
+        int yearStartX = (W - ((int)[yearExts count] - 1) * stepX) / 2; /* 363..597 */
         for (NSUInteger i = 0; i < [yearExts count]; i++) {
-            [placements addObject:@[yearExts[i], @(yearStartX + (int)i * stepX), @(172)]];
+            [placements addObject:@[yearExts[i], @(yearStartX + (int)i * stepX), @(176)]];
         }
 
         NSArray *row1 = @[@"_Q",@"_W",@"_E",@"_R",@"_T",@"_Y",@"_U",@"_I",@"_O",@"_P"];
-        int r1StartX = (W - ((int)[row1 count] - 1) * stepX) / 2; /* 128..812 */
+        int r1StartX = (W - ((int)[row1 count] - 1) * stepX) / 2; /* 129..831 */
         for (NSUInteger c = 0; c < [row1 count]; c++) {
-            [placements addObject:@[row1[c], @(r1StartX + (int)c * stepX), @(296)]];
+            [placements addObject:@[row1[c], @(r1StartX + (int)c * stepX), @(388)]];
         }
 
         NSArray *row2 = @[@"_A",@"_S",@"_D",@"_F",@"_G",@"_H",@"_J",@"_K",@"_L"];
-        int r2StartX = r1StartX + (stepX / 2); /* 166..774 */
+        int r2StartX = r1StartX + (stepX / 2); /* 168..792 */
         for (NSUInteger c = 0; c < [row2 count]; c++) {
-            [placements addObject:@[row2[c], @(r2StartX + (int)c * stepX), @(384)]];
+            [placements addObject:@[row2[c], @(r2StartX + (int)c * stepX), @(476)]];
         }
 
-        NSArray *row3 = @[@"_Z",@"_X",@"_C",@"_V",@"_B",@"_N",@"_M",@"_-"];
-        int r3StartX = r1StartX + stepX; /* 204..736 (Shift key sits left of Z at x=120) */
+        NSArray *row3 = @[@"_Z",@"_X",@"_C",@"_V",@"_B",@"_N",@"_M"];
+        int r3StartX = r1StartX + stepX; /* 207..675 (Shift key sits left of Z at x=129) */
         for (NSUInteger c = 0; c < [row3 count]; c++) {
-            [placements addObject:@[row3[c], @(r3StartX + (int)c * stepX), @(472)]];
+            [placements addObject:@[row3[c], @(r3StartX + (int)c * stepX), @(564)]];
         }
 
         NSMutableString *coordList = [NSMutableString stringWithString:@"{"];
@@ -128,7 +129,7 @@ int main(int argc, const char *argv[]) {
             @"  set bounds of w to {160, 120, %d, %d}\n"
             @"  set opts to icon view options of w\n"
             @"  set arrangement of opts to not arranged\n"
-            @"  set icon size of opts to 64\n"
+            @"  set icon size of opts to 78\n"
             @"  set text size of opts to 10\n"
             @"  set shows item info of opts to false\n"
             @"  set background picture of opts to bgAlias\n"
@@ -138,11 +139,19 @@ int main(int argc, const char *argv[]) {
             @"    set s to (nm as text)\n"
             @"    try\n"
             @"      if s starts with \"Document Letters\" then\n"
-            @"        set position of item s of volAlias to {120, 472}\n"
+            @"        set position of item s of volAlias to {129, 564}\n"
             @"      else\n"
             @"        set idx to (length of s) - 3\n"
             @"        if idx ≥ 1 and idx ≤ (count of coords) then\n"
             @"          set position of item s of volAlias to item idx of coords\n"
+            @"          -- Apply distinct Finder color tags to DASBURO letters (idx 1..7)\n"
+            @"          if idx = 1 then set label index of item s of volAlias to 2\n"
+            @"          if idx = 2 then set label index of item s of volAlias to 1\n"
+            @"          if idx = 3 then set label index of item s of volAlias to 3\n"
+            @"          if idx = 4 then set label index of item s of volAlias to 6\n"
+            @"          if idx = 5 then set label index of item s of volAlias to 4\n"
+            @"          if idx = 6 then set label index of item s of volAlias to 5\n"
+            @"          if idx = 7 then set label index of item s of volAlias to 7\n"
             @"        end if\n"
             @"      end if\n"
             @"    end try\n"

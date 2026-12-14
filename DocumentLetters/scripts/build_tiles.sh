@@ -22,7 +22,41 @@ if [ -f "$WORK_DIR/actool/Assets.car" ]; then
     cp "$WORK_DIR/actool/Assets.car" "$APP_RES/Assets.car"
 fi
 
-# 2. Helper to build multi-size .icns from a 512x512 PNG
+# 2. Compile tiny helper to frame document tile PNGs to macOS's exact 412x412@(50,50)
+#    app-icon grid inside 512x512 so letter tiles match Document Letters.app pixel-for-pixel!
+PAD_HELPER="$WORK_DIR/pad_tile"
+cat > "$WORK_DIR/pad_tile.m" <<'EOF'
+#import <Cocoa/Cocoa.h>
+int main(int argc, const char *argv[]) {
+    @autoreleasepool {
+        if (argc < 3) return 1;
+        NSImage *src = [[NSImage alloc] initWithContentsOfFile:[NSString stringWithUTF8String:argv[1]]];
+        if (!src) return 1;
+        NSBitmapImageRep *rep = [[NSBitmapImageRep alloc]
+            initWithBitmapDataPlanes:NULL pixelsWide:512 pixelsHigh:512
+            bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO
+            colorSpaceName:NSCalibratedRGBColorSpace bytesPerRow:0 bitsPerPixel:0];
+        [NSGraphicsContext saveGraphicsState];
+        NSGraphicsContext *ctx = [NSGraphicsContext graphicsContextWithBitmapImageRep:rep];
+        [NSGraphicsContext setCurrentContext:ctx];
+        [ctx setImageInterpolation:NSImageInterpolationHigh];
+        NSShadow *sh = [[NSShadow alloc] init];
+        [sh setShadowColor:[NSColor colorWithCalibratedWhite:0.0 alpha:0.28]];
+        [sh setShadowOffset:NSMakeSize(0.0, -4.0)];
+        [sh setShadowBlurRadius:7.0];
+        [sh set];
+        [src drawInRect:NSMakeRect(50.0, 50.0, 412.0, 412.0)
+               fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1.0];
+        [NSGraphicsContext restoreGraphicsState];
+        [[rep representationUsingType:NSBitmapImageFileTypePNG properties:@{}]
+            writeToFile:[NSString stringWithUTF8String:argv[2]] atomically:YES];
+    }
+    return 0;
+}
+EOF
+clang -fobjc-arc -O2 "$WORK_DIR/pad_tile.m" -o "$PAD_HELPER" -framework Cocoa
+
+# 3. Helper to build multi-size .icns from a 512x512 PNG
 make_icns_from_512() {
     SRC_PNG="$1"
     OUT_ICNS="$2"
@@ -44,26 +78,35 @@ make_icns_from_512() {
     iconutil -c icns "$SET" -o "$OUT_ICNS"
 }
 
-# 3. Render AppIcon.icon + all 37 single-layer shiny red glass tiles via ictool into .icns
-render_one_tile() {
+# 4. Render AppIcon.icon (full-bleed; macOS applies its own 412x412@(50,50) app grid)
+#    and all 37 Tile*.icon (framed to 412x412@(50,50) so they match AppIcon exactly!)
+render_one_icon() {
     ICON_BUNDLE="$1"
+    PAD_TO_APP_GRID="$2"
     BASE="$(basename "$ICON_BUNDLE" .icon)"
     TMP_PNG="$WORK_DIR/iconsets/${BASE}_512.png"
+    FINAL_PNG="$WORK_DIR/iconsets/${BASE}_final.png"
 
     "$ICTOOL" "$ICON_BUNDLE" \
         --export-image --output-file "$TMP_PNG" \
         --platform macOS --rendition Default --width 256 --height 256 --scale 2 >/dev/null
 
-    make_icns_from_512 "$TMP_PNG" "$APP_RES/${BASE}.icns"
-    rm -f "$TMP_PNG"
+    if [ "$PAD_TO_APP_GRID" = "1" ]; then
+        "$PAD_HELPER" "$TMP_PNG" "$FINAL_PNG"
+        make_icns_from_512 "$FINAL_PNG" "$APP_RES/${BASE}.icns"
+        rm -f "$TMP_PNG" "$FINAL_PNG"
+    else
+        make_icns_from_512 "$TMP_PNG" "$APP_RES/${BASE}.icns"
+        rm -f "$TMP_PNG"
+    fi
 }
 
-render_one_tile "$RES_SRC/AppIcon.icon"
+render_one_icon "$RES_SRC/AppIcon.icon" 0
 
 PIDS=""
 COUNT=0
 for b in "$RES_SRC"/Tile*.icon; do
-    render_one_tile "$b" &
+    render_one_icon "$b" 1 &
     PIDS="$PIDS $!"
     COUNT=$((COUNT + 1))
     if [ $((COUNT % 6)) -eq 0 ]; then
