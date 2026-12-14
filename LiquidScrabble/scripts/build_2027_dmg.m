@@ -28,8 +28,8 @@ int main(int argc, const char *argv[]) {
         [fm removeItemAtPath:rwDmg error:NULL];
         [fm removeItemAtPath:finalDmg error:NULL];
 
-        /* 1. Create 40 MB HFS+ read-write DMG and mount it */
-        int rc = system("hdiutil create -size 40m -fs HFS+ -volname \"LiquidScrabble 2027\" -ov /tmp/liquidscrabble_2027_rw.dmg >/dev/null");
+        /* 1. Create 120 MB HFS+ read-write DMG and mount it */
+        int rc = system("hdiutil create -size 120m -fs HFS+ -volname \"LiquidScrabble 2027\" -ov /tmp/liquidscrabble_2027_rw.dmg >/dev/null");
         if (rc != 0) { fprintf(stderr, "hdiutil create failed\n"); return 1; }
 
         rc = system("hdiutil attach -readwrite -noverify -noautoopen /tmp/liquidscrabble_2027_rw.dmg >/dev/null");
