@@ -31,7 +31,9 @@ tiles: register
 		touch "build/sample-tiles/$$c._$$c"; \
 		SetFile -a E "build/sample-tiles/$$c._$$c" 2>/dev/null || true; \
 	done
-	@echo "Created 36 sample tiles in build/sample-tiles/"
+	@touch "build/sample-tiles/dot._-"
+	@SetFile -a E "build/sample-tiles/dot._-" 2>/dev/null || true
+	@echo "Created 37 sample tiles in build/sample-tiles/"
 
 dmg: register
 	clang -fobjc-arc -O2 -Wall -Wextra scripts/build_2027_dmg.m -o build/build_2027_dmg -framework Cocoa

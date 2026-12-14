@@ -2,9 +2,10 @@
 
 /*
  * Builds DocumentLetters-2027.dmg containing:
- *   - "2 0 2 7" shiny red glass tiles centered across the top (.22, .00, .22, .77)
- *   - A..Z shiny red glass tiles in 3 centered rows along the bottom (.aa .. .zz)
- *   - "Document Letters.app" (almost invisible icon!) tucked at bottom-left
+ *   - "DASBURO.COM" shiny red glass tiles centered across the top row
+ *   - "2 0 2 7" shiny red glass tiles centered underneath
+ *   - QWERTY keyboard rows along the bottom (Q..P, A..L, Z..M + ".")
+ *   - "Document Letters.app" (Shift key icon) placed left next to Z on the bottom row
  *   - Huge uniform light wood background (.background/wood.png)
  *
  * Usage: build_2027_dmg <path/to/Document Letters.app> <path/to/light-wood-bg.png> <out.dmg>
@@ -50,33 +51,46 @@ int main(int argc, const char *argv[]) {
         NSString *bgDst = [bgDir stringByAppendingPathComponent:@"wood.png"];
         [fm copyItemAtPath:woodSrc toPath:bgDst error:NULL];
 
-        /* 3. Create 30 red glass tile files:
-         *    Top centered: 2 0 2 7 (.22, .00, .22, .77)
-         *    Bottom 3 rows: A..I (9), J..R (9), S..Z (8) (.aa .. .zz)
-         *    App icon moved to left side, bottom: (76, 445)
+        /* 3. Create 42 red glass tile files:
+         *    Top row:       D A S B U R O . C O M  (11 tiles, centered)
+         *    Underneath:    2 0 2 7                (4 tiles, centered)
+         *    Keyboard rows: Q W E R T Y U I O P    (10 tiles)
+         *                   A S D F G H J K L      (9 tiles, staggered)
+         *                   [Shift App] Z X C V B N M .  (Shift at x=120, Z..M+. at 204..736)
          */
         NSMutableArray *placements = [NSMutableArray array];
-        const int W = 920;
-        const int stepX = 80;
+        const int W = 940;
+        const int H = 572;
+        const int stepX = 76;
 
-        NSArray *topExts = @[@"_2", @"_0", @"_2", @"_7"];
-        int topStartX = (W - (3 * stepX)) / 2; /* 340, 420, 500, 580 */
-        for (NSUInteger i = 0; i < [topExts count]; i++) {
-            [placements addObject:@[topExts[i], @(topStartX + (int)i * stepX), @(96)]];
+        NSArray *brandExts = @[@"_D", @"_A", @"_S", @"_B", @"_U", @"_R", @"_O", @"_-", @"_C", @"_O", @"_M"];
+        int brandStartX = (W - ((int)[brandExts count] - 1) * stepX) / 2; /* 90..850 */
+        for (NSUInteger i = 0; i < [brandExts count]; i++) {
+            [placements addObject:@[brandExts[i], @(brandStartX + (int)i * stepX), @(84)]];
         }
 
-        NSArray *rows = @[
-            @[@"_A",@"_B",@"_C",@"_D",@"_E",@"_F",@"_G",@"_H",@"_I"],
-            @[@"_J",@"_K",@"_L",@"_M",@"_N",@"_O",@"_P",@"_Q",@"_R"],
-            @[@"_S",@"_T",@"_U",@"_V",@"_W",@"_X",@"_Y",@"_Z"]
-        ];
-        int rowYs[3] = { 265, 355, 445 };
-        for (NSUInteger r = 0; r < 3; r++) {
-            NSArray *row = rows[r];
-            int startX = (W - ((int)[row count] - 1) * stepX) / 2;
-            for (NSUInteger c = 0; c < [row count]; c++) {
-                [placements addObject:@[row[c], @(startX + (int)c * stepX), @(rowYs[r])]];
-            }
+        NSArray *yearExts = @[@"_2", @"_0", @"_2", @"_7"];
+        int yearStartX = (W - ((int)[yearExts count] - 1) * stepX) / 2; /* 356..584 */
+        for (NSUInteger i = 0; i < [yearExts count]; i++) {
+            [placements addObject:@[yearExts[i], @(yearStartX + (int)i * stepX), @(172)]];
+        }
+
+        NSArray *row1 = @[@"_Q",@"_W",@"_E",@"_R",@"_T",@"_Y",@"_U",@"_I",@"_O",@"_P"];
+        int r1StartX = (W - ((int)[row1 count] - 1) * stepX) / 2; /* 128..812 */
+        for (NSUInteger c = 0; c < [row1 count]; c++) {
+            [placements addObject:@[row1[c], @(r1StartX + (int)c * stepX), @(296)]];
+        }
+
+        NSArray *row2 = @[@"_A",@"_S",@"_D",@"_F",@"_G",@"_H",@"_J",@"_K",@"_L"];
+        int r2StartX = r1StartX + (stepX / 2); /* 166..774 */
+        for (NSUInteger c = 0; c < [row2 count]; c++) {
+            [placements addObject:@[row2[c], @(r2StartX + (int)c * stepX), @(384)]];
+        }
+
+        NSArray *row3 = @[@"_Z",@"_X",@"_C",@"_V",@"_B",@"_N",@"_M",@"_-"];
+        int r3StartX = r1StartX + stepX; /* 204..736 (Shift key sits left of Z at x=120) */
+        for (NSUInteger c = 0; c < [row3 count]; c++) {
+            [placements addObject:@[row3[c], @(r3StartX + (int)c * stepX), @(472)]];
         }
 
         NSMutableString *coordList = [NSMutableString stringWithString:@"{"];
@@ -97,9 +111,8 @@ int main(int argc, const char *argv[]) {
         [coordList appendString:@"}"];
 
         /* 4. Apply Finder .DS_Store layout:
-         *    "Document Letters.app" at left side, bottom {76, 445}
-         *    "2 0 2 7" centered at top
-         *    "A..Z" in 3 centered rows at bottom
+         *    "DASBURO.COM" centered across top, "2 0 2 7" centered underneath
+         *    QWERTY keyboard rows below, with "Document Letters.app" (Shift) at {120, 472}
          */
         NSString *appleScript = [NSString stringWithFormat:
             @"set volAlias to POSIX file \"%@\" as alias\n"
@@ -125,7 +138,7 @@ int main(int argc, const char *argv[]) {
             @"    set s to (nm as text)\n"
             @"    try\n"
             @"      if s starts with \"Document Letters\" then\n"
-            @"        set position of item s of volAlias to {76, 445}\n"
+            @"        set position of item s of volAlias to {120, 472}\n"
             @"      else\n"
             @"        set idx to (length of s) - 3\n"
             @"        if idx ≥ 1 and idx ≤ (count of coords) then\n"
@@ -141,7 +154,7 @@ int main(int argc, const char *argv[]) {
             @"  delay 0.8\n"
             @"  close front Finder window\n"
             @"end tell\n",
-            mountDir, bgDst, coordList, 160 + W, 120 + 540 + 28];
+            mountDir, bgDst, coordList, 160 + W, 120 + H + 28];
 
         NSString *scptFile = @"/tmp/style_dl_2027_dmg.applescript";
         [appleScript writeToFile:scptFile atomically:YES encoding:NSUTF8StringEncoding error:NULL];
@@ -162,7 +175,7 @@ int main(int argc, const char *argv[]) {
         [fm removeItemAtPath:rwDmg error:NULL];
         if (rc != 0) { fprintf(stderr, "hdiutil convert failed\n"); return 1; }
 
-        printf("Created %s (Document Letters.app bottom-left + 2027 + A-Z on light wood)\n", [finalDmg UTF8String]);
+        printf("Created %s (DASBURO.COM + 2027 + QWERTY keyboard + Shift app on light wood)\n", [finalDmg UTF8String]);
     }
     return 0;
 }

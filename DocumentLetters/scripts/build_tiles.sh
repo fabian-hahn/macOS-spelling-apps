@@ -8,12 +8,13 @@ APP_RES="$3"
 ICTOOL="/Applications/Xcode.app/Contents/Applications/Icon Composer.app/Contents/Executables/ictool"
 mkdir -p "$WORK_DIR/actool" "$WORK_DIR/iconsets" "$APP_RES"
 
-# 1. Compile all 36 Tile*.icon bundles into Assets.car (omit AppIcon from Assets.car so Finder
-#    uses our truly transparent GhostAppIcon AppIcon.icns without adding an opaque Liquid Glass squircle!)
+# 1. Compile AppIcon.icon + all 37 Tile*.icon bundles into Assets.car
 xcrun actool \
+    "$RES_SRC/AppIcon.icon" \
     "$RES_SRC"/Tile*.icon \
     --compile "$WORK_DIR/actool" \
     --output-partial-info-plist "$WORK_DIR/actool/partial-info.plist" \
+    --app-icon AppIcon \
     --platform macosx \
     --minimum-deployment-target 11.0 >/dev/null
 
@@ -21,7 +22,7 @@ if [ -f "$WORK_DIR/actool/Assets.car" ]; then
     cp "$WORK_DIR/actool/Assets.car" "$APP_RES/Assets.car"
 fi
 
-# 2. Build the almost-invisible transparent AppIcon.icns directly from GhostAppIcon512.png
+# 2. Helper to build multi-size .icns from a 512x512 PNG
 make_icns_from_512() {
     SRC_PNG="$1"
     OUT_ICNS="$2"
@@ -43,9 +44,7 @@ make_icns_from_512() {
     iconutil -c icns "$SET" -o "$OUT_ICNS"
 }
 
-make_icns_from_512 "$RES_SRC/GhostAppIcon512.png" "$APP_RES/AppIcon.icns"
-
-# 3. Render all 36 single-layer shiny red glass tiles via ictool into Tile*.icns
+# 3. Render AppIcon.icon + all 37 single-layer shiny red glass tiles via ictool into .icns
 render_one_tile() {
     ICON_BUNDLE="$1"
     BASE="$(basename "$ICON_BUNDLE" .icon)"
@@ -58,6 +57,8 @@ render_one_tile() {
     make_icns_from_512 "$TMP_PNG" "$APP_RES/${BASE}.icns"
     rm -f "$TMP_PNG"
 }
+
+render_one_tile "$RES_SRC/AppIcon.icon"
 
 PIDS=""
 COUNT=0
@@ -72,4 +73,4 @@ for b in "$RES_SRC"/Tile*.icon; do
 done
 for p in $PIDS; do wait "$p"; done
 
-echo "Compiled Assets.car + transparent AppIcon.icns + 36 shiny red glass Tile*.icns into $APP_RES"
+echo "Compiled Assets.car + Shift-key AppIcon.icns + 37 shiny red glass Tile*.icns into $APP_RES"

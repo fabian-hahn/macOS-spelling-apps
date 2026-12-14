@@ -1,8 +1,8 @@
 /*
  * Generates assets for "Document Letters.app":
- *   - 36 single-layer shiny ruby-red glass .icon bundles (TileA..Z + Tile0..9)
+ *   - 37 single-layer shiny ruby-red glass .icon bundles (TileA..Z, Tile0..9, TileDot)
  *     using Apple's real SF Pro Bold system font outlined via CoreText.
- *   - 1 almost-invisible transparent glass AppIcon.icon + AppIcon.icns.
+ *   - 1 single-layer shiny ruby-red glass Shift-key AppIcon.icon.
  *   - 1 huge 3400x2200 uniform seamless light wood tabletop image (light-wood-bg.png).
  */
 #import <Cocoa/Cocoa.h>
@@ -116,43 +116,70 @@ static NSString *singleLayerRedGlassSVG(NSString *ch) {
             glyphPath, glyphPath];
 }
 
-/* Almost-invisible ultra-faint transparent glass app icon SVG. */
-static NSString *almostInvisibleAppIconSVG(void) {
+/* Single shiny ruby-red block of glass containing a bold baseline period "." for "._-". */
+static NSString *singleLayerRedGlassDotSVG(void) {
     return
     @"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\n"
     @"  <defs>\n"
-    @"    <linearGradient id=\"ghostRim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n"
-    @"      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.14\"/>\n"
-    @"      <stop offset=\"50%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.04\"/>\n"
-    @"      <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.08\"/>\n"
+    @"    <linearGradient id=\"rubyBody\" x1=\"0.15\" y1=\"0\" x2=\"0.85\" y2=\"1\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#FF4B5C\"/>\n"
+    @"      <stop offset=\"42%\" stop-color=\"#E01432\"/>\n"
+    @"      <stop offset=\"100%\" stop-color=\"#8E061B\"/>\n"
     @"    </linearGradient>\n"
+    @"    <linearGradient id=\"topGloss\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.62\"/>\n"
+    @"      <stop offset=\"48%\" stop-color=\"#FFD6DC\" stop-opacity=\"0.16\"/>\n"
+    @"      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.0\"/>\n"
+    @"    </linearGradient>\n"
+    @"    <linearGradient id=\"glassRim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.85\"/>\n"
+    @"      <stop offset=\"45%\" stop-color=\"#FF8FA0\" stop-opacity=\"0.28\"/>\n"
+    @"      <stop offset=\"100%\" stop-color=\"#4A020C\" stop-opacity=\"0.75\"/>\n"
+    @"    </linearGradient>\n"
+    @"    <radialGradient id=\"innerGlow\" cx=\"0.5\" cy=\"0.88\" r=\"0.65\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#FF6B7A\" stop-opacity=\"0.48\"/>\n"
+    @"      <stop offset=\"100%\" stop-color=\"#FF6B7A\" stop-opacity=\"0.0\"/>\n"
+    @"    </radialGradient>\n"
     @"  </defs>\n"
-    @"  <rect x=\"48\" y=\"48\" width=\"928\" height=\"928\" rx=\"205\" ry=\"205\" fill=\"#FFFFFF\" fill-opacity=\"0.03\" stroke=\"url(#ghostRim)\" stroke-width=\"8\"/>\n"
+    @"  <rect x=\"18\" y=\"18\" width=\"988\" height=\"988\" rx=\"216\" ry=\"216\" fill=\"url(#rubyBody)\" stroke=\"url(#glassRim)\" stroke-width=\"16\"/>\n"
+    @"  <rect x=\"34\" y=\"34\" width=\"956\" height=\"956\" rx=\"200\" ry=\"200\" fill=\"url(#innerGlow)\"/>\n"
+    @"  <path d=\"M 218 46 L 806 46 C 905 46 978 119 978 218 L 978 395 C 805 470 219 470 46 395 L 46 218 C 46 119 119 46 218 46 Z\" fill=\"url(#topGloss)\"/>\n"
+    @"  <circle cx=\"512\" cy=\"658\" r=\"82\" fill=\"#5C0310\" fill-opacity=\"0.38\" transform=\"translate(0,12)\"/>\n"
+    @"  <circle cx=\"512\" cy=\"658\" r=\"82\" fill=\"#FFFFFF\" fill-opacity=\"0.96\"/>\n"
     @"</svg>\n";
 }
 
-/* Also renders an almost-invisible PNG directly for AppIcon.icns so there is zero opaque background! */
-static void writeAlmostInvisibleAppPNG(NSString *outPath) {
-    NSBitmapImageRep *rep = [[NSBitmapImageRep alloc]
-                             initWithBitmapDataPlanes:NULL pixelsWide:512 pixelsHigh:512
-                             bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO
-                             colorSpaceName:NSCalibratedRGBColorSpace bytesPerRow:0 bitsPerPixel:0];
-    [NSGraphicsContext saveGraphicsState];
-    NSGraphicsContext *ctx = [NSGraphicsContext graphicsContextWithBitmapImageRep:rep];
-    [NSGraphicsContext setCurrentContext:ctx];
-    [ctx setShouldAntialias:YES];
-    [[NSColor clearColor] set];
-    NSRectFill(NSMakeRect(0, 0, 512, 512));
-
-    NSBezierPath *sq = [NSBezierPath bezierPathWithRoundedRect:NSMakeRect(28, 28, 456, 456) xRadius:102 yRadius:102];
-    [[NSColor colorWithCalibratedWhite:1.0 alpha:0.035] setFill];
-    [sq fill];
-    [[NSColor colorWithCalibratedWhite:1.0 alpha:0.12] setStroke];
-    [sq setLineWidth:3.0];
-    [sq stroke];
-
-    [NSGraphicsContext restoreGraphicsState];
-    [[rep representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:outPath atomically:YES];
+/* Single shiny ruby-red block of glass containing a crisp macOS Shift key arrow (⇧). */
+static NSString *shiftKeyAppIconSVG(void) {
+    return
+    @"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\n"
+    @"  <defs>\n"
+    @"    <linearGradient id=\"rubyBody\" x1=\"0.15\" y1=\"0\" x2=\"0.85\" y2=\"1\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#FF4B5C\"/>\n"
+    @"      <stop offset=\"42%\" stop-color=\"#E01432\"/>\n"
+    @"      <stop offset=\"100%\" stop-color=\"#8E061B\"/>\n"
+    @"    </linearGradient>\n"
+    @"    <linearGradient id=\"topGloss\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.62\"/>\n"
+    @"      <stop offset=\"48%\" stop-color=\"#FFD6DC\" stop-opacity=\"0.16\"/>\n"
+    @"      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.0\"/>\n"
+    @"    </linearGradient>\n"
+    @"    <linearGradient id=\"glassRim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.85\"/>\n"
+    @"      <stop offset=\"45%\" stop-color=\"#FF8FA0\" stop-opacity=\"0.28\"/>\n"
+    @"      <stop offset=\"100%\" stop-color=\"#4A020C\" stop-opacity=\"0.75\"/>\n"
+    @"    </linearGradient>\n"
+    @"    <radialGradient id=\"innerGlow\" cx=\"0.5\" cy=\"0.88\" r=\"0.65\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#FF6B7A\" stop-opacity=\"0.48\"/>\n"
+    @"      <stop offset=\"100%\" stop-color=\"#FF6B7A\" stop-opacity=\"0.0\"/>\n"
+    @"    </radialGradient>\n"
+    @"  </defs>\n"
+    @"  <rect x=\"18\" y=\"18\" width=\"988\" height=\"988\" rx=\"216\" ry=\"216\" fill=\"url(#rubyBody)\" stroke=\"url(#glassRim)\" stroke-width=\"16\"/>\n"
+    @"  <rect x=\"34\" y=\"34\" width=\"956\" height=\"956\" rx=\"200\" ry=\"200\" fill=\"url(#innerGlow)\"/>\n"
+    @"  <path d=\"M 218 46 L 806 46 C 905 46 978 119 978 218 L 978 395 C 805 470 219 470 46 395 L 46 218 C 46 119 119 46 218 46 Z\" fill=\"url(#topGloss)\"/>\n"
+    @"  <path d=\"M 512 246 L 764 520 L 620 520 L 620 770 L 404 770 L 404 520 L 260 520 Z\" fill=\"none\" stroke=\"#5C0310\" stroke-opacity=\"0.38\" stroke-width=\"62\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"translate(0,12)\"/>\n"
+    @"  <path d=\"M 512 246 L 764 520 L 620 520 L 620 770 L 404 770 L 404 520 L 260 520 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.96\" stroke-width=\"62\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n"
+    @"</svg>\n";
 }
 
 /* Generates a huge 3400x2200 uniform seamless LIGHT birch/maple wood background PNG. */
@@ -235,32 +262,14 @@ static void writeSingleLayerTileIconBundle(NSString *bundleDir, NSString *svgFil
     [jsonData writeToFile:[bundleDir stringByAppendingPathComponent:@"icon.json"] atomically:YES];
 }
 
-static void writeAlmostInvisibleAppIconBundle(NSString *bundleDir) {
+static void writeShiftAppIconBundle(NSString *bundleDir) {
     NSFileManager *fm = [NSFileManager defaultManager];
+    [fm removeItemAtPath:bundleDir error:NULL];
     NSString *assetsDir = [bundleDir stringByAppendingPathComponent:@"Assets"];
     [fm createDirectoryAtPath:assetsDir withIntermediateDirectories:YES attributes:nil error:NULL];
-    [almostInvisibleAppIconSVG() writeToFile:[assetsDir stringByAppendingPathComponent:@"GhostGlass.svg"]
-                                  atomically:YES encoding:NSUTF8StringEncoding error:NULL];
-
-    NSDictionary *iconJSON = @{
-        @"fill": @{
-            @"solid": @"display-p3:1.000,1.000,1.000,0.020"
-        },
-        @"groups": @[
-            @{
-                @"name": @"GhostGlass",
-                @"translucency": @{ @"enabled": @YES, @"value": @0.95 },
-                @"layers": @[
-                    @{ @"image-name": @"GhostGlass.svg", @"name": @"GhostGlass", @"glass": @YES }
-                ]
-            }
-        ],
-        @"supported-platforms": @{
-            @"squares": @"shared"
-        }
-    };
-    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:iconJSON options:NSJSONWritingPrettyPrinted error:NULL];
-    [jsonData writeToFile:[bundleDir stringByAppendingPathComponent:@"icon.json"] atomically:YES];
+    [shiftKeyAppIconSVG() writeToFile:[assetsDir stringByAppendingPathComponent:@"ShiftKey.svg"]
+                           atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+    writeSingleLayerTileIconBundle(bundleDir, @"ShiftKey.svg", @"ShiftKey");
 }
 
 int main(int argc, const char *argv[]) {
@@ -295,14 +304,24 @@ int main(int argc, const char *argv[]) {
             writeSingleLayerTileIconBundle(bundleDir, svgFile, [NSString stringWithFormat:@"RedGlass%@", ch]);
         }
 
-        /* Almost-invisible transparent AppIcon */
-        writeAlmostInvisibleAppIconBundle([resDir stringByAppendingPathComponent:@"AppIcon.icon"]);
-        writeAlmostInvisibleAppPNG([resDir stringByAppendingPathComponent:@"GhostAppIcon512.png"]);
+        /* 1 period "." tile for extension "._-" */
+        {
+            NSString *bundleDir = [resDir stringByAppendingPathComponent:@"TileDot.icon"];
+            NSString *assetsDir = [bundleDir stringByAppendingPathComponent:@"Assets"];
+            [fm createDirectoryAtPath:assetsDir withIntermediateDirectories:YES attributes:nil error:NULL];
+            [singleLayerRedGlassDotSVG() writeToFile:[assetsDir stringByAppendingPathComponent:@"RedGlassDot.svg"]
+                                          atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+            writeSingleLayerTileIconBundle(bundleDir, @"RedGlassDot.svg", @"RedGlassDot");
+        }
+
+        /* Shiny ruby-red glass Shift-key AppIcon */
+        writeShiftAppIconBundle([resDir stringByAppendingPathComponent:@"AppIcon.icon"]);
+        [fm removeItemAtPath:[resDir stringByAppendingPathComponent:@"GhostAppIcon512.png"] error:NULL];
 
         /* Huge uniform seamless light wood tabletop */
         writeLightWoodBackground([resDir stringByAppendingPathComponent:@"light-wood-bg.png"]);
 
-        printf("Generated 36 single-layer red glass tiles + almost-invisible AppIcon + 3400x2200 light wood bg in %s\n",
+        printf("Generated 37 single-layer red glass tiles (A-Z, 0-9, .) + Shift-key AppIcon + 3400x2200 light wood bg in %s\n",
                [resDir UTF8String]);
     }
     return 0;

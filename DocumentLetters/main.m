@@ -14,14 +14,14 @@
                                           styleMask:(NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable)
                                             backing:NSBackingStoreBuffered
                                               defer:NO];
-    [_window setTitle:@"Document Letters (._A .. ._Z, ._0 .. ._9)"];
+    [_window setTitle:@"Document Letters (._A .. ._Z, ._0 .. ._9, ._-)"];
 
     NSTextField *lbl = [[NSTextField alloc] initWithFrame:NSMakeRect(20, 68, 360, 48)];
     [lbl setBezeled:NO];
     [lbl setDrawsBackground:NO];
     [lbl setEditable:NO];
     [lbl setSelectable:NO];
-    [lbl setStringValue:@"36 document types (._A through ._Z, ._0 through ._9) rendered as single-layer shiny red Liquid Glass blocks."];
+    [lbl setStringValue:@"37 document types (._A..._Z, ._0..._9, and ._- for '.') rendered as single-layer shiny red Liquid Glass blocks."];
     [[_window contentView] addSubview:lbl];
     [lbl release];
 
@@ -54,6 +54,12 @@
     for (i = 0; i < 10; i++) {
         NSString *name = [NSString stringWithFormat:@"%02d._%d", 27 + i, i];
         NSString *p = [dir stringByAppendingPathComponent:name];
+        [@"" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+        [fm setAttributes:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:NSFileExtensionHidden]
+             ofItemAtPath:p error:NULL];
+    }
+    {
+        NSString *p = [dir stringByAppendingPathComponent:@"37._-"];
         [@"" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL];
         [fm setAttributes:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:NSFileExtensionHidden]
              ofItemAtPath:p error:NULL];

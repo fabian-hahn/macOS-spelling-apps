@@ -21,9 +21,11 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
-	<string>3</string>
+	<string>4</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon.icns</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>11.0</string>
 	<key>NSHighResolutionCapable</key>
@@ -703,6 +705,24 @@
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile9.icns</string>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Document Letter Period</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>de.iconviewer.documentletters.tile.dot</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>_-</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileDot.icns</string>
 		</dict>
 	</array>
 	<key>UTExportedTypeDeclarations</key>
@@ -1416,6 +1436,25 @@
 			</dict>
 			<key>UTTypeIconFile</key>
 			<string>Tile9.icns</string>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>de.iconviewer.documentletters.tile.dot</string>
+			<key>UTTypeDescription</key>
+			<string>Document Letters Red Glass Period</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>_-</string>
+				</array>
+			</dict>
+			<key>UTTypeIconFile</key>
+			<string>TileDot.icns</string>
 		</dict>
 	</array>
 </dict>
