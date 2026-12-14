@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="inkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3D220D"/>
+      <stop offset="100%" stop-color="#1E0E04"/>
+    </linearGradient>
+  </defs>
+  <path d="M522.44 712.81 L522.44 388.29 L520.77 388.29 L418.35 457.87 L418.35 383.28 L522.16 311.19 L605.65 311.19 L605.65 712.81 Z " fill="url(#inkGrad)"/>
+</svg>

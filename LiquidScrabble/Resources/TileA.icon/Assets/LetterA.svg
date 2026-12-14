@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="inkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3D220D"/>
+      <stop offset="100%" stop-color="#1E0E04"/>
+    </linearGradient>
+  </defs>
+  <path d="M298.39 692.81 L438.67 291.19 L512.84 291.19 L512.84 369.12 L487.23 369.12 L386.76 692.81 Z M373.82 595.40 L394.41 532.50 L581.72 532.50 L602.32 595.40 Z M589.24 692.81 L488.90 369.12 L488.90 291.19 L537.47 291.19 L677.61 692.81 Z " fill="url(#inkGrad)"/>
+  <path d="M812.75 858.84 L812.75 773.44 L812.31 773.44 L785.35 791.75 L785.35 772.13 L812.67 753.16 L834.65 753.16 L834.65 858.84 Z " fill="#4A2A10"/>
+</svg>

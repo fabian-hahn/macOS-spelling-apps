@@ -1,0 +1,69 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.933,0.824,0.604,1.000",
+      "display-p3:0.788,0.592,0.322,1.000"
+    ],
+    "orientation" : {
+      "start" : {
+        "x" : 0.20000000000000001,
+        "y" : 0
+      },
+      "stop" : {
+        "x" : 0.80000000000000004,
+        "y" : 1
+      }
+    }
+  },
+  "groups" : [
+    {
+      "name" : "Letter",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.55000000000000004
+      },
+      "layers" : [
+        {
+          "image-name" : "LetterK.svg",
+          "name" : "LetterK",
+          "glass" : false
+        }
+      ]
+    },
+    {
+      "layers" : [
+        {
+          "glass" : true,
+          "image-name" : "RoundedFrame.svg",
+          "name" : "RoundedFrame"
+        }
+      ],
+      "name" : "RoundedFrame",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.45000000000000001
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.45000000000000001
+      }
+    },
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "WoodTile.svg",
+          "name" : "WoodTile"
+        }
+      ],
+      "name" : "WoodBase",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.20000000000000001
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}
