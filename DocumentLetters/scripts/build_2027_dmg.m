@@ -59,16 +59,16 @@ int main(int argc, const char *argv[]) {
         const int W = 920;
         const int stepX = 80;
 
-        NSArray *topExts = @[@"22", @"00", @"22", @"77"];
+        NSArray *topExts = @[@"222", @"000", @"222", @"777"];
         int topStartX = (W - (3 * stepX)) / 2; /* 340, 420, 500, 580 */
         for (NSUInteger i = 0; i < [topExts count]; i++) {
             [placements addObject:@[topExts[i], @(topStartX + (int)i * stepX), @(96)]];
         }
 
         NSArray *rows = @[
-            @[@"aa",@"bb",@"cc",@"dd",@"ee",@"ff",@"gg",@"hh",@"ii"],
-            @[@"jj",@"kk",@"ll",@"mm",@"nn",@"oo",@"pp",@"qq",@"rr"],
-            @[@"ss",@"tt",@"uu",@"vv",@"ww",@"xx",@"yy",@"zz"]
+            @[@"aaa",@"bbb",@"ccc",@"ddd",@"eee",@"fff",@"ggg",@"hhh",@"iii"],
+            @[@"jjj",@"kkk",@"lll",@"mmm",@"nnn",@"ooo",@"ppp",@"qqq",@"rrr"],
+            @[@"sss",@"ttt",@"uuu",@"vvv",@"www",@"xxx",@"yyy",@"zzz"]
         ];
         int rowYs[3] = { 265, 355, 445 };
         for (NSUInteger r = 0; r < 3; r++) {
@@ -127,7 +127,7 @@ int main(int argc, const char *argv[]) {
             @"      if s starts with \"Document Letters\" then\n"
             @"        set position of item s of volAlias to {76, 445}\n"
             @"      else\n"
-            @"        set idx to (length of s) - 3\n"
+            @"        set idx to (length of s) - 4\n"
             @"        if idx ≥ 1 and idx ≤ (count of coords) then\n"
             @"          set position of item s of volAlias to item idx of coords\n"
             @"        end if\n"
