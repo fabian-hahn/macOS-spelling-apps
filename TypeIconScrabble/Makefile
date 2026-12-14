@@ -1,9 +1,10 @@
 APP_NAME = TypeIconScrabble
 APP_BUNDLE = build/$(APP_NAME).app
 APP_BIN = $(APP_BUNDLE)/Contents/MacOS/$(APP_NAME)
+DMG_OUT = build/TypeIconScrabble-2027.dmg
 LSREGISTER = /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
-.PHONY: all register tiles clean
+.PHONY: all register tiles dmg clean
 
 all: $(APP_BIN)
 	@echo "Built $(APP_BUNDLE)"
@@ -25,6 +26,10 @@ tiles: register
 		SetFile -a E "build/sample-tiles/$$c.$$c-" 2>/dev/null || true; \
 	done
 	@echo "Created 36 sample tiles in build/sample-tiles/"
+
+dmg: register
+	clang -fobjc-arc -O2 -Wall -Wextra scripts/build_2027_dmg.m -o build/build_2027_dmg -framework Cocoa
+	./build/build_2027_dmg $(APP_BUNDLE) $(DMG_OUT)
 
 clean:
 	rm -rf build
