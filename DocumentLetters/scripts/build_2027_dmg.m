@@ -1,5 +1,100 @@
 #import <Cocoa/Cocoa.h>
 
+static uint32_t readBE32(const uint8_t *p) {
+    return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | (uint32_t)p[3];
+}
+static void writeBE32(uint8_t *p, uint32_t v) {
+    p[0] = (uint8_t)((v >> 24) & 0xFF);
+    p[1] = (uint8_t)((v >> 16) & 0xFF);
+    p[2] = (uint8_t)((v >>  8) & 0xFF);
+    p[3] = (uint8_t)( v        & 0xFF);
+}
+
+/*
+ * Ensures the Finder .DS_Store explicitly sets vstl = 'icnv' ("Always open in Icon View"),
+ * so the DMG opens in Icon View even when the user's default Finder view is List or Column View.
+ */
+static BOOL injectVstlIconView(NSString *dsStorePath) {
+    NSMutableData *data = [NSMutableData dataWithContentsOfFile:dsStorePath];
+    if (!data || [data length] < 64) return NO;
+    uint8_t *b = (uint8_t *)[data mutableBytes];
+    NSUInteger len = [data length];
+
+    if (memcmp(b + 4, "Bud1", 4) != 0) return NO;
+    /* Already has vstl? */
+    static const uint8_t vstlNeedle[10] = { 0,0,0,1, 0,0x2e, 'v','s','t','l' };
+    for (NSUInteger i = 0; i + 10 <= len; i++) {
+        if (memcmp(b + i, vstlNeedle, 10) == 0) return YES;
+    }
+
+    uint32_t rootOff = readBE32(b + 8);
+    NSUInteger pos = (NSUInteger)rootOff + 4;
+    if (pos + 8 > len) return NO;
+    uint32_t nBlocks = readBE32(b + pos);
+    pos += 8;
+    NSUInteger addrsPos = pos;
+    NSUInteger aligned = ((nBlocks + 255) / 256) * 256;
+    pos += aligned * 4;
+    if (pos + 4 > len) return NO;
+
+    uint32_t nToc = readBE32(b + pos);
+    pos += 4;
+    NSUInteger dsdbOff = 0;
+    for (uint32_t t = 0; t < nToc && pos < len; t++) {
+        uint8_t tlen = b[pos++];
+        if (pos + tlen + 4 > len) break;
+        BOOL isDSDB = (tlen == 4 && memcmp(b + pos, "DSDB", 4) == 0);
+        pos += tlen;
+        uint32_t blk = readBE32(b + pos);
+        pos += 4;
+        if (isDSDB && blk < nBlocks) {
+            uint32_t addr = readBE32(b + addrsPos + blk * 4);
+            dsdbOff = (NSUInteger)(addr & ~0x1FU) + 4;
+        }
+    }
+    if (dsdbOff == 0 || dsdbOff + 20 > len) return NO;
+
+    /* Locate (".", "vSrn", "long", 4B) inside a leaf B-tree node (P == 0) */
+    static const uint8_t vsrnNeedle[14] = { 0,0,0,1, 0,0x2e, 'v','S','r','n', 'l','o','n','g' };
+    NSUInteger vsrnPos = NSNotFound;
+    for (NSUInteger i = 0; i + 18 <= len; i++) {
+        if (memcmp(b + i, vsrnNeedle, 14) == 0) { vsrnPos = i; break; }
+    }
+    if (vsrnPos == NSNotFound) return NO;
+
+    /* Find the leaf block enclosing vsrnPos */
+    NSUInteger leafOff = 0, leafSize = 0;
+    for (uint32_t i = 0; i < nBlocks; i++) {
+        uint32_t addr = readBE32(b + addrsPos + i * 4);
+        if (addr == 0) continue;
+        NSUInteger o = (NSUInteger)(addr & ~0x1FU) + 4;
+        NSUInteger s = (NSUInteger)1U << (addr & 0x1FU);
+        if (o <= vsrnPos && vsrnPos + 18 <= o + s && o + s <= len) {
+            if (readBE32(b + o) == 0) { leafOff = o; leafSize = s; break; }
+        }
+    }
+    if (leafOff == 0 || leafSize < 64) return NO;
+
+    /* Verify at least 18 trailing zero bytes in the leaf block */
+    for (NSUInteger i = leafOff + leafSize - 18; i < leafOff + leafSize; i++) {
+        if (b[i] != 0) return NO;
+    }
+
+    NSUInteger insertAt = vsrnPos + 18;
+    NSUInteger tailBytes = (leafOff + leafSize) - insertAt - 18;
+    memmove(b + insertAt + 18, b + insertAt, tailBytes);
+    static const uint8_t vstlRec[18] = {
+        0,0,0,1, 0,0x2e, 'v','s','t','l', 't','y','p','e', 'i','c','n','v'
+    };
+    memcpy(b + insertAt, vstlRec, 18);
+
+    /* Increment leaf record count and DSDB total record count */
+    writeBE32(b + leafOff + 4, readBE32(b + leafOff + 4) + 1);
+    writeBE32(b + dsdbOff + 8, readBE32(b + dsdbOff + 8) + 1);
+
+    return [data writeToFile:dsStorePath atomically:YES];
+}
+
 /*
  * Builds DocumentLetters-2027.dmg containing:
  *   - "DASBURO.COM" shiny red glass tiles centered across the top row
@@ -171,11 +266,24 @@ int main(int argc, const char *argv[]) {
         [fm removeItemAtPath:scptFile error:NULL];
         if (rc != 0) { fprintf(stderr, "osascript styling failed\n"); return 1; }
 
-        /* 5. Flush, detach, and compress to final read-only UDZO DMG */
-        system("sync");
+        /* 5. Detach so Finder finishes flushing .DS_Store, then remount -nobrowse to inject vstl='icnv' */
         sleep(1);
+        system("sync");
         rc = system("hdiutil detach \"/Volumes/Document Letters 2027\" >/dev/null");
         if (rc != 0) system("hdiutil detach \"/Volumes/Document Letters 2027\" -force >/dev/null");
+
+        rc = system("hdiutil attach -readwrite -noverify -noautoopen -nobrowse /tmp/document_letters_2027_rw.dmg >/dev/null");
+        if (rc == 0) {
+            NSString *dsPath = [mountDir stringByAppendingPathComponent:@".DS_Store"];
+            if (injectVstlIconView(dsPath)) {
+                printf("Injected vstl=icnv into .DS_Store\n");
+            } else {
+                fprintf(stderr, "Warning: could not inject vstl=icnv into %s\n", [dsPath UTF8String]);
+            }
+            system("sync");
+            rc = system("hdiutil detach \"/Volumes/Document Letters 2027\" >/dev/null");
+            if (rc != 0) system("hdiutil detach \"/Volumes/Document Letters 2027\" -force >/dev/null");
+        }
 
         NSString *convCmd = [NSString stringWithFormat:
             @"hdiutil convert \"%@\" -format UDZO -imagekey zlib-level=9 -o \"%@\" >/dev/null",
