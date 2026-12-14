@@ -4,8 +4,8 @@
  * Builds DocumentLetters-2027.dmg containing:
  *   - "DASBURO.COM" shiny red glass tiles centered across the top row
  *   - "2 0 2 7" shiny red glass tiles centered underneath
- *   - QWERTY keyboard rows along the bottom (Q..P, A..L, Z..M + ".")
- *   - "Document Letters.app" (Shift key icon) placed left next to Z on the bottom row
+ *   - German QWERTZ keyboard rows along the bottom (Q..P, A..L, Y..M)
+ *   - "Document Letters.app" (Shift key icon) placed left next to Y on the bottom row
  *   - Huge uniform light wood background (.background/wood.png)
  *
  * Usage: build_2027_dmg <path/to/Document Letters.app> <path/to/light-wood-bg.png> <out.dmg>
@@ -55,9 +55,9 @@ int main(int argc, const char *argv[]) {
          *    Top row:       D A S B U R O . C O M  (11 tiles, centered; DASBURO tagged with 7 Finder colors)
          *    Underneath:    2 0 2 7                (4 tiles, centered)
          *    (generous wood space between top banner and keyboard)
-         *    Keyboard rows: Q W E R T Y U I O P    (10 tiles)
+         *    Keyboard rows: Q W E R T Z U I O P    (10 tiles, German QWERTZ)
          *                   A S D F G H J K L      (9 tiles, staggered)
-         *                   [Shift App] Z X C V B N M  (Shift at x=129, Z..M at 207..675)
+         *                   [Shift App] Y X C V B N M  (Shift at x=129, Y..M at 207..675)
          */
         NSMutableArray *placements = [NSMutableArray array];
         const int W = 960;
@@ -76,7 +76,7 @@ int main(int argc, const char *argv[]) {
             [placements addObject:@[yearExts[i], @(yearStartX + (int)i * stepX), @(176)]];
         }
 
-        NSArray *row1 = @[@"_Q",@"_W",@"_E",@"_R",@"_T",@"_Y",@"_U",@"_I",@"_O",@"_P"];
+        NSArray *row1 = @[@"_Q",@"_W",@"_E",@"_R",@"_T",@"_Z",@"_U",@"_I",@"_O",@"_P"];
         int r1StartX = (W - ((int)[row1 count] - 1) * stepX) / 2; /* 129..831 */
         for (NSUInteger c = 0; c < [row1 count]; c++) {
             [placements addObject:@[row1[c], @(r1StartX + (int)c * stepX), @(388)]];
@@ -88,8 +88,8 @@ int main(int argc, const char *argv[]) {
             [placements addObject:@[row2[c], @(r2StartX + (int)c * stepX), @(476)]];
         }
 
-        NSArray *row3 = @[@"_Z",@"_X",@"_C",@"_V",@"_B",@"_N",@"_M"];
-        int r3StartX = r1StartX + stepX; /* 207..675 (Shift key sits left of Z at x=129) */
+        NSArray *row3 = @[@"_Y",@"_X",@"_C",@"_V",@"_B",@"_N",@"_M"];
+        int r3StartX = r1StartX + stepX; /* 207..675 (Shift key sits left of Y at x=129) */
         for (NSUInteger c = 0; c < [row3 count]; c++) {
             [placements addObject:@[row3[c], @(r3StartX + (int)c * stepX), @(564)]];
         }
@@ -184,7 +184,7 @@ int main(int argc, const char *argv[]) {
         [fm removeItemAtPath:rwDmg error:NULL];
         if (rc != 0) { fprintf(stderr, "hdiutil convert failed\n"); return 1; }
 
-        printf("Created %s (DASBURO.COM + 2027 + QWERTY keyboard + Shift app on light wood)\n", [finalDmg UTF8String]);
+        printf("Created %s (DASBURO.COM + 2027 + QWERTZ keyboard + Shift app on light wood)\n", [finalDmg UTF8String]);
     }
     return 0;
 }
