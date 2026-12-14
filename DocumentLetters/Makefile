@@ -27,9 +27,9 @@ register: all
 
 tiles: register
 	@mkdir -p build/sample-tiles
-	@for c in a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9; do \
-		touch "build/sample-tiles/$$c.$$c$$c$$c"; \
-		SetFile -a E "build/sample-tiles/$$c.$$c$$c$$c" 2>/dev/null || true; \
+	@for c in A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9; do \
+		touch "build/sample-tiles/$$c._$$c"; \
+		SetFile -a E "build/sample-tiles/$$c._$$c" 2>/dev/null || true; \
 	done
 	@echo "Created 36 sample tiles in build/sample-tiles/"
 

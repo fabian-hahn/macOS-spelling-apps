@@ -21,7 +21,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
-	<string>2</string>
+	<string>3</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon.icns</string>
 	<key>LSMinimumSystemVersion</key>
@@ -43,8 +43,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>aaa</string>
-				<string>AAA</string>
+				<string>_A</string>
+				<string>_a</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileA.icns</string>
@@ -62,8 +62,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>bbb</string>
-				<string>BBB</string>
+				<string>_B</string>
+				<string>_b</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileB.icns</string>
@@ -81,8 +81,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>ccc</string>
-				<string>CCC</string>
+				<string>_C</string>
+				<string>_c</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileC.icns</string>
@@ -100,8 +100,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>ddd</string>
-				<string>DDD</string>
+				<string>_D</string>
+				<string>_d</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileD.icns</string>
@@ -119,8 +119,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>eee</string>
-				<string>EEE</string>
+				<string>_E</string>
+				<string>_e</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileE.icns</string>
@@ -138,8 +138,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>fff</string>
-				<string>FFF</string>
+				<string>_F</string>
+				<string>_f</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileF.icns</string>
@@ -157,8 +157,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>ggg</string>
-				<string>GGG</string>
+				<string>_G</string>
+				<string>_g</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileG.icns</string>
@@ -176,8 +176,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>hhh</string>
-				<string>HHH</string>
+				<string>_H</string>
+				<string>_h</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileH.icns</string>
@@ -195,8 +195,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>iii</string>
-				<string>III</string>
+				<string>_I</string>
+				<string>_i</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileI.icns</string>
@@ -214,8 +214,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>jjj</string>
-				<string>JJJ</string>
+				<string>_J</string>
+				<string>_j</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileJ.icns</string>
@@ -233,8 +233,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>kkk</string>
-				<string>KKK</string>
+				<string>_K</string>
+				<string>_k</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileK.icns</string>
@@ -252,8 +252,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>lll</string>
-				<string>LLL</string>
+				<string>_L</string>
+				<string>_l</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileL.icns</string>
@@ -271,8 +271,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>mmm</string>
-				<string>MMM</string>
+				<string>_M</string>
+				<string>_m</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileM.icns</string>
@@ -290,8 +290,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>nnn</string>
-				<string>NNN</string>
+				<string>_N</string>
+				<string>_n</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileN.icns</string>
@@ -309,8 +309,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>ooo</string>
-				<string>OOO</string>
+				<string>_O</string>
+				<string>_o</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileO.icns</string>
@@ -328,8 +328,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>ppp</string>
-				<string>PPP</string>
+				<string>_P</string>
+				<string>_p</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileP.icns</string>
@@ -347,8 +347,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>qqq</string>
-				<string>QQQ</string>
+				<string>_Q</string>
+				<string>_q</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileQ.icns</string>
@@ -366,8 +366,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>rrr</string>
-				<string>RRR</string>
+				<string>_R</string>
+				<string>_r</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileR.icns</string>
@@ -385,8 +385,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>sss</string>
-				<string>SSS</string>
+				<string>_S</string>
+				<string>_s</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileS.icns</string>
@@ -404,8 +404,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>ttt</string>
-				<string>TTT</string>
+				<string>_T</string>
+				<string>_t</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileT.icns</string>
@@ -423,8 +423,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>uuu</string>
-				<string>UUU</string>
+				<string>_U</string>
+				<string>_u</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileU.icns</string>
@@ -442,8 +442,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>vvv</string>
-				<string>VVV</string>
+				<string>_V</string>
+				<string>_v</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileV.icns</string>
@@ -461,8 +461,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>www</string>
-				<string>WWW</string>
+				<string>_W</string>
+				<string>_w</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileW.icns</string>
@@ -480,8 +480,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>xxx</string>
-				<string>XXX</string>
+				<string>_X</string>
+				<string>_x</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileX.icns</string>
@@ -499,8 +499,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>yyy</string>
-				<string>YYY</string>
+				<string>_Y</string>
+				<string>_y</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileY.icns</string>
@@ -518,8 +518,8 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>zzz</string>
-				<string>ZZZ</string>
+				<string>_Z</string>
+				<string>_z</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileZ.icns</string>
@@ -537,7 +537,7 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>000</string>
+				<string>_0</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile0.icns</string>
@@ -555,7 +555,7 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>111</string>
+				<string>_1</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile1.icns</string>
@@ -573,7 +573,7 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>222</string>
+				<string>_2</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile2.icns</string>
@@ -591,7 +591,7 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>333</string>
+				<string>_3</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile3.icns</string>
@@ -609,7 +609,7 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>444</string>
+				<string>_4</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile4.icns</string>
@@ -627,7 +627,7 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>555</string>
+				<string>_5</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile5.icns</string>
@@ -645,7 +645,7 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>666</string>
+				<string>_6</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile6.icns</string>
@@ -663,7 +663,7 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>777</string>
+				<string>_7</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile7.icns</string>
@@ -681,7 +681,7 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>888</string>
+				<string>_8</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile8.icns</string>
@@ -699,7 +699,7 @@
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>999</string>
+				<string>_9</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>Tile9.icns</string>
@@ -720,8 +720,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>aaa</string>
-					<string>AAA</string>
+					<string>_A</string>
+					<string>_a</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -740,8 +740,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>bbb</string>
-					<string>BBB</string>
+					<string>_B</string>
+					<string>_b</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -760,8 +760,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>ccc</string>
-					<string>CCC</string>
+					<string>_C</string>
+					<string>_c</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -780,8 +780,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>ddd</string>
-					<string>DDD</string>
+					<string>_D</string>
+					<string>_d</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -800,8 +800,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>eee</string>
-					<string>EEE</string>
+					<string>_E</string>
+					<string>_e</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -820,8 +820,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>fff</string>
-					<string>FFF</string>
+					<string>_F</string>
+					<string>_f</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -840,8 +840,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>ggg</string>
-					<string>GGG</string>
+					<string>_G</string>
+					<string>_g</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -860,8 +860,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>hhh</string>
-					<string>HHH</string>
+					<string>_H</string>
+					<string>_h</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -880,8 +880,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>iii</string>
-					<string>III</string>
+					<string>_I</string>
+					<string>_i</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -900,8 +900,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>jjj</string>
-					<string>JJJ</string>
+					<string>_J</string>
+					<string>_j</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -920,8 +920,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>kkk</string>
-					<string>KKK</string>
+					<string>_K</string>
+					<string>_k</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -940,8 +940,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>lll</string>
-					<string>LLL</string>
+					<string>_L</string>
+					<string>_l</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -960,8 +960,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>mmm</string>
-					<string>MMM</string>
+					<string>_M</string>
+					<string>_m</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -980,8 +980,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>nnn</string>
-					<string>NNN</string>
+					<string>_N</string>
+					<string>_n</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1000,8 +1000,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>ooo</string>
-					<string>OOO</string>
+					<string>_O</string>
+					<string>_o</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1020,8 +1020,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>ppp</string>
-					<string>PPP</string>
+					<string>_P</string>
+					<string>_p</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1040,8 +1040,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>qqq</string>
-					<string>QQQ</string>
+					<string>_Q</string>
+					<string>_q</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1060,8 +1060,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>rrr</string>
-					<string>RRR</string>
+					<string>_R</string>
+					<string>_r</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1080,8 +1080,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>sss</string>
-					<string>SSS</string>
+					<string>_S</string>
+					<string>_s</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1100,8 +1100,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>ttt</string>
-					<string>TTT</string>
+					<string>_T</string>
+					<string>_t</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1120,8 +1120,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>uuu</string>
-					<string>UUU</string>
+					<string>_U</string>
+					<string>_u</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1140,8 +1140,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>vvv</string>
-					<string>VVV</string>
+					<string>_V</string>
+					<string>_v</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1160,8 +1160,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>www</string>
-					<string>WWW</string>
+					<string>_W</string>
+					<string>_w</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1180,8 +1180,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>xxx</string>
-					<string>XXX</string>
+					<string>_X</string>
+					<string>_x</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1200,8 +1200,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>yyy</string>
-					<string>YYY</string>
+					<string>_Y</string>
+					<string>_y</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1220,8 +1220,8 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>zzz</string>
-					<string>ZZZ</string>
+					<string>_Z</string>
+					<string>_z</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1240,7 +1240,7 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>000</string>
+					<string>_0</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1259,7 +1259,7 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>111</string>
+					<string>_1</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1278,7 +1278,7 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>222</string>
+					<string>_2</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1297,7 +1297,7 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>333</string>
+					<string>_3</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1316,7 +1316,7 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>444</string>
+					<string>_4</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1335,7 +1335,7 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>555</string>
+					<string>_5</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1354,7 +1354,7 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>666</string>
+					<string>_6</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1373,7 +1373,7 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>777</string>
+					<string>_7</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1392,7 +1392,7 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>888</string>
+					<string>_8</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
@@ -1411,7 +1411,7 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>999</string>
+					<string>_9</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
