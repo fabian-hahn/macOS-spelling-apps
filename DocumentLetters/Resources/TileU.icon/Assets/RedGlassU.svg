@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="rubyBody" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#FF4B5C"/>
+      <stop offset="42%" stop-color="#E01432"/>
+      <stop offset="100%" stop-color="#8E061B"/>
+    </linearGradient>
+    <linearGradient id="topGloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="48%" stop-color="#FFD6DC" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#FF8FA0" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#4A020C" stop-opacity="0.75"/>
+    </linearGradient>
+    <radialGradient id="innerGlow" cx="0.5" cy="0.88" r="0.65">
+      <stop offset="0%" stop-color="#FF6B7A" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FF6B7A" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+  <rect x="18" y="18" width="988" height="988" rx="216" ry="216" fill="url(#rubyBody)" stroke="url(#glassRim)" stroke-width="16"/>
+  <rect x="34" y="34" width="956" height="956" rx="200" ry="200" fill="url(#innerGlow)"/>
+  <path d="M 218 46 L 806 46 C 905 46 978 119 978 218 L 978 395 C 805 470 219 470 46 395 L 46 218 C 46 119 119 46 218 46 Z" fill="url(#topGloss)"/>
+  <path d="M512.00 727.46 Q458.85 727.46 419.74 708.23 Q380.63 689.00 359.24 654.28 Q337.85 619.57 337.85 573.33 L337.85 304.54 L424.85 304.54 L424.85 565.55 Q424.85 592.49 435.08 612.22 Q445.31 631.95 464.75 642.83 Q484.20 653.71 512.14 653.71 Q540.09 653.71 559.53 642.83 Q578.98 631.95 589.06 612.22 Q599.15 592.49 599.15 565.55 L599.15 304.54 L686.15 304.54 L686.15 573.33 Q686.15 619.42 664.90 654.14 Q643.66 688.85 604.62 708.15 Q565.58 727.46 512.00 727.46 Z " fill="#5C0310" fill-opacity="0.38" transform="translate(0,12)"/>
+  <path d="M512.00 727.46 Q458.85 727.46 419.74 708.23 Q380.63 689.00 359.24 654.28 Q337.85 619.57 337.85 573.33 L337.85 304.54 L424.85 304.54 L424.85 565.55 Q424.85 592.49 435.08 612.22 Q445.31 631.95 464.75 642.83 Q484.20 653.71 512.14 653.71 Q540.09 653.71 559.53 642.83 Q578.98 631.95 589.06 612.22 Q599.15 592.49 599.15 565.55 L599.15 304.54 L686.15 304.54 L686.15 573.33 Q686.15 619.42 664.90 654.14 Q643.66 688.85 604.62 708.15 Q565.58 727.46 512.00 727.46 Z " fill="#FFFFFF" fill-opacity="0.96"/>
+</svg>

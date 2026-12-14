@@ -1,0 +1,24 @@
+{
+  "fill" : {
+    "solid" : "display-p3:1.000,1.000,1.000,0.020"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : true,
+          "image-name" : "GhostGlass.svg",
+          "name" : "GhostGlass"
+        }
+      ],
+      "name" : "GhostGlass",
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.94999999999999996
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}
