@@ -206,59 +206,60 @@ int main(int argc, const char *argv[]) {
         }
         [coordList appendString:@"}"];
 
-        /* 4. Apply Finder .DS_Store layout:
-         *    "DASBURO.COM" centered across top, "2 0 2 7" centered underneath
-         *    QWERTY keyboard rows below, with "Document Letters.app" (Shift) at {120, 472}
+        /* 4. Apply Finder .DS_Store layout using `tell disk volName` -> `container window`
+         *    so it ALWAYS targets the DMG window regardless of other open Finder windows.
          */
         NSString *appleScript = [NSString stringWithFormat:
             @"set volAlias to POSIX file \"%@\" as alias\n"
             @"set bgAlias to POSIX file \"%@\" as alias\n"
             @"set coords to %@\n"
             @"tell application \"Finder\"\n"
-            @"  open volAlias\n"
-            @"  delay 1.2\n"
-            @"  set w to front Finder window\n"
-            @"  set current view of w to icon view\n"
-            @"  set toolbar visible of w to false\n"
-            @"  set statusbar visible of w to false\n"
-            @"  set bounds of w to {160, 120, %d, %d}\n"
-            @"  set opts to icon view options of w\n"
-            @"  set arrangement of opts to not arranged\n"
-            @"  set icon size of opts to 78\n"
-            @"  set text size of opts to 10\n"
-            @"  set shows item info of opts to false\n"
-            @"  set background picture of opts to bgAlias\n"
-            @"  delay 0.8\n"
-            @"  set allNames to name of every item of volAlias\n"
-            @"  repeat with nm in allNames\n"
-            @"    set s to (nm as text)\n"
-            @"    try\n"
-            @"      if s starts with \"Document Letters\" then\n"
-            @"        set position of item s of volAlias to {129, 564}\n"
-            @"      else\n"
-            @"        set idx to (length of s) - 3\n"
-            @"        if idx ≥ 1 and idx ≤ (count of coords) then\n"
-            @"          set position of item s of volAlias to item idx of coords\n"
-            @"          -- Apply distinct Finder color tags to DASBURO letters (idx 1..7)\n"
-            @"          if idx = 1 then set label index of item s of volAlias to 2\n"
-            @"          if idx = 2 then set label index of item s of volAlias to 1\n"
-            @"          if idx = 3 then set label index of item s of volAlias to 3\n"
-            @"          if idx = 4 then set label index of item s of volAlias to 6\n"
-            @"          if idx = 5 then set label index of item s of volAlias to 4\n"
-            @"          if idx = 6 then set label index of item s of volAlias to 5\n"
-            @"          if idx = 7 then set label index of item s of volAlias to 7\n"
+            @"  tell disk \"%@\"\n"
+            @"    open\n"
+            @"    delay 1.2\n"
+            @"    set w to container window\n"
+            @"    set current view of w to icon view\n"
+            @"    set toolbar visible of w to false\n"
+            @"    set statusbar visible of w to false\n"
+            @"    set bounds of w to {160, 120, %d, %d}\n"
+            @"    set opts to icon view options of w\n"
+            @"    set arrangement of opts to not arranged\n"
+            @"    set icon size of opts to 78\n"
+            @"    set text size of opts to 10\n"
+            @"    set shows item info of opts to false\n"
+            @"    set background picture of opts to bgAlias\n"
+            @"    delay 0.8\n"
+            @"    set allNames to name of every item of volAlias\n"
+            @"    repeat with nm in allNames\n"
+            @"      set s to (nm as text)\n"
+            @"      try\n"
+            @"        if s starts with \"Document Letters\" then\n"
+            @"          set position of item s of volAlias to {129, 564}\n"
+            @"        else\n"
+            @"          set idx to (length of s) - 3\n"
+            @"          if idx ≥ 1 and idx ≤ (count of coords) then\n"
+            @"            set position of item s of volAlias to item idx of coords\n"
+            @"            -- Apply distinct Finder color tags to DASBURO letters (idx 1..7)\n"
+            @"            if idx = 1 then set label index of item s of volAlias to 2\n"
+            @"            if idx = 2 then set label index of item s of volAlias to 1\n"
+            @"            if idx = 3 then set label index of item s of volAlias to 3\n"
+            @"            if idx = 4 then set label index of item s of volAlias to 6\n"
+            @"            if idx = 5 then set label index of item s of volAlias to 4\n"
+            @"            if idx = 6 then set label index of item s of volAlias to 5\n"
+            @"            if idx = 7 then set label index of item s of volAlias to 7\n"
+            @"          end if\n"
             @"        end if\n"
-            @"      end if\n"
-            @"    end try\n"
-            @"  end repeat\n"
-            @"  update items of w\n"
-            @"  delay 1.0\n"
-            @"  close w\n"
-            @"  open volAlias\n"
-            @"  delay 0.8\n"
-            @"  close front Finder window\n"
+            @"      end try\n"
+            @"    end repeat\n"
+            @"    update without registering applications\n"
+            @"    delay 1.5\n"
+            @"    close\n"
+            @"    open\n"
+            @"    delay 1.0\n"
+            @"    close\n"
+            @"  end tell\n"
             @"end tell\n",
-            mountDir, bgDst, coordList, 160 + W, 120 + H + 28];
+            mountDir, bgDst, coordList, volName, 160 + W, 120 + H + 28];
 
         NSString *scptFile = @"/tmp/style_dl_2027_dmg.applescript";
         [appleScript writeToFile:scptFile atomically:YES encoding:NSUTF8StringEncoding error:NULL];
@@ -280,6 +281,8 @@ int main(int argc, const char *argv[]) {
             } else {
                 fprintf(stderr, "Warning: could not inject vstl=icnv into %s\n", [dsPath UTF8String]);
             }
+            /* Bless the volume root as the auto-open folder when double-clicking the DMG */
+            system("bless --folder \"/Volumes/Document Letters 2027\" --openfolder \"/Volumes/Document Letters 2027\" >/dev/null 2>&1 || true");
             system("sync");
             rc = system("hdiutil detach \"/Volumes/Document Letters 2027\" >/dev/null");
             if (rc != 0) system("hdiutil detach \"/Volumes/Document Letters 2027\" -force >/dev/null");
