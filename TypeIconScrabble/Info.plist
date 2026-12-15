@@ -21,7 +21,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
-	<string>2</string>
+	<string>3</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>11.0</string>
 	<key>NSHighResolutionCapable</key>
@@ -726,6 +726,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>A</string>
+				<key>UTTypeSymbolName</key>
+				<string>airplane</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>airplane</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -749,6 +756,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>B</string>
+				<key>UTTypeSymbolName</key>
+				<string>bell.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>bell.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -772,6 +786,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>C</string>
+				<key>UTTypeSymbolName</key>
+				<string>camera.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>camera.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -795,6 +816,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>D</string>
+				<key>UTTypeSymbolName</key>
+				<string>dice.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>dice.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -818,6 +846,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>E</string>
+				<key>UTTypeSymbolName</key>
+				<string>envelope.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>envelope.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -841,6 +876,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>F</string>
+				<key>UTTypeSymbolName</key>
+				<string>flame.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>flame.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -864,6 +906,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>G</string>
+				<key>UTTypeSymbolName</key>
+				<string>globe</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>globe</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -887,6 +936,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>H</string>
+				<key>UTTypeSymbolName</key>
+				<string>heart.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>heart.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -910,6 +966,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>I</string>
+				<key>UTTypeSymbolName</key>
+				<string>infinity</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>infinity</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -933,6 +996,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>J</string>
+				<key>UTTypeSymbolName</key>
+				<string>key.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>key.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -956,6 +1026,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>K</string>
+				<key>UTTypeSymbolName</key>
+				<string>leaf.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>leaf.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -979,6 +1056,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>L</string>
+				<key>UTTypeSymbolName</key>
+				<string>moon.stars.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>moon.stars.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1002,6 +1086,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>M</string>
+				<key>UTTypeSymbolName</key>
+				<string>music.note</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>music.note</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1025,6 +1116,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>N</string>
+				<key>UTTypeSymbolName</key>
+				<string>paintbrush.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>paintbrush.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1048,6 +1146,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>O</string>
+				<key>UTTypeSymbolName</key>
+				<string>paperplane.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>paperplane.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1071,6 +1176,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>P</string>
+				<key>UTTypeSymbolName</key>
+				<string>pawprint.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>pawprint.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1094,6 +1206,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>Q</string>
+				<key>UTTypeSymbolName</key>
+				<string>puzzlepiece.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>puzzlepiece.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1117,6 +1236,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>R</string>
+				<key>UTTypeSymbolName</key>
+				<string>scissors</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>scissors</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1140,6 +1266,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>S</string>
+				<key>UTTypeSymbolName</key>
+				<string>snowflake</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>snowflake</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1163,6 +1296,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>T</string>
+				<key>UTTypeSymbolName</key>
+				<string>sparkles</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>sparkles</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1186,6 +1326,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>U</string>
+				<key>UTTypeSymbolName</key>
+				<string>star.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>star.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1209,6 +1356,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>V</string>
+				<key>UTTypeSymbolName</key>
+				<string>sun.max.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>sun.max.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1232,6 +1386,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>W</string>
+				<key>UTTypeSymbolName</key>
+				<string>tortoise.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>tortoise.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1255,6 +1416,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>X</string>
+				<key>UTTypeSymbolName</key>
+				<string>umbrella.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>umbrella.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1278,6 +1446,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>Y</string>
+				<key>UTTypeSymbolName</key>
+				<string>wand.and.stars</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>wand.and.stars</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1301,6 +1476,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>Z</string>
+				<key>UTTypeSymbolName</key>
+				<string>bolt.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>bolt.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1323,6 +1505,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>0</string>
+				<key>UTTypeSymbolName</key>
+				<string>0.circle.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>0.circle.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1345,6 +1534,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>1</string>
+				<key>UTTypeSymbolName</key>
+				<string>1.circle.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>1.circle.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1367,6 +1563,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>2</string>
+				<key>UTTypeSymbolName</key>
+				<string>2.circle.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>2.circle.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1389,6 +1592,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>3</string>
+				<key>UTTypeSymbolName</key>
+				<string>3.circle.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>3.circle.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1411,6 +1621,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>4</string>
+				<key>UTTypeSymbolName</key>
+				<string>4.circle.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>4.circle.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1433,6 +1650,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>5</string>
+				<key>UTTypeSymbolName</key>
+				<string>5.circle.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>5.circle.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1455,6 +1679,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>6</string>
+				<key>UTTypeSymbolName</key>
+				<string>6.circle.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>6.circle.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1477,6 +1708,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>7</string>
+				<key>UTTypeSymbolName</key>
+				<string>7.circle.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>7.circle.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1499,6 +1737,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>8</string>
+				<key>UTTypeSymbolName</key>
+				<string>8.circle.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>8.circle.fill</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1521,6 +1766,13 @@
 			<dict>
 				<key>UTTypeIconText</key>
 				<string>9</string>
+				<key>UTTypeSymbolName</key>
+				<string>9.circle.fill</string>
+				<key>ISDocumentIconConfiguration</key>
+				<dict>
+					<key>ISSymbolName</key>
+					<string>9.circle.fill</string>
+				</dict>
 			</dict>
 		</dict>
 	</array>
