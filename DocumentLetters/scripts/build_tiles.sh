@@ -58,8 +58,8 @@ make_icns_from_512() {
     rm -rf "$SET"
     mkdir -p "$SET"
 
-    # Max 512 px: icon_256x256@2x is the largest entry (no 512x512 / 512x512@2x duplicates).
-    cp "$SRC_PNG" "$SET/icon_256x256@2x.png"
+    # Max 256 px (owner decision): icon_256x256 / icon_128x128@2x are the largest entries.
+    # The DMG shows tiles at 78 pt (156 px on Retina), so 256 px is plenty and keeps the DMG small.
     sips -z 256 256 "$SRC_PNG" --out "$SET/icon_256x256.png" >/dev/null
     cp "$SET/icon_256x256.png" "$SET/icon_128x128@2x.png"
     sips -z 128 128 "$SRC_PNG" --out "$SET/icon_128x128.png" >/dev/null
