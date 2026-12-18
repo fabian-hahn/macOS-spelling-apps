@@ -9,7 +9,7 @@ all: app icons
 
 app:
 	@mkdir -p "$(APP_BUNDLE)/Contents/MacOS" "$(APP_BUNDLE)/Contents/Resources"
-	clang -O2 -Wall -Wextra -fno-objc-arc main.m -o "$(APP_BUNDLE)/Contents/MacOS/Xmas2026" -framework Cocoa
+	clang -O2 -Wall -Wextra -fno-objc-arc -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 main.m -o "$(APP_BUNDLE)/Contents/MacOS/Xmas2026" -framework Cocoa
 	cp Info.plist "$(APP_BUNDLE)/Contents/Info.plist"
 	printf 'APPLDLET' > "$(APP_BUNDLE)/Contents/PkgInfo"
 
@@ -37,7 +37,7 @@ tiles: register
 
 build/xmas-bg.png: scripts/generate_xmas_bg.m Resources/light-wood-bg.png
 	@mkdir -p build
-	clang -fobjc-arc -O2 -Wall -Wextra scripts/generate_xmas_bg.m -o build/generate_xmas_bg -framework Cocoa
+	clang -fobjc-arc -O2 -Wall -Wextra scripts/generate_xmas_bg.m -o build/generate_xmas_bg -framework Cocoa -framework CoreText
 	./build/generate_xmas_bg Resources/light-wood-bg.png build/xmas-bg.png
 
 dmg: register build/xmas-bg.png

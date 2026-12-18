@@ -111,7 +111,8 @@ static NSString *keycapGlyphSVG(NSString *ch) {
 static NSString *shiftKeyGlyphSVG(void) {
     return
     @"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\n"
-    @"  <path d=\"M 512 236 L 774 520 L 626 520 L 626 780 L 398 780 L 398 520 L 250 520 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"70\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n"
+    /* smaller arrow (75%) anchored at the bottom of the key, horizontally centered */
+    @"  <path d=\"M 512 236 L 774 520 L 626 520 L 626 780 L 398 780 L 398 520 L 250 520 Z\" transform=\"translate(512 846) scale(0.75) translate(-512 -780)\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"74\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n"
     @"</svg>\n";
 }
 

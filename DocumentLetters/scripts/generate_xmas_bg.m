@@ -14,6 +14,7 @@
  * Usage: generate_xmas_bg <light-wood-bg.png> <out.png>
  */
 #import <Cocoa/Cocoa.h>
+#import <CoreText/CoreText.h>
 #include <math.h>
 
 #define WIN_W 1160
@@ -536,6 +537,31 @@ static void sled(double x, double y, double s) {
     CGContextRestoreGState(C);
 }
 
+/* ---------- hint text printed on the table (Fira Sans Bold) ---------- */
+static void tableText(NSString *text, double centerX, double baselineY, double size) {
+    CTFontRef font = CTFontCreateWithName(CFSTR("FiraSans-Bold"), size, NULL);
+    NSString *ps = CFBridgingRelease(CTFontCopyPostScriptName(font));
+    if (![ps isEqualToString:@"FiraSans-Bold"]) {
+        fprintf(stderr, "warning: Fira Sans Bold not installed, using %s\n", ps.UTF8String);
+    }
+    CGColorRef ink = rgba(0.24, 0.14, 0.06, 0.92);
+    NSDictionary *attrs = @{ (id)kCTFontAttributeName: (__bridge id)font,
+                             (id)kCTForegroundColorAttributeName: (__bridge id)ink };
+    CTLineRef line = CTLineCreateWithAttributedString(
+        (__bridge CFAttributedStringRef)[[NSAttributedString alloc] initWithString:text attributes:attrs]);
+    double w = CTLineGetTypographicBounds(line, NULL, NULL, NULL);
+    CGContextSaveGState(C);
+    /* the context is flipped (y down); flip back locally so the glyphs are upright */
+    CGContextTranslateCTM(C, centerX - w / 2, baselineY);
+    CGContextScaleCTM(C, 1, -1);
+    CGContextSetTextPosition(C, 0, 0);
+    CTLineDraw(line, C);
+    CGContextRestoreGState(C);
+    CFRelease(line);
+    CGColorRelease(ink);
+    CFRelease(font);
+}
+
 /* ---------- scatter over the rest of the 3400x2200 image ----------
  * Users resize the DMG window, so everything outside the designed WIN_W x WIN_H area gets an
  * even, uncramped sprinkle of small decorations (rejection sampling with a minimum spacing). */
@@ -615,6 +641,9 @@ int main(int argc, const char *argv[]) {
         present(40, 630, 92, 78, RED_DOTS);
         present(150, 632, 104, 66, KRAFT);
         present(262, 630, 58, 46, GREEN);
+
+        /* hint below the keyboard (right of the "Xmas 2026" app label, above any path bar) */
+        tableText(@"Ziehe Buchstaben in ein leeres Finder-Fenster um selber Texte zu schreiben", 726, 618, 15);
 
         CGImageRef out = CGBitmapContextCreateImage(C);
         NSBitmapImageRep *rep = [[NSBitmapImageRep alloc] initWithCGImage:out];

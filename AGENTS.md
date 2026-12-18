@@ -113,6 +113,7 @@ We hit and solved **four separate macOS Finder/DMG bugs** in `DocumentLetters/sc
 - **Gotcha:** `iconutil` decodes and re-encodes PNGs, discarding `oxipng` gains → `scripts/repack_icns.py` puts the optimized PNG bytes back into the `.icns` after `iconutil`. `oxipng` is optional (`brew install oxipng`); without it the build still works, just larger.
 - **Verified on macOS 26.5:** without `Assets.car`, the padded `AppIcon.icns` renders at the same size as the tiles and is **not** put into the grey Tahoe "legacy icon" squircle. Pre-Liquid-Glass macOS uses `CFBundleIconFile` natively; still verify on a clean Mac (§6).
 - **If the Shift icon looks smaller than the tiles** after a rebuild: measured files are identical (206×206 opaque @ 25 px margin on a 256 canvas, also via `NSWorkspace iconForFile`), so it is a **stale IconServices cache** — flush it (§5) and reopen the DMG; confirmed fixed by owner on 2026-12-18.
+- **Quick stale-cache test:** if Finder's icon view shows old tile artwork but **Get Info (⌘I)** on the same file shows the new icon, the build is correct and only Finder's cache is stale. Clearing `~/Library/Caches/com.apple.iconservices.store` alone is not enough (Finder kept old tiles; it can also hang briefly while icons rebuild); also clear the system store `/Library/Caches/com.apple.iconservices.store` (sudo) and restart `iconservicesd`/`iconservicesagent`, or simply reboot. New extensions (e.g. `._!`) and the app icon refresh immediately; recipients' Macs are unaffected.
 
 ### 3.7 Naming & Distribution (Xmas 2026 card)
 - Source folder and scripts keep the `DocumentLetters` name; the **shipped** product is renamed: app `Xmas 2026.app` (executable `Xmas2026`, `CFBundleName`/`DisplayName` = `Xmas 2026`, bundle ID `com.effhaa.xmas2026`, UTIs `com.effhaa.xmas2026.tile.*`, kind strings `Xmas 2026 Letter A`…), DMG volume `Xmas 2026`, file `DocumentLetters/build/Xmas-2026.dmg`. File extensions (`._A`…) are unchanged.
@@ -121,8 +122,11 @@ We hit and solved **four separate macOS Finder/DMG bugs** in `DocumentLetters/sc
 - **Bottom keyboard = drag-out letter palette, kept as-is (owner decision 2026-12-18):** recipients drag single tiles into their own Finder window. Repeated letters trigger Finder's "Replace / Keep both" dialog and copies keep visible names/extensions — accepted: recipients rename files themselves, and most users have filename extensions visible anyway. No duplicate tiles in the palette, no "message maker" app feature.
 - **Gmail blocks `.dmg` attachments** (support.google.com/mail/answer/6590), also inside `.zip`/`.tgz` and password-protected archives. Personal Gmail send limit is 25 MB (answer/6584). Distribute the card as a **link** (Google Drive or the GitHub `latest` release), not as an attachment.
 
+- **Older-Mac compatibility:** the DMG is **HFS+ + UDZO (zlib)**, which mounts on any macOS. Do **not** switch to APFS (needs macOS 10.13+) or `ULFO`/`ULMO` compression (10.11+ / 10.15+). The app binary is **universal (arm64 + x86_64)** with `-mmacosx-version-min=11.0` (matches `LSMinimumSystemVersion`). Without that flag clang stamps the build machine's OS (e.g. `minos 26.0`) and older Macs/Intel Macs may treat the app as incompatible, so the letter types never register. Check with `lipo -info` and `otool -l … | grep minos`.
+
 ### 3.8 Xmas Background & Layout Coupling
 - `generate_xmas_bg.m` draws in **window points** (1 px = 1 pt, top-left origin) inside `WIN_W×WIN_H` = `1160×664`; tile positions live in `build_2027_dmg.m` (`cx = 730`, rows y = 120 / 388 / 476 / 564, step 78). **Change both together**: decorations are placed in the free wood between tile rows (gap band y≈180–340, bottom-right corner, under the tree).
+- **Hint text on the table:** "Ziehe Buchstaben in ein leeres Finder-Fenster um selber Texte zu schreiben" in **Fira Sans Bold** 15 pt, dark brown, centered at x=726 with baseline y=618 (below the bottom keyboard row, right of the app label), drawn by `tableText()` in `generate_xmas_bg.m`. Like everything in the background it is 1x, so it is slightly soft on Retina.
 - **Keep designed decorations above y ≈ 632:** a Finder path bar (per-user setting) covers the bottom ~28 pt of the window.
 - **Users resize the window:** everything outside the designed `1160×664` area gets an even scatter of small presents, candy canes, Zimtsterne, baubles and sleds (`scatterOutsideWindow`, min spacing 210 pt, ~120 items) so enlarged windows never show empty wood.
 - The background is **generated at build time** (`make dmg` → `build/xmas-bg.png`, deterministic `srand48(2026)`), not committed. The window background is 1x; decorations are slightly soft on Retina (a 2x multi-rep TIFF would fix that, at the cost of DMG size).
@@ -270,9 +274,8 @@ make release
 ## 6. Suggested Next Steps (Document Letters)
 
 1. **Verify on a clean macOS machine:** Download `Xmas-2026.dmg` from the `latest` GitHub Release on a fresh Mac (app never registered) and check: auto-open on mount, Icon View (`vstl='icnv'`), `HAPPY 2027!`/QWERTZ layout positions over the tree/decorations, hidden extensions, and Shift `AppIcon` vs. `Tile*` size parity.
-2. **Universal Binary (optional):** `DocumentLetters/Makefile` compiles host-only (`clang -O2 ... main.m`). Add `-arch arm64 -arch x86_64` if the DMG should run on Intel Macs.
-3. **Factor `.DS_Store` helper (later):** If more Document Letters DMG themes/layouts are added, extract `injectVstlIconView()` from `DocumentLetters/scripts/build_2027_dmg.m` into a reusable helper.
-4. **Deprioritized:** Porting DMG reliability fixes to `LiquidScrabble` / `TypeIconScrabble` — only on explicit request.
+2. **Factor `.DS_Store` helper (later):** If more Document Letters DMG themes/layouts are added, extract `injectVstlIconView()` from `DocumentLetters/scripts/build_2027_dmg.m` into a reusable helper.
+3. **Deprioritized:** Porting DMG reliability fixes to `LiquidScrabble` / `TypeIconScrabble` — only on explicit request.
 
 ---
 
