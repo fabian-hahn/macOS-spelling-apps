@@ -9,25 +9,26 @@
 
 - (void)applicationDidFinishLaunching:(NSNotification *)note {
     (void)note;
-    NSRect r = NSMakeRect(260, 260, 400, 140);
+    [self buildMenu];
+    NSRect r = NSMakeRect(260, 260, 380, 84);
     _window = [[NSWindow alloc] initWithContentRect:r
                                           styleMask:(NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable)
                                             backing:NSBackingStoreBuffered
                                               defer:NO];
-    [_window setTitle:@"Xmas 2026 (._A .. ._Z, ._0 .. ._9, ._-)"];
+    [_window setTitle:@"Xmas 2026"];
 
-    NSTextField *lbl = [[NSTextField alloc] initWithFrame:NSMakeRect(20, 68, 360, 48)];
-    [lbl setBezeled:NO];
-    [lbl setDrawsBackground:NO];
-    [lbl setEditable:NO];
-    [lbl setSelectable:NO];
-    [lbl setStringValue:@"37 document types (._A..._Z, ._0..._9, and ._- for '.') rendered as single-layer shiny red Liquid Glass blocks."];
-    [[_window contentView] addSubview:lbl];
-    [lbl release];
-
-    NSButton *btn = [[NSButton alloc] initWithFrame:NSMakeRect(95, 20, 210, 32)];
-    [btn setTitle:@"Spawn Red Glass Tiles Folder"];
+    NSButton *btn = [[NSButton alloc] initWithFrame:NSZeroRect];
+    [btn setTitle:@"Ordner mit allen Buchstaben öffnen"];
     [btn setBezelStyle:NSBezelStylePush];
+    [btn setControlSize:NSControlSizeLarge];
+    [btn setFont:[NSFont systemFontOfSize:[NSFont systemFontSizeForControlSize:NSControlSizeLarge]]];
+    [btn sizeToFit];
+    NSRect bf = [btn frame];
+    bf.size.width += 24;
+    bf.origin.x = floor((r.size.width - bf.size.width) / 2);
+    bf.origin.y = floor((r.size.height - bf.size.height) / 2);
+    [btn setFrame:bf];
+    [btn setKeyEquivalent:@"\r"];
     [btn setTarget:self];
     [btn setAction:@selector(spawnTiles:)];
     [[_window contentView] addSubview:btn];
@@ -35,6 +36,31 @@
 
     [_window center];
     [_window makeKeyAndOrderFront:nil];
+}
+
+- (void)buildMenu {
+    NSMenu *bar = [[NSMenu alloc] initWithTitle:@""];
+    NSMenuItem *appItem = [[NSMenuItem alloc] initWithTitle:@"" action:NULL keyEquivalent:@""];
+    NSMenu *appMenu = [[NSMenu alloc] initWithTitle:@"Xmas 2026"];
+    [appMenu addItemWithTitle:@"Über Xmas 2026"
+                       action:@selector(orderFrontStandardAboutPanel:) keyEquivalent:@""];
+    [appMenu addItem:[NSMenuItem separatorItem]];
+    [appMenu addItemWithTitle:@"Xmas 2026 ausblenden" action:@selector(hide:) keyEquivalent:@"h"];
+    [appMenu addItem:[NSMenuItem separatorItem]];
+    [appMenu addItemWithTitle:@"Xmas 2026 beenden" action:@selector(terminate:) keyEquivalent:@"q"];
+    [appItem setSubmenu:appMenu];
+    [bar addItem:appItem];
+
+    NSMenuItem *winItem = [[NSMenuItem alloc] initWithTitle:@"" action:NULL keyEquivalent:@""];
+    NSMenu *winMenu = [[NSMenu alloc] initWithTitle:@"Fenster"];
+    [winMenu addItemWithTitle:@"Schließen" action:@selector(performClose:) keyEquivalent:@"w"];
+    [winMenu addItemWithTitle:@"Im Dock ablegen" action:@selector(performMiniaturize:) keyEquivalent:@"m"];
+    [winItem setSubmenu:winMenu];
+    [bar addItem:winItem];
+
+    [NSApp setMainMenu:bar];
+    [NSApp setWindowsMenu:winMenu];
+    [appMenu release]; [appItem release]; [winMenu release]; [winItem release]; [bar release];
 }
 
 - (void)spawnTiles:(id)sender {
@@ -60,6 +86,12 @@
     }
     {
         NSString *p = [dir stringByAppendingPathComponent:@"37._-"];
+        [@"" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+        [fm setAttributes:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:NSFileExtensionHidden]
+             ofItemAtPath:p error:NULL];
+    }
+    {
+        NSString *p = [dir stringByAppendingPathComponent:@"38._!"];
         [@"" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL];
         [fm setAttributes:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:NSFileExtensionHidden]
              ofItemAtPath:p error:NULL];

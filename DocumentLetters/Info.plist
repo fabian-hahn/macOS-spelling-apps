@@ -20,6 +20,8 @@
 	<string>DLET</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Frohe Weihnachten und ein gutes Jahr 2027!</string>
 	<key>CFBundleVersion</key>
 	<string>10</string>
 	<key>CFBundleIconFile</key>
