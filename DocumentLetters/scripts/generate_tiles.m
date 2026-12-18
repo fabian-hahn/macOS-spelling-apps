@@ -1,9 +1,10 @@
 /*
  * Generates assets for "Xmas 2026.app":
- *   - 37 single-layer shiny ruby-red glass .icon bundles (TileA..Z, Tile0..9, TileDot)
- *     using Apple's real SF Pro Bold system font outlined via CoreText.
- *   - 1 single-layer shiny ruby-red glass Shift-key AppIcon.icon.
- *   - 1 huge 3400x2200 uniform seamless light wood tabletop image (light-wood-bg.png).
+ *   - 38 dark-red Liquid Glass keycap .icon bundles (TileA..Z, Tile0..9, TileDot, TileExcl)
+ *     with Fira Code Bold glyphs outlined via CoreText. Single edge: the shading layer is
+ *     full-bleed, so the icon mask is the only outline.
+ *   - 1 matching Shift-key AppIcon.icon.
+ *   - optionally (--wood) the 3400x2200 uniform light wood base (light-wood-bg.png).
  */
 #import <Cocoa/Cocoa.h>
 #import <CoreText/CoreText.h>
@@ -43,9 +44,23 @@ static void svgPathApplier(void *info, const CGPathElement *el) {
     }
 }
 
-static NSString *svgPathForSystemFontString(NSString *text, CGFloat fontSize, CGFloat cxTarget, CGFloat cyTarget) {
-    NSFont *nsFont = [NSFont systemFontOfSize:fontSize weight:NSFontWeightBold];
-    CTFontRef ctFont = (__bridge CTFontRef)nsFont;
+/* Keycap font: Fira Code Bold (SIL OFL; outlines are embedded as SVG paths). Falls back to SF Pro Bold. */
+static CTFontRef keycapFont(CGFloat size) {
+    CTFontRef f = CTFontCreateWithName(CFSTR("FiraCode-Bold"), size, NULL);
+    NSString *ps = CFBridgingRelease(CTFontCopyPostScriptName(f));
+    if (![ps isEqualToString:@"FiraCode-Bold"]) {
+        fprintf(stderr, "warning: Fira Code Bold not installed, falling back to SF Pro Bold\n");
+        CFRelease(f);
+        NSFont *sys = [NSFont systemFontOfSize:size weight:NSFontWeightBold];
+        f = (CTFontRef)CFRetain((__bridge CTFontRef)sys);
+    }
+    return f;
+}
+
+/* Outlines one character; horizontally centered on its bounding box, vertically placed so the
+ * font's cap height is centered on cyTarget (so "." sits on the baseline and "!" spans cap height). */
+static NSString *svgPathForKeycapChar(NSString *text, CGFloat fontSize, CGFloat cxTarget, CGFloat cyTarget) {
+    CTFontRef ctFont = keycapFont(fontSize);
     NSDictionary *attrs = @{ (id)kCTFontAttributeName: (__bridge id)ctFont };
     NSAttributedString *attrStr = [[NSAttributedString alloc] initWithString:text attributes:attrs];
     CTLineRef line = CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)attrStr);
@@ -69,116 +84,62 @@ static NSString *svgPathForSystemFontString(NSString *text, CGFloat fontSize, CG
         }
     }
     CFRelease(line);
+    CGFloat capH = CTFontGetCapHeight(ctFont);
+    CFRelease(ctFont);
 
     CGRect bbox = CGPathGetPathBoundingBox(combined);
     SVGPathCtx sctx;
     sctx.d = [NSMutableString string];
     sctx.offsetX = cxTarget - CGRectGetMidX(bbox);
-    sctx.offsetY = (1024.0 - cyTarget) - CGRectGetMidY(bbox);
+    sctx.offsetY = (1024.0 - cyTarget) - capH / 2.0;
     sctx.flipH = 1024.0;
     CGPathApply(combined, &sctx, svgPathApplier);
     CGPathRelease(combined);
     return sctx.d;
 }
 
-/* Single shiny ruby-red block of glass containing the crisp white SF Pro glyph. */
-static NSString *singleLayerRedGlassSVG(NSString *ch) {
-    NSString *glyphPath = svgPathForSystemFontString(ch, 590.0, 512.0, 516.0);
+/* Foreground glyph layer: plain white shape; Icon Composer renders it as Liquid Glass. */
+static NSString *keycapGlyphSVG(NSString *ch) {
+    NSString *glyphPath = svgPathForKeycapChar(ch, 660.0, 512.0, 512.0);
     return [NSString stringWithFormat:
             @"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\n"
-            @"  <defs>\n"
-            @"    <linearGradient id=\"rubyBody\" x1=\"0.15\" y1=\"0\" x2=\"0.85\" y2=\"1\">\n"
-            @"      <stop offset=\"0%%\" stop-color=\"#FF4B5C\"/>\n"
-            @"      <stop offset=\"42%%\" stop-color=\"#E01432\"/>\n"
-            @"      <stop offset=\"100%%\" stop-color=\"#8E061B\"/>\n"
-            @"    </linearGradient>\n"
-            @"    <linearGradient id=\"topGloss\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
-            @"      <stop offset=\"0%%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.62\"/>\n"
-            @"      <stop offset=\"48%%\" stop-color=\"#FFD6DC\" stop-opacity=\"0.16\"/>\n"
-            @"      <stop offset=\"100%%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.0\"/>\n"
-            @"    </linearGradient>\n"
-            @"    <linearGradient id=\"glassRim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n"
-            @"      <stop offset=\"0%%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.85\"/>\n"
-            @"      <stop offset=\"45%%\" stop-color=\"#FF8FA0\" stop-opacity=\"0.28\"/>\n"
-            @"      <stop offset=\"100%%\" stop-color=\"#4A020C\" stop-opacity=\"0.75\"/>\n"
-            @"    </linearGradient>\n"
-            @"    <radialGradient id=\"innerGlow\" cx=\"0.5\" cy=\"0.88\" r=\"0.65\">\n"
-            @"      <stop offset=\"0%%\" stop-color=\"#FF6B7A\" stop-opacity=\"0.48\"/>\n"
-            @"      <stop offset=\"100%%\" stop-color=\"#FF6B7A\" stop-opacity=\"0.0\"/>\n"
-            @"    </radialGradient>\n"
-            @"  </defs>\n"
-            @"  <rect x=\"18\" y=\"18\" width=\"988\" height=\"988\" rx=\"216\" ry=\"216\" fill=\"url(#rubyBody)\" stroke=\"url(#glassRim)\" stroke-width=\"16\"/>\n"
-            @"  <rect x=\"34\" y=\"34\" width=\"956\" height=\"956\" rx=\"200\" ry=\"200\" fill=\"url(#innerGlow)\"/>\n"
-            @"  <path d=\"M 218 46 L 806 46 C 905 46 978 119 978 218 L 978 395 C 805 470 219 470 46 395 L 46 218 C 46 119 119 46 218 46 Z\" fill=\"url(#topGloss)\"/>\n"
-            @"  <path d=\"%@\" fill=\"#5C0310\" fill-opacity=\"0.38\" transform=\"translate(0,12)\"/>\n"
-            @"  <path d=\"%@\" fill=\"#FFFFFF\" fill-opacity=\"0.96\"/>\n"
-            @"</svg>\n",
-            glyphPath, glyphPath];
+            @"  <path d=\"%@\" fill=\"#FFFFFF\"/>\n"
+            @"</svg>\n", glyphPath];
 }
 
-/* Single shiny ruby-red block of glass containing a bold baseline period "." for "._-". */
-static NSString *singleLayerRedGlassDotSVG(void) {
+/* Shift key arrow (⇧) glyph layer. */
+static NSString *shiftKeyGlyphSVG(void) {
     return
     @"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\n"
-    @"  <defs>\n"
-    @"    <linearGradient id=\"rubyBody\" x1=\"0.15\" y1=\"0\" x2=\"0.85\" y2=\"1\">\n"
-    @"      <stop offset=\"0%\" stop-color=\"#FF4B5C\"/>\n"
-    @"      <stop offset=\"42%\" stop-color=\"#E01432\"/>\n"
-    @"      <stop offset=\"100%\" stop-color=\"#8E061B\"/>\n"
-    @"    </linearGradient>\n"
-    @"    <linearGradient id=\"topGloss\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
-    @"      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.62\"/>\n"
-    @"      <stop offset=\"48%\" stop-color=\"#FFD6DC\" stop-opacity=\"0.16\"/>\n"
-    @"      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.0\"/>\n"
-    @"    </linearGradient>\n"
-    @"    <linearGradient id=\"glassRim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n"
-    @"      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.85\"/>\n"
-    @"      <stop offset=\"45%\" stop-color=\"#FF8FA0\" stop-opacity=\"0.28\"/>\n"
-    @"      <stop offset=\"100%\" stop-color=\"#4A020C\" stop-opacity=\"0.75\"/>\n"
-    @"    </linearGradient>\n"
-    @"    <radialGradient id=\"innerGlow\" cx=\"0.5\" cy=\"0.88\" r=\"0.65\">\n"
-    @"      <stop offset=\"0%\" stop-color=\"#FF6B7A\" stop-opacity=\"0.48\"/>\n"
-    @"      <stop offset=\"100%\" stop-color=\"#FF6B7A\" stop-opacity=\"0.0\"/>\n"
-    @"    </radialGradient>\n"
-    @"  </defs>\n"
-    @"  <rect x=\"18\" y=\"18\" width=\"988\" height=\"988\" rx=\"216\" ry=\"216\" fill=\"url(#rubyBody)\" stroke=\"url(#glassRim)\" stroke-width=\"16\"/>\n"
-    @"  <rect x=\"34\" y=\"34\" width=\"956\" height=\"956\" rx=\"200\" ry=\"200\" fill=\"url(#innerGlow)\"/>\n"
-    @"  <path d=\"M 218 46 L 806 46 C 905 46 978 119 978 218 L 978 395 C 805 470 219 470 46 395 L 46 218 C 46 119 119 46 218 46 Z\" fill=\"url(#topGloss)\"/>\n"
-    @"  <circle cx=\"512\" cy=\"658\" r=\"82\" fill=\"#5C0310\" fill-opacity=\"0.38\" transform=\"translate(0,12)\"/>\n"
-    @"  <circle cx=\"512\" cy=\"658\" r=\"82\" fill=\"#FFFFFF\" fill-opacity=\"0.96\"/>\n"
+    @"  <path d=\"M 512 236 L 774 520 L 626 520 L 626 780 L 398 780 L 398 520 L 250 520 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"70\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n"
     @"</svg>\n";
 }
 
-/* Single shiny ruby-red block of glass containing a crisp macOS Shift key arrow (⇧). */
-static NSString *shiftKeyAppIconSVG(void) {
+/* Full-bleed keycap shading (no rounded rect of its own -> the icon mask is the ONLY edge):
+ * soft polished sheen in the upper half, a gently dished center and a darker lower lip. */
+static NSString *keycapShadeSVG(void) {
     return
     @"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\n"
     @"  <defs>\n"
-    @"    <linearGradient id=\"rubyBody\" x1=\"0.15\" y1=\"0\" x2=\"0.85\" y2=\"1\">\n"
-    @"      <stop offset=\"0%\" stop-color=\"#FF4B5C\"/>\n"
-    @"      <stop offset=\"42%\" stop-color=\"#E01432\"/>\n"
-    @"      <stop offset=\"100%\" stop-color=\"#8E061B\"/>\n"
+    @"    <linearGradient id=\"sheen\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.34\"/>\n"
+    @"      <stop offset=\"38%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.10\"/>\n"
+    @"      <stop offset=\"52%\" stop-color=\"#FFFFFF\" stop-opacity=\"0\"/>\n"
     @"    </linearGradient>\n"
-    @"    <linearGradient id=\"topGloss\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
-    @"      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.62\"/>\n"
-    @"      <stop offset=\"48%\" stop-color=\"#FFD6DC\" stop-opacity=\"0.16\"/>\n"
-    @"      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.0\"/>\n"
-    @"    </linearGradient>\n"
-    @"    <linearGradient id=\"glassRim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n"
-    @"      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.85\"/>\n"
-    @"      <stop offset=\"45%\" stop-color=\"#FF8FA0\" stop-opacity=\"0.28\"/>\n"
-    @"      <stop offset=\"100%\" stop-color=\"#4A020C\" stop-opacity=\"0.75\"/>\n"
-    @"    </linearGradient>\n"
-    @"    <radialGradient id=\"innerGlow\" cx=\"0.5\" cy=\"0.88\" r=\"0.65\">\n"
-    @"      <stop offset=\"0%\" stop-color=\"#FF6B7A\" stop-opacity=\"0.48\"/>\n"
-    @"      <stop offset=\"100%\" stop-color=\"#FF6B7A\" stop-opacity=\"0.0\"/>\n"
+    @"    <radialGradient id=\"dish\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#000000\" stop-opacity=\"0.10\"/>\n"
+    @"      <stop offset=\"70%\" stop-color=\"#000000\" stop-opacity=\"0.02\"/>\n"
+    @"      <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n"
     @"    </radialGradient>\n"
+    @"    <linearGradient id=\"lip\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
+    @"      <stop offset=\"0%\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n"
+    @"      <stop offset=\"72%\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n"
+    @"      <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.16\"/>\n"
+    @"    </linearGradient>\n"
     @"  </defs>\n"
-    @"  <rect x=\"18\" y=\"18\" width=\"988\" height=\"988\" rx=\"216\" ry=\"216\" fill=\"url(#rubyBody)\" stroke=\"url(#glassRim)\" stroke-width=\"16\"/>\n"
-    @"  <rect x=\"34\" y=\"34\" width=\"956\" height=\"956\" rx=\"200\" ry=\"200\" fill=\"url(#innerGlow)\"/>\n"
-    @"  <path d=\"M 218 46 L 806 46 C 905 46 978 119 978 218 L 978 395 C 805 470 219 470 46 395 L 46 218 C 46 119 119 46 218 46 Z\" fill=\"url(#topGloss)\"/>\n"
-    @"  <path d=\"M 512 246 L 764 520 L 620 520 L 620 770 L 404 770 L 404 520 L 260 520 Z\" fill=\"none\" stroke=\"#5C0310\" stroke-opacity=\"0.38\" stroke-width=\"62\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"translate(0,12)\"/>\n"
-    @"  <path d=\"M 512 246 L 764 520 L 620 520 L 620 770 L 404 770 L 404 520 L 260 520 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.96\" stroke-width=\"62\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n"
+    @"  <rect x=\"0\" y=\"0\" width=\"1024\" height=\"1024\" fill=\"url(#lip)\"/>\n"
+    @"  <rect x=\"0\" y=\"0\" width=\"1024\" height=\"1024\" fill=\"url(#dish)\"/>\n"
+    @"  <ellipse cx=\"512\" cy=\"250\" rx=\"640\" ry=\"330\" fill=\"url(#sheen)\"/>\n"
     @"</svg>\n";
 }
 
@@ -226,30 +187,43 @@ static void writeLightWoodBackground(NSString *outPath) {
     [[rep representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:outPath atomically:YES];
 }
 
-static void writeSingleLayerTileIconBundle(NSString *bundleDir, NSString *svgFile, NSString *layerName) {
+/* One keycap .icon bundle: darker-red gradient fill, a non-glass full-bleed shading layer
+ * and a white Liquid Glass glyph layer. */
+static void writeKeycapIconBundle(NSString *bundleDir, NSString *glyphSVG, NSString *layerName) {
     NSFileManager *fm = [NSFileManager defaultManager];
+    [fm removeItemAtPath:bundleDir error:NULL];
     NSString *assetsDir = [bundleDir stringByAppendingPathComponent:@"Assets"];
     [fm createDirectoryAtPath:assetsDir withIntermediateDirectories:YES attributes:nil error:NULL];
+    NSString *glyphFile = [layerName stringByAppendingString:@".svg"];
+    [glyphSVG writeToFile:[assetsDir stringByAppendingPathComponent:glyphFile]
+               atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+    [keycapShadeSVG() writeToFile:[assetsDir stringByAppendingPathComponent:@"KeycapShade.svg"]
+                       atomically:YES encoding:NSUTF8StringEncoding error:NULL];
 
-    /* Strictly ONE layer inside ONE group — shiny red block of Liquid Glass! */
     NSDictionary *iconJSON = @{
         @"fill": @{
             @"linear-gradient": @[
-                @"display-p3:0.92,0.12,0.22,1.000",
-                @"display-p3:0.58,0.03,0.11,1.000"
+                @"display-p3:0.74,0.08,0.12,1.000",
+                @"display-p3:0.50,0.03,0.07,1.000"
             ],
             @"orientation": @{
-                @"start": @{ @"x": @0.15, @"y": @0.0 },
-                @"stop":  @{ @"x": @0.85, @"y": @1.0 }
+                @"start": @{ @"x": @0.5, @"y": @0.0 },
+                @"stop":  @{ @"x": @0.5, @"y": @1.0 }
             }
         },
         @"groups": @[
             @{
-                @"name": @"RedGlassBlock",
-                @"shadow": @{ @"kind": @"layer-color", @"opacity": @0.55 },
-                @"translucency": @{ @"enabled": @YES, @"value": @0.30 },
+                @"name": @"Glyph",
+                @"shadow": @{ @"kind": @"neutral", @"opacity": @0.45 },
+                @"translucency": @{ @"enabled": @YES, @"value": @0.15 },
                 @"layers": @[
-                    @{ @"image-name": svgFile, @"name": layerName, @"glass": @YES }
+                    @{ @"image-name": glyphFile, @"name": layerName, @"glass": @YES }
+                ]
+            },
+            @{
+                @"name": @"Keycap",
+                @"layers": @[
+                    @{ @"image-name": @"KeycapShade.svg", @"name": @"KeycapShade", @"glass": @NO }
                 ]
             }
         ],
@@ -257,71 +231,35 @@ static void writeSingleLayerTileIconBundle(NSString *bundleDir, NSString *svgFil
             @"squares": @"shared"
         }
     };
-
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:iconJSON options:NSJSONWritingPrettyPrinted error:NULL];
     [jsonData writeToFile:[bundleDir stringByAppendingPathComponent:@"icon.json"] atomically:YES];
-}
-
-static void writeShiftAppIconBundle(NSString *bundleDir) {
-    NSFileManager *fm = [NSFileManager defaultManager];
-    [fm removeItemAtPath:bundleDir error:NULL];
-    NSString *assetsDir = [bundleDir stringByAppendingPathComponent:@"Assets"];
-    [fm createDirectoryAtPath:assetsDir withIntermediateDirectories:YES attributes:nil error:NULL];
-    [shiftKeyAppIconSVG() writeToFile:[assetsDir stringByAppendingPathComponent:@"ShiftKey.svg"]
-                           atomically:YES encoding:NSUTF8StringEncoding error:NULL];
-    writeSingleLayerTileIconBundle(bundleDir, @"ShiftKey.svg", @"ShiftKey");
 }
 
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
         NSString *resDir = (argc > 1) ? [NSString stringWithUTF8String:argv[1]] : @"Resources";
+        BOOL withWood = (argc > 2) && strcmp(argv[2], "--wood") == 0;
         NSFileManager *fm = [NSFileManager defaultManager];
         [fm createDirectoryAtPath:resDir withIntermediateDirectories:YES attributes:nil error:NULL];
 
-        /* 26 letters A..Z */
-        for (int i = 0; i < 26; i++) {
-            NSString *ch = [NSString stringWithFormat:@"%c", 'A' + i];
-            NSString *bundleDir = [resDir stringByAppendingPathComponent:[NSString stringWithFormat:@"Tile%@.icon", ch]];
-            NSString *assetsDir = [bundleDir stringByAppendingPathComponent:@"Assets"];
-            [fm createDirectoryAtPath:assetsDir withIntermediateDirectories:YES attributes:nil error:NULL];
-
-            NSString *svgFile = [NSString stringWithFormat:@"RedGlass%@.svg", ch];
-            [singleLayerRedGlassSVG(ch) writeToFile:[assetsDir stringByAppendingPathComponent:svgFile]
-                                         atomically:YES encoding:NSUTF8StringEncoding error:NULL];
-            writeSingleLayerTileIconBundle(bundleDir, svgFile, [NSString stringWithFormat:@"RedGlass%@", ch]);
+        NSMutableArray *chars = [NSMutableArray array];
+        for (int i = 0; i < 26; i++) [chars addObject:[NSString stringWithFormat:@"%c", 'A' + i]];
+        for (int d = 0; d < 10; d++) [chars addObject:[NSString stringWithFormat:@"%d", d]];
+        for (NSString *ch in chars) {
+            writeKeycapIconBundle([resDir stringByAppendingPathComponent:[NSString stringWithFormat:@"Tile%@.icon", ch]],
+                                  keycapGlyphSVG(ch), [NSString stringWithFormat:@"Glyph%@", ch]);
         }
+        /* "." for extension "._-" and "!" for extension "._!" */
+        writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"TileDot.icon"], keycapGlyphSVG(@"."), @"GlyphDot");
+        writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"TileExcl.icon"], keycapGlyphSVG(@"!"), @"GlyphExcl");
 
-        /* 10 digits 0..9 */
-        for (int d = 0; d < 10; d++) {
-            NSString *ch = [NSString stringWithFormat:@"%d", d];
-            NSString *bundleDir = [resDir stringByAppendingPathComponent:[NSString stringWithFormat:@"Tile%@.icon", ch]];
-            NSString *assetsDir = [bundleDir stringByAppendingPathComponent:@"Assets"];
-            [fm createDirectoryAtPath:assetsDir withIntermediateDirectories:YES attributes:nil error:NULL];
+        /* Shift-key AppIcon */
+        writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"AppIcon.icon"], shiftKeyGlyphSVG(), @"ShiftKey");
 
-            NSString *svgFile = [NSString stringWithFormat:@"RedGlass%@.svg", ch];
-            [singleLayerRedGlassSVG(ch) writeToFile:[assetsDir stringByAppendingPathComponent:svgFile]
-                                         atomically:YES encoding:NSUTF8StringEncoding error:NULL];
-            writeSingleLayerTileIconBundle(bundleDir, svgFile, [NSString stringWithFormat:@"RedGlass%@", ch]);
-        }
+        /* The light wood base is regenerated only on request (it feeds generate_xmas_bg). */
+        if (withWood) writeLightWoodBackground([resDir stringByAppendingPathComponent:@"light-wood-bg.png"]);
 
-        /* 1 period "." tile for extension "._-" */
-        {
-            NSString *bundleDir = [resDir stringByAppendingPathComponent:@"TileDot.icon"];
-            NSString *assetsDir = [bundleDir stringByAppendingPathComponent:@"Assets"];
-            [fm createDirectoryAtPath:assetsDir withIntermediateDirectories:YES attributes:nil error:NULL];
-            [singleLayerRedGlassDotSVG() writeToFile:[assetsDir stringByAppendingPathComponent:@"RedGlassDot.svg"]
-                                          atomically:YES encoding:NSUTF8StringEncoding error:NULL];
-            writeSingleLayerTileIconBundle(bundleDir, @"RedGlassDot.svg", @"RedGlassDot");
-        }
-
-        /* Shiny ruby-red glass Shift-key AppIcon */
-        writeShiftAppIconBundle([resDir stringByAppendingPathComponent:@"AppIcon.icon"]);
-        [fm removeItemAtPath:[resDir stringByAppendingPathComponent:@"GhostAppIcon512.png"] error:NULL];
-
-        /* Huge uniform seamless light wood tabletop */
-        writeLightWoodBackground([resDir stringByAppendingPathComponent:@"light-wood-bg.png"]);
-
-        printf("Generated 37 single-layer red glass tiles (A-Z, 0-9, .) + Shift-key AppIcon + 3400x2200 light wood bg in %s\n",
+        printf("Generated 38 Fira Code Bold dark-red Liquid Glass keycaps (A-Z, 0-9, ., !) + Shift-key AppIcon in %s\n",
                [resDir UTF8String]);
     }
     return 0;

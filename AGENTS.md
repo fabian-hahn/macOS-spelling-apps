@@ -20,7 +20,7 @@ Captures every architectural decision, macOS Finder / Icon Composer / LaunchServ
 
 | App | Bundle Path | Bundle ID | Extensions | Icon Strategy | DMG Layout & Background |
 |---|---|---|---|---|---|
-| **Document Letters** (ships as **Xmas 2026**) | `DocumentLetters/build/Xmas 2026.app` | `com.effhaa.xmas2026` (UTIs: `com.effhaa.xmas2026.tile.*`) | `._A`..`._Z`, `._0`..`._9`, `._-` (period `.`) | **Single-layer shiny ruby-red glass `.icon` bundles** (37 `Tile*.icon` + Shift-key `AppIcon.icon`) with CoreText-outlined SF Pro Bold white glyphs. `AppIcon.icns` and all 37 `Tile*.icns` are padded to the `412×412 @ (50,50)` app-icon grid so tiles match the Shift app icon size. **No `Assets.car`** — `.icns` only (max 256 px), see §3.6. | Huge uniform light wood (`3400×2200`, `light-wood-bg.png`), `960×664`: `DASBURO.COM` top row (first 7 letters tagged with 7 Finder color labels), `2 0 2 7` centered beneath, generous wood gap, German **QWERTZ** keyboard (`Q..P`, `A..L`, `[Shift App] Y..M`). Period tile is NOT on the keyboard (only in `DASBURO.COM`). |
+| **Document Letters** (ships as **Xmas 2026**) | `DocumentLetters/build/Xmas 2026.app` | `com.effhaa.xmas2026` (UTIs: `com.effhaa.xmas2026.tile.*`) | `._A`..`._Z`, `._0`..`._9`, `._-` (period `.`), `._!` (exclamation) | **Dark-red Liquid Glass keycaps** (38 `Tile*.icon` + Shift-key `AppIcon.icon`): darker-red gradient icon fill + full-bleed non-glass `KeycapShade.svg` (polished sheen, dish, lower lip) + white **Fira Code Bold** glyph as a Liquid Glass layer. Single edge (no own rounded rect/stroke → the icon mask is the only outline). All `.icns` padded to the `412×412 @ (50,50)` grid. **No `Assets.car`** — `.icns` only (max 256 px), see §3.6. | `1160×664` window on `build/xmas-bg.png` (3400×2200, generated from `light-wood-bg.png` by `generate_xmas_bg.m`): large Christmas tree on the left (~1/3 cut off), German-style presents under it, sled + candy canes + Zimtsterne scattered. Top row `HAPPY 2027!` (half-step word gap), German **QWERTZ** keyboard (`Q..P`, `A..L`, `[Shift App] Y..M`) centered at x=730 right of the tree. `.` and `!` are not on the keyboard. |
 | **TypeIconScrabble** | `TypeIconScrabble/build/TypeIconScrabble.app` | `de.iconviewer.typeiconscrabble` | `.A-`..`.Z-`, `.0-`..`.9-` | **Zero pixel assets.** Documents use `UTTypeIconText` + `UTTypeSymbolName` + `ISDocumentIconConfiguration.ISSymbolName` (36 distinct SF Symbols). App icon uses `CFBundleIcons.ISGraphicIconConfiguration.ISSymbolName = "puzzlepiece.fill"` (no background/text → macOS renders default System Blue Liquid Glass squircle). | Plain Finder window (`920×540`), `2 0 2 7` top-center, 3 rows `A–Z` bottom, app bottom-left. |
 | **LiquidScrabble** | `LiquidScrabble/build/LiquidScrabble.app` | `de.iconviewer.liquidscrabble` | `.-A`..`.-Z`, `.-0`..`.-9` | **Multi-layer Liquid Glass `.icon` bundles** (`AppIcon.icon` + 36 `Tile*.icon`): wood tile + rounded glass layer + CoreText-outlined SF Pro Bold SVG glyph. Compiled via `actool` into `Assets.car` + rendered via `ictool` to `.icns`. | Uniform seamless dark walnut wood (`wood-table-bg.png`), `860×540`, app top-left, `2 0 2 7` top-center, 3 rows `A–Z` bottom. |
 
@@ -51,7 +51,9 @@ Captures every architectural decision, macOS Finder / Icon Composer / LaunchServ
 
 ### 3.3 Icon Composer (`.icon`) & Liquid Glass Behavior
 - **No native text layers exist** in Liquid Glass / Icon Composer `.icon` bundles — all letters are compiled as vector `<path>` SVGs.
-  - `generate_tiles.m` uses `CoreText` (`CTFontCreatePathForGlyph` on `[NSFont systemFontOfSize:weight:NSFontWeightBold]` = real Apple SF Pro Bold) to outline each character into centered `1024×1024` SVG paths (remembering to Y-flip `1024.0 - y`).
+  - `DocumentLetters/scripts/generate_tiles.m` uses `CoreText` (`CTFontCreatePathForGlyph` on `FiraCode-Bold`, falling back to SF Pro Bold with a warning if the font is not installed) to outline each character into `1024×1024` SVG paths (Y-flip `1024.0 - y`). Horizontal centering uses the glyph bbox; vertical placement centers the font's **cap height**, so `.` sits on the baseline and `!` spans cap height. Fira Code is SIL OFL, so embedding outlines is fine. Its `0` is slashed by design.
+  - **Avoid double edges:** any layer that draws its own rounded rect/rim inside the icon creates a second outline next to the icon mask. Keep body shading full-bleed and let the icon `fill` + mask define the single edge.
+  - LiquidScrabble/TypeIconScrabble still use SF Pro Bold.
 - **App Icon vs. Document Icon Sizing Mismatch (Critical!):**
   - On macOS, `.app` icons are automatically inset by macOS into a `412×412 @ (50, 50)` grid inside `512×512` with an OS drop shadow, whereas custom document `.icns` files render full-bleed (`512×512`).
   - Left unadjusted, the `.app` icon looks ~20% smaller than adjacent document tiles!
@@ -96,9 +98,9 @@ We hit and solved **four separate macOS Finder/DMG bugs** in `DocumentLetters/sc
      bless --folder "/Volumes/Xmas 2026" --openfolder "/Volumes/Xmas 2026"
      ```
      before final `sync`, `hdiutil detach`, and `hdiutil convert -format UDZO`.
-4. **Finder Color Tags (`label index`) on `DASBURO`:**
+4. **Finder Color Tags (`label index`)** (used on the former `DASBURO` banner, removed for the Xmas card):
    - AppleScript `set label index of item s of volAlias to <N>` writes classic Finder tag dots:
-     `2` = Red (`D`), `1` = Orange (`A`), `3` = Yellow (`S`), `6` = Green (`B`), `4` = Blue (`U`), `5` = Purple (`R`), `7` = Gray (`O`).
+     `2` = Red, `1` = Orange, `3` = Yellow, `6` = Green, `4` = Blue, `5` = Purple, `7` = Gray.
 5. **RW DMG temp image size:**
    - Must have enough free space for `.app` + 38 `.icns` + wood PNG + `.DS_Store`: `250m` (`DocumentLetters`), `120m` (`LiquidScrabble`), `20m` (`TypeIconScrabble`). Final `UDZO` (`zlib-level=9`) compresses tightly.
 6. **Note on Finder "Snap to Grid":**
@@ -116,7 +118,15 @@ We hit and solved **four separate macOS Finder/DMG bugs** in `DocumentLetters/sc
 - Source folder and scripts keep the `DocumentLetters` name; the **shipped** product is renamed: app `Xmas 2026.app` (executable `Xmas2026`, `CFBundleName`/`DisplayName` = `Xmas 2026`, bundle ID `com.effhaa.xmas2026`, UTIs `com.effhaa.xmas2026.tile.*`, kind strings `Xmas 2026 Letter A`…), DMG volume `Xmas 2026`, file `DocumentLetters/build/Xmas-2026.dmg`. File extensions (`._A`…) are unchanged.
 - The DMG builder places the app via AppleScript `if s starts with "Xmas 2026"` — keep it in sync with the app name.
 - After renaming, unregister stale LaunchServices entries (`lsregister -u <old path>` incl. `/Volumes/<old volume>/<old app>`, then `lsregister -gc`) so two type IDs don't claim the same extensions.
+- **Bottom keyboard = drag-out letter palette, kept as-is (owner decision 2026-12-18):** recipients drag single tiles into their own Finder window. Repeated letters trigger Finder's "Replace / Keep both" dialog and copies keep visible names/extensions — accepted: recipients rename files themselves, and most users have filename extensions visible anyway. No duplicate tiles in the palette, no "message maker" app feature.
 - **Gmail blocks `.dmg` attachments** (support.google.com/mail/answer/6590), also inside `.zip`/`.tgz` and password-protected archives. Personal Gmail send limit is 25 MB (answer/6584). Distribute the card as a **link** (Google Drive or the GitHub `latest` release), not as an attachment.
+
+### 3.8 Xmas Background & Layout Coupling
+- `generate_xmas_bg.m` draws in **window points** (1 px = 1 pt, top-left origin) inside `WIN_W×WIN_H` = `1160×664`; tile positions live in `build_2027_dmg.m` (`cx = 730`, rows y = 120 / 388 / 476 / 564, step 78). **Change both together**: decorations are placed in the free wood between tile rows (gap band y≈180–340, bottom-right corner, under the tree).
+- **Keep designed decorations above y ≈ 632:** a Finder path bar (per-user setting) covers the bottom ~28 pt of the window.
+- **Users resize the window:** everything outside the designed `1160×664` area gets an even scatter of small presents, candy canes, Zimtsterne, baubles and sleds (`scatterOutsideWindow`, min spacing 210 pt, ~120 items) so enlarged windows never show empty wood.
+- The background is **generated at build time** (`make dmg` → `build/xmas-bg.png`, deterministic `srand48(2026)`), not committed. The window background is 1x; decorations are slightly soft on Retina (a 2x multi-rep TIFF would fix that, at the cost of DMG size).
+- Preview without Finder: render tiles with `ictool` and composite them over the background at the DMG positions (Finder icon positions are icon centers; at icon size 78 the visible keycap is ~63 pt).
 
 ---
 
@@ -147,13 +157,14 @@ We hit and solved **four separate macOS Finder/DMG bugs** in `DocumentLetters/sc
     ├── Info.plist
     ├── main.m
     ├── Resources/
-    │   ├── AppIcon.icon/ (Shift key) + Tile[A-Z0-9].icon/ + TileDot.icon/
-    │   └── light-wood-bg.png                 # 3400x2200 uniform light wood
+    │   ├── AppIcon.icon/ (Shift key) + Tile[A-Z0-9].icon/ + TileDot.icon/ + TileExcl.icon/
+    │   └── light-wood-bg.png                 # 3400x2200 uniform light wood (base for xmas-bg)
     └── scripts/
-        ├── generate_tiles.m                  # CoreText SF Pro Bold SVG + red glass .icon + light wood generator
+        ├── generate_tiles.m                  # Fira Code Bold keycap .icon generator (`--wood` also regenerates light wood)
+        ├── generate_xmas_bg.m                # draws tree/presents/sled/candy canes on the wood -> build/xmas-bg.png
         ├── build_tiles.sh                    # ictool + 412x412@(50,50) pad_tile + iconutil + oxipng (no actool/Assets.car)
         ├── repack_icns.py                    # swaps oxipng-optimized PNG bytes back into iconutil's .icns
-        └── build_2027_dmg.m                  # DASBURO.COM + 2027 + QWERTZ + vstl=icnv injection + bless
+        └── build_2027_dmg.m                  # HAPPY 2027! + QWERTZ + vstl=icnv injection + bless
 ```
 
 ---
@@ -258,7 +269,7 @@ make release
 
 ## 6. Suggested Next Steps (Document Letters)
 
-1. **Verify on a clean macOS machine:** Download `Xmas-2026.dmg` from the `latest` GitHub Release on a fresh Mac (app never registered) and check: auto-open on mount, Icon View (`vstl='icnv'`), QWERTZ/`DASBURO.COM`/`2027` layout positions, Finder color tags, hidden extensions, and Shift `AppIcon` vs. `Tile*` size parity.
+1. **Verify on a clean macOS machine:** Download `Xmas-2026.dmg` from the `latest` GitHub Release on a fresh Mac (app never registered) and check: auto-open on mount, Icon View (`vstl='icnv'`), `HAPPY 2027!`/QWERTZ layout positions over the tree/decorations, hidden extensions, and Shift `AppIcon` vs. `Tile*` size parity.
 2. **Universal Binary (optional):** `DocumentLetters/Makefile` compiles host-only (`clang -O2 ... main.m`). Add `-arch arm64 -arch x86_64` if the DMG should run on Intel Macs.
 3. **Factor `.DS_Store` helper (later):** If more Document Letters DMG themes/layouts are added, extract `injectVstlIconView()` from `DocumentLetters/scripts/build_2027_dmg.m` into a reusable helper.
 4. **Deprioritized:** Porting DMG reliability fixes to `LiquidScrabble` / `TypeIconScrabble` — only on explicit request.

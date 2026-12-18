@@ -31,13 +31,18 @@ tiles: register
 		touch "build/sample-tiles/$$c._$$c"; \
 		SetFile -a E "build/sample-tiles/$$c._$$c" 2>/dev/null || true; \
 	done
-	@touch "build/sample-tiles/dot._-"
-	@SetFile -a E "build/sample-tiles/dot._-" 2>/dev/null || true
-	@echo "Created 37 sample tiles in build/sample-tiles/"
+	@touch "build/sample-tiles/dot._-" "build/sample-tiles/excl._!"
+	@SetFile -a E "build/sample-tiles/dot._-" "build/sample-tiles/excl._!" 2>/dev/null || true
+	@echo "Created 38 sample tiles in build/sample-tiles/"
 
-dmg: register
+build/xmas-bg.png: scripts/generate_xmas_bg.m Resources/light-wood-bg.png
+	@mkdir -p build
+	clang -fobjc-arc -O2 -Wall -Wextra scripts/generate_xmas_bg.m -o build/generate_xmas_bg -framework Cocoa
+	./build/generate_xmas_bg Resources/light-wood-bg.png build/xmas-bg.png
+
+dmg: register build/xmas-bg.png
 	clang -fobjc-arc -O2 -Wall -Wextra scripts/build_2027_dmg.m -o build/build_2027_dmg -framework Cocoa
-	./build/build_2027_dmg "$(APP_BUNDLE)" Resources/light-wood-bg.png "$(DMG_OUT)"
+	./build/build_2027_dmg "$(APP_BUNDLE)" build/xmas-bg.png "$(DMG_OUT)"
 
 clean:
 	rm -rf build

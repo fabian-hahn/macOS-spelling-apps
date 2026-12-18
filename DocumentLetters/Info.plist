@@ -21,7 +21,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
-	<string>9</string>
+	<string>10</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon.icns</string>
 	<key>LSMinimumSystemVersion</key>
@@ -32,7 +32,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter A</string>
+			<string>Xmas 2026 Letter A</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -51,7 +51,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter B</string>
+			<string>Xmas 2026 Letter B</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -70,7 +70,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter C</string>
+			<string>Xmas 2026 Letter C</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -89,7 +89,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter D</string>
+			<string>Xmas 2026 Letter D</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -108,7 +108,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter E</string>
+			<string>Xmas 2026 Letter E</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -127,7 +127,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter F</string>
+			<string>Xmas 2026 Letter F</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -146,7 +146,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter G</string>
+			<string>Xmas 2026 Letter G</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -165,7 +165,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter H</string>
+			<string>Xmas 2026 Letter H</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -184,7 +184,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter I</string>
+			<string>Xmas 2026 Letter I</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -203,7 +203,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter J</string>
+			<string>Xmas 2026 Letter J</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -222,7 +222,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter K</string>
+			<string>Xmas 2026 Letter K</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -241,7 +241,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter L</string>
+			<string>Xmas 2026 Letter L</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -260,7 +260,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter M</string>
+			<string>Xmas 2026 Letter M</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -279,7 +279,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter N</string>
+			<string>Xmas 2026 Letter N</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -298,7 +298,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter O</string>
+			<string>Xmas 2026 Letter O</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -317,7 +317,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter P</string>
+			<string>Xmas 2026 Letter P</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -336,7 +336,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter Q</string>
+			<string>Xmas 2026 Letter Q</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -355,7 +355,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter R</string>
+			<string>Xmas 2026 Letter R</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -374,7 +374,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter S</string>
+			<string>Xmas 2026 Letter S</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -393,7 +393,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter T</string>
+			<string>Xmas 2026 Letter T</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -412,7 +412,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter U</string>
+			<string>Xmas 2026 Letter U</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -431,7 +431,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter V</string>
+			<string>Xmas 2026 Letter V</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -450,7 +450,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter W</string>
+			<string>Xmas 2026 Letter W</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -469,7 +469,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter X</string>
+			<string>Xmas 2026 Letter X</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -488,7 +488,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter Y</string>
+			<string>Xmas 2026 Letter Y</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -507,7 +507,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter Z</string>
+			<string>Xmas 2026 Letter Z</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -526,7 +526,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter 0</string>
+			<string>Xmas 2026 Letter 0</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -544,7 +544,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter 1</string>
+			<string>Xmas 2026 Letter 1</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -562,7 +562,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter 2</string>
+			<string>Xmas 2026 Letter 2</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -580,7 +580,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter 3</string>
+			<string>Xmas 2026 Letter 3</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -598,7 +598,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter 4</string>
+			<string>Xmas 2026 Letter 4</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -616,7 +616,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter 5</string>
+			<string>Xmas 2026 Letter 5</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -634,7 +634,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter 6</string>
+			<string>Xmas 2026 Letter 6</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -652,7 +652,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter 7</string>
+			<string>Xmas 2026 Letter 7</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -670,7 +670,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter 8</string>
+			<string>Xmas 2026 Letter 8</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -688,7 +688,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter 9</string>
+			<string>Xmas 2026 Letter 9</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -706,7 +706,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Document Letter Period</string>
+			<string>Xmas 2026 Letter Period</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -721,6 +721,24 @@
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>TileDot.icns</string>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Xmas 2026 Letter Exclamation</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.effhaa.xmas2026.tile.excl</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>_!</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileExcl.icns</string>
 		</dict>
 	</array>
 	<key>UTExportedTypeDeclarations</key>
@@ -1453,6 +1471,25 @@
 			</dict>
 			<key>UTTypeIconFile</key>
 			<string>TileDot.icns</string>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.excl</string>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter Exclamation</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>_!</string>
+				</array>
+			</dict>
+			<key>UTTypeIconFile</key>
+			<string>TileExcl.icns</string>
 		</dict>
 	</array>
 </dict>

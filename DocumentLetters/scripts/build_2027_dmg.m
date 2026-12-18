@@ -97,18 +97,17 @@ static BOOL injectVstlIconView(NSString *dsStorePath) {
 
 /*
  * Builds Xmas-2026.dmg containing:
- *   - "DASBURO.COM" shiny red glass tiles centered across the top row
- *   - "2 0 2 7" shiny red glass tiles centered underneath
- *   - German QWERTZ keyboard rows along the bottom (Q..P, A..L, Y..M)
+ *   - "HAPPY 2027!" dark-red keycap tiles across the top row
+ *   - German QWERTZ keyboard rows along the bottom (Q..P, A..L, Y..M) = drag-out letter palette
  *   - "Xmas 2026.app" (Shift key icon) placed left next to Y on the bottom row
- *   - Huge uniform light wood background (.background/wood.png)
+ *   - 3400x2200 Christmas wood background (.background/xmas.png, from generate_xmas_bg)
  *
- * Usage: build_2027_dmg <path/to/Xmas 2026.app> <path/to/light-wood-bg.png> <out.dmg>
+ * Usage: build_2027_dmg <path/to/Xmas 2026.app> <path/to/xmas-bg.png> <out.dmg>
  */
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
         if (argc < 4) {
-            fprintf(stderr, "Usage: %s <Xmas 2026.app> <light-wood-bg.png> <out.dmg>\n", argv[0]);
+            fprintf(stderr, "Usage: %s <Xmas 2026.app> <xmas-bg.png> <out.dmg>\n", argv[0]);
             return 1;
         }
         NSString *appSrc = [[NSString stringWithUTF8String:argv[1]] stringByStandardizingPath];
@@ -131,7 +130,7 @@ int main(int argc, const char *argv[]) {
         rc = system("hdiutil attach -readwrite -noverify -noautoopen /tmp/xmas_2026_rw.dmg >/dev/null");
         if (rc != 0 || ![fm fileExistsAtPath:mountDir]) { fprintf(stderr, "hdiutil attach failed\n"); return 1; }
 
-        /* 2. Copy "Xmas 2026.app" and light wood background into the volume */
+        /* 2. Copy "Xmas 2026.app" and the Christmas background into the volume */
         NSString *appDst = [mountDir stringByAppendingPathComponent:@"Xmas 2026.app"];
         NSString *dittoCmd = [NSString stringWithFormat:@"ditto \"%@\" \"%@\"", appSrc, appDst];
         rc = system([dittoCmd UTF8String]);
@@ -143,51 +142,47 @@ int main(int argc, const char *argv[]) {
 
         NSString *bgDir = [mountDir stringByAppendingPathComponent:@".background"];
         [fm createDirectoryAtPath:bgDir withIntermediateDirectories:YES attributes:nil error:NULL];
-        NSString *bgDst = [bgDir stringByAppendingPathComponent:@"wood.png"];
+        NSString *bgDst = [bgDir stringByAppendingPathComponent:@"xmas.png"];
         [fm copyItemAtPath:woodSrc toPath:bgDst error:NULL];
 
-        /* 3. Create 41 red glass tile files:
-         *    Top row:       D A S B U R O . C O M  (11 tiles, centered; DASBURO tagged with 7 Finder colors)
-         *    Underneath:    2 0 2 7                (4 tiles, centered)
-         *    (generous wood space between top banner and keyboard)
-         *    Keyboard rows: Q W E R T Z U I O P    (10 tiles, German QWERTZ)
-         *                   A S D F G H J K L      (9 tiles, staggered)
-         *                   [Shift App] Y X C V B N M  (Shift at x=129, Y..M at 207..675)
+        /* 3. Create the tile files (layout must match scripts/generate_xmas_bg.m, WIN_W x WIN_H):
+         *    Top row:       H A P P Y   2 0 2 7 !   (half-step gap between words)
+         *    Keyboard rows: Q W E R T Z U I O P     (German QWERTZ, right of the Christmas tree)
+         *                   A S D F G H J K L       (staggered)
+         *                   [Shift App] Y X C V B N M
          */
         NSMutableArray *placements = [NSMutableArray array];
-        const int W = 960;
+        const int W = 1160;
         const int H = 664;
         const int stepX = 78;
+        const int cx = 730;            /* center of the area right of the tree */
 
-        NSArray *brandExts = @[@"_D", @"_A", @"_S", @"_B", @"_U", @"_R", @"_O", @"_-", @"_C", @"_O", @"_M"];
-        int brandStartX = (W - ((int)[brandExts count] - 1) * stepX) / 2; /* 90..870 */
-        for (NSUInteger i = 0; i < [brandExts count]; i++) {
-            [placements addObject:@[brandExts[i], @(brandStartX + (int)i * stepX), @(86)]];
-        }
-
-        NSArray *yearExts = @[@"_2", @"_0", @"_2", @"_7"];
-        int yearStartX = (W - ((int)[yearExts count] - 1) * stepX) / 2; /* 363..597 */
-        for (NSUInteger i = 0; i < [yearExts count]; i++) {
-            [placements addObject:@[yearExts[i], @(yearStartX + (int)i * stepX), @(176)]];
+        NSArray *msgExts = @[@"_H", @"_A", @"_P", @"_P", @"_Y", @"", @"_2", @"_0", @"_2", @"_7", @"_!"];
+        int mx = cx - 370;             /* 9 full steps + 1 half step = 741 pt wide */
+        for (NSString *e in msgExts) {
+            if ([e length] == 0) { mx += stepX / 2; continue; }
+            [placements addObject:@[e, @(mx), @(120)]];
+            mx += stepX;
         }
 
         NSArray *row1 = @[@"_Q",@"_W",@"_E",@"_R",@"_T",@"_Z",@"_U",@"_I",@"_O",@"_P"];
-        int r1StartX = (W - ((int)[row1 count] - 1) * stepX) / 2; /* 129..831 */
+        int r1StartX = cx - ((int)[row1 count] - 1) * stepX / 2; /* 379..1081 */
         for (NSUInteger c = 0; c < [row1 count]; c++) {
             [placements addObject:@[row1[c], @(r1StartX + (int)c * stepX), @(388)]];
         }
 
         NSArray *row2 = @[@"_A",@"_S",@"_D",@"_F",@"_G",@"_H",@"_J",@"_K",@"_L"];
-        int r2StartX = r1StartX + (stepX / 2); /* 168..792 */
+        int r2StartX = r1StartX + (stepX / 2);
         for (NSUInteger c = 0; c < [row2 count]; c++) {
             [placements addObject:@[row2[c], @(r2StartX + (int)c * stepX), @(476)]];
         }
 
         NSArray *row3 = @[@"_Y",@"_X",@"_C",@"_V",@"_B",@"_N",@"_M"];
-        int r3StartX = r1StartX + stepX; /* 207..675 (Shift key sits left of Y at x=129) */
+        int r3StartX = r1StartX + stepX; /* Shift key (the app) sits left of Y at r1StartX */
         for (NSUInteger c = 0; c < [row3 count]; c++) {
             [placements addObject:@[row3[c], @(r3StartX + (int)c * stepX), @(564)]];
         }
+        NSString *appPos = [NSString stringWithFormat:@"{%d, 564}", r1StartX];
 
         NSMutableString *coordList = [NSMutableString stringWithString:@"{"];
         for (NSUInteger i = 0; i < [placements count]; i++) {
@@ -234,19 +229,11 @@ int main(int argc, const char *argv[]) {
             @"      set s to (nm as text)\n"
             @"      try\n"
             @"        if s starts with \"Xmas 2026\" then\n"
-            @"          set position of item s of volAlias to {129, 564}\n"
+            @"          set position of item s of volAlias to %@\n"
             @"        else\n"
             @"          set idx to (length of s) - 3\n"
             @"          if idx ≥ 1 and idx ≤ (count of coords) then\n"
             @"            set position of item s of volAlias to item idx of coords\n"
-            @"            -- Apply distinct Finder color tags to DASBURO letters (idx 1..7)\n"
-            @"            if idx = 1 then set label index of item s of volAlias to 2\n"
-            @"            if idx = 2 then set label index of item s of volAlias to 1\n"
-            @"            if idx = 3 then set label index of item s of volAlias to 3\n"
-            @"            if idx = 4 then set label index of item s of volAlias to 6\n"
-            @"            if idx = 5 then set label index of item s of volAlias to 4\n"
-            @"            if idx = 6 then set label index of item s of volAlias to 5\n"
-            @"            if idx = 7 then set label index of item s of volAlias to 7\n"
             @"          end if\n"
             @"        end if\n"
             @"      end try\n"
@@ -259,7 +246,7 @@ int main(int argc, const char *argv[]) {
             @"    close\n"
             @"  end tell\n"
             @"end tell\n",
-            mountDir, bgDst, coordList, volName, 160 + W, 120 + H + 28];
+            mountDir, bgDst, coordList, volName, 160 + W, 120 + H + 28, appPos];
 
         NSString *scptFile = @"/tmp/style_dl_2027_dmg.applescript";
         [appleScript writeToFile:scptFile atomically:YES encoding:NSUTF8StringEncoding error:NULL];
@@ -295,7 +282,7 @@ int main(int argc, const char *argv[]) {
         [fm removeItemAtPath:rwDmg error:NULL];
         if (rc != 0) { fprintf(stderr, "hdiutil convert failed\n"); return 1; }
 
-        printf("Created %s (DASBURO.COM + 2027 + QWERTZ keyboard + Shift app on light wood)\n", [finalDmg UTF8String]);
+        printf("Created %s (HAPPY 2027! + QWERTZ keyboard + Shift app on Christmas wood)\n", [finalDmg UTF8String]);
     }
     return 0;
 }
