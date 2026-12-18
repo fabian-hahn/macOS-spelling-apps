@@ -8,11 +8,11 @@
 
 RELEASE_TAG ?= latest
 RELEASE_TITLE ?= macOS Spelling Apps (2027)
-RELEASE_NOTES ?= Rolling release containing TypeIconScrabble, LiquidScrabble, and Document Letters 2027 DMGs.
+RELEASE_NOTES ?= Rolling release containing TypeIconScrabble, LiquidScrabble, and Xmas 2026 (Document Letters) DMGs.
 
 DMG_1 = TypeIconScrabble/build/TypeIconScrabble-2027.dmg
 DMG_2 = LiquidScrabble/build/LiquidScrabble-2027.dmg
-DMG_3 = DocumentLetters/build/DocumentLetters-2027.dmg
+DMG_3 = DocumentLetters/build/Xmas-2026.dmg
 
 .PHONY: all dmg release publish-release clean
 

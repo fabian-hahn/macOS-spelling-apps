@@ -96,46 +96,46 @@ static BOOL injectVstlIconView(NSString *dsStorePath) {
 }
 
 /*
- * Builds DocumentLetters-2027.dmg containing:
+ * Builds Xmas-2026.dmg containing:
  *   - "DASBURO.COM" shiny red glass tiles centered across the top row
  *   - "2 0 2 7" shiny red glass tiles centered underneath
  *   - German QWERTZ keyboard rows along the bottom (Q..P, A..L, Y..M)
- *   - "Document Letters.app" (Shift key icon) placed left next to Y on the bottom row
+ *   - "Xmas 2026.app" (Shift key icon) placed left next to Y on the bottom row
  *   - Huge uniform light wood background (.background/wood.png)
  *
- * Usage: build_2027_dmg <path/to/Document Letters.app> <path/to/light-wood-bg.png> <out.dmg>
+ * Usage: build_2027_dmg <path/to/Xmas 2026.app> <path/to/light-wood-bg.png> <out.dmg>
  */
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
         if (argc < 4) {
-            fprintf(stderr, "Usage: %s <Document Letters.app> <light-wood-bg.png> <out.dmg>\n", argv[0]);
+            fprintf(stderr, "Usage: %s <Xmas 2026.app> <light-wood-bg.png> <out.dmg>\n", argv[0]);
             return 1;
         }
         NSString *appSrc = [[NSString stringWithUTF8String:argv[1]] stringByStandardizingPath];
         NSString *woodSrc = [[NSString stringWithUTF8String:argv[2]] stringByStandardizingPath];
         NSString *finalDmg = [[NSString stringWithUTF8String:argv[3]] stringByStandardizingPath];
 
-        NSString *volName = @"Document Letters 2027";
+        NSString *volName = @"Xmas 2026";
         NSString *mountDir = [NSString stringWithFormat:@"/Volumes/%@", volName];
-        NSString *rwDmg = @"/tmp/document_letters_2027_rw.dmg";
+        NSString *rwDmg = @"/tmp/xmas_2026_rw.dmg";
         NSFileManager *fm = [NSFileManager defaultManager];
 
-        system("hdiutil detach \"/Volumes/Document Letters 2027\" -force >/dev/null 2>&1 || true");
+        system("hdiutil detach \"/Volumes/Xmas 2026\" -force >/dev/null 2>&1 || true");
         [fm removeItemAtPath:rwDmg error:NULL];
         [fm removeItemAtPath:finalDmg error:NULL];
 
         /* 1. Create 250 MB HFS+ read-write DMG and mount it */
-        int rc = system("hdiutil create -size 250m -fs HFS+ -volname \"Document Letters 2027\" -ov /tmp/document_letters_2027_rw.dmg >/dev/null");
+        int rc = system("hdiutil create -size 250m -fs HFS+ -volname \"Xmas 2026\" -ov /tmp/xmas_2026_rw.dmg >/dev/null");
         if (rc != 0) { fprintf(stderr, "hdiutil create failed\n"); return 1; }
 
-        rc = system("hdiutil attach -readwrite -noverify -noautoopen /tmp/document_letters_2027_rw.dmg >/dev/null");
+        rc = system("hdiutil attach -readwrite -noverify -noautoopen /tmp/xmas_2026_rw.dmg >/dev/null");
         if (rc != 0 || ![fm fileExistsAtPath:mountDir]) { fprintf(stderr, "hdiutil attach failed\n"); return 1; }
 
-        /* 2. Copy "Document Letters.app" and light wood background into the volume */
-        NSString *appDst = [mountDir stringByAppendingPathComponent:@"Document Letters.app"];
+        /* 2. Copy "Xmas 2026.app" and light wood background into the volume */
+        NSString *appDst = [mountDir stringByAppendingPathComponent:@"Xmas 2026.app"];
         NSString *dittoCmd = [NSString stringWithFormat:@"ditto \"%@\" \"%@\"", appSrc, appDst];
         rc = system([dittoCmd UTF8String]);
-        if (rc != 0) { fprintf(stderr, "ditto Document Letters.app failed\n"); return 1; }
+        if (rc != 0) { fprintf(stderr, "ditto Xmas 2026.app failed\n"); return 1; }
 
         NSString *lsCmd = [NSString stringWithFormat:
             @"/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f \"%@\"", appDst];
@@ -233,7 +233,7 @@ int main(int argc, const char *argv[]) {
             @"    repeat with nm in allNames\n"
             @"      set s to (nm as text)\n"
             @"      try\n"
-            @"        if s starts with \"Document Letters\" then\n"
+            @"        if s starts with \"Xmas 2026\" then\n"
             @"          set position of item s of volAlias to {129, 564}\n"
             @"        else\n"
             @"          set idx to (length of s) - 3\n"
@@ -270,10 +270,10 @@ int main(int argc, const char *argv[]) {
         /* 5. Detach so Finder finishes flushing .DS_Store, then remount -nobrowse to inject vstl='icnv' */
         sleep(1);
         system("sync");
-        rc = system("hdiutil detach \"/Volumes/Document Letters 2027\" >/dev/null");
-        if (rc != 0) system("hdiutil detach \"/Volumes/Document Letters 2027\" -force >/dev/null");
+        rc = system("hdiutil detach \"/Volumes/Xmas 2026\" >/dev/null");
+        if (rc != 0) system("hdiutil detach \"/Volumes/Xmas 2026\" -force >/dev/null");
 
-        rc = system("hdiutil attach -readwrite -noverify -noautoopen -nobrowse /tmp/document_letters_2027_rw.dmg >/dev/null");
+        rc = system("hdiutil attach -readwrite -noverify -noautoopen -nobrowse /tmp/xmas_2026_rw.dmg >/dev/null");
         if (rc == 0) {
             NSString *dsPath = [mountDir stringByAppendingPathComponent:@".DS_Store"];
             if (injectVstlIconView(dsPath)) {
@@ -282,10 +282,10 @@ int main(int argc, const char *argv[]) {
                 fprintf(stderr, "Warning: could not inject vstl=icnv into %s\n", [dsPath UTF8String]);
             }
             /* Bless the volume root as the auto-open folder when double-clicking the DMG */
-            system("bless --folder \"/Volumes/Document Letters 2027\" --openfolder \"/Volumes/Document Letters 2027\" >/dev/null 2>&1 || true");
+            system("bless --folder \"/Volumes/Xmas 2026\" --openfolder \"/Volumes/Xmas 2026\" >/dev/null 2>&1 || true");
             system("sync");
-            rc = system("hdiutil detach \"/Volumes/Document Letters 2027\" >/dev/null");
-            if (rc != 0) system("hdiutil detach \"/Volumes/Document Letters 2027\" -force >/dev/null");
+            rc = system("hdiutil detach \"/Volumes/Xmas 2026\" >/dev/null");
+            if (rc != 0) system("hdiutil detach \"/Volumes/Xmas 2026\" -force >/dev/null");
         }
 
         NSString *convCmd = [NSString stringWithFormat:

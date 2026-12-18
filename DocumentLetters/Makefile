@@ -1,5 +1,5 @@
-APP_BUNDLE = build/Document Letters.app
-DMG_OUT = build/DocumentLetters-2027.dmg
+APP_BUNDLE = build/Xmas 2026.app
+DMG_OUT = build/Xmas-2026.dmg
 LSREGISTER = /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
 .PHONY: all app icons register tiles dmg regen-icons clean
@@ -9,7 +9,7 @@ all: app icons
 
 app:
 	@mkdir -p "$(APP_BUNDLE)/Contents/MacOS" "$(APP_BUNDLE)/Contents/Resources"
-	clang -O2 -Wall -Wextra -fno-objc-arc main.m -o "$(APP_BUNDLE)/Contents/MacOS/DocumentLetters" -framework Cocoa
+	clang -O2 -Wall -Wextra -fno-objc-arc main.m -o "$(APP_BUNDLE)/Contents/MacOS/Xmas2026" -framework Cocoa
 	cp Info.plist "$(APP_BUNDLE)/Contents/Info.plist"
 	printf 'APPLDLET' > "$(APP_BUNDLE)/Contents/PkgInfo"
 

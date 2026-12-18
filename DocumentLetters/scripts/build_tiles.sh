@@ -8,22 +8,15 @@ APP_RES="$3"
 ICTOOL="/Applications/Xcode.app/Contents/Applications/Icon Composer.app/Contents/Executables/ictool"
 mkdir -p "$WORK_DIR/actool" "$WORK_DIR/iconsets" "$APP_RES"
 
-# 1. Compile AppIcon.icon + all 37 Tile*.icon bundles into Assets.car
-xcrun actool \
-    "$RES_SRC/AppIcon.icon" \
-    "$RES_SRC"/Tile*.icon \
-    --compile "$WORK_DIR/actool" \
-    --output-partial-info-plist "$WORK_DIR/actool/partial-info.plist" \
-    --app-icon AppIcon \
-    --platform macosx \
-    --minimum-deployment-target 11.0 >/dev/null
-
-if [ -f "$WORK_DIR/actool/Assets.car" ]; then
-    cp "$WORK_DIR/actool/Assets.car" "$APP_RES/Assets.car"
-fi
+# 1. No Assets.car: the app icon and all tiles ship only as .icns (max 512 px), which
+#    every macOS version (pre- and post-Liquid Glass) reads via CFBundleIconFile /
+#    CFBundleTypeIconFile. Remove any stale catalog from earlier builds.
+rm -f "$APP_RES/Assets.car"
+OXIPNG="$(command -v oxipng || true)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 # 2. Compile tiny helper to frame document tile PNGs to macOS's exact 412x412@(50,50)
-#    app-icon grid inside 512x512 so letter tiles match Document Letters.app pixel-for-pixel!
+#    app-icon grid inside 512x512 so letter tiles match Xmas 2026.app pixel-for-pixel!
 PAD_HELPER="$WORK_DIR/pad_tile"
 cat > "$WORK_DIR/pad_tile.m" <<'EOF'
 #import <Cocoa/Cocoa.h>
@@ -65,8 +58,8 @@ make_icns_from_512() {
     rm -rf "$SET"
     mkdir -p "$SET"
 
+    # Max 512 px: icon_256x256@2x is the largest entry (no 512x512 / 512x512@2x duplicates).
     cp "$SRC_PNG" "$SET/icon_256x256@2x.png"
-    cp "$SRC_PNG" "$SET/icon_512x512.png"
     sips -z 256 256 "$SRC_PNG" --out "$SET/icon_256x256.png" >/dev/null
     cp "$SET/icon_256x256.png" "$SET/icon_128x128@2x.png"
     sips -z 128 128 "$SRC_PNG" --out "$SET/icon_128x128.png" >/dev/null
@@ -75,11 +68,20 @@ make_icns_from_512() {
     cp "$SET/icon_32x32.png" "$SET/icon_16x16@2x.png"
     sips -z 16  16  "$SRC_PNG" --out "$SET/icon_16x16.png" >/dev/null
 
+    # Lossless PNG recompression (~-33%) when oxipng is installed (brew install oxipng)
+    if [ -n "$OXIPNG" ]; then
+        "$OXIPNG" --opt max --strip safe -q "$SET"/*.png
+    fi
+
     iconutil -c icns "$SET" -o "$OUT_ICNS"
+    # iconutil re-encodes PNGs; put the optimized bytes back
+    if [ -n "$OXIPNG" ]; then
+        python3 "$SCRIPT_DIR/repack_icns.py" "$OUT_ICNS" "$SET"
+    fi
 }
 
-# 4. Render AppIcon.icon (full-bleed; macOS applies its own 412x412@(50,50) app grid)
-#    and all 37 Tile*.icon (framed to 412x412@(50,50) so they match AppIcon exactly!)
+# 4. Render AppIcon.icon and all 37 Tile*.icon, all framed to the classic macOS
+#    412x412@(50,50) app-icon grid so the Shift app icon and tiles match exactly.
 render_one_icon() {
     ICON_BUNDLE="$1"
     PAD_TO_APP_GRID="$2"
@@ -101,7 +103,7 @@ render_one_icon() {
     fi
 }
 
-render_one_icon "$RES_SRC/AppIcon.icon" 0
+render_one_icon "$RES_SRC/AppIcon.icon" 1
 
 PIDS=""
 COUNT=0
@@ -116,4 +118,4 @@ for b in "$RES_SRC"/Tile*.icon; do
 done
 for p in $PIDS; do wait "$p"; done
 
-echo "Compiled Assets.car + Shift-key AppIcon.icns + 37 shiny red glass Tile*.icns into $APP_RES"
+echo "Compiled Shift-key AppIcon.icns + 37 shiny red glass Tile*.icns into $APP_RES"

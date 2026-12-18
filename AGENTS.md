@@ -3,6 +3,8 @@
 Handoff & technical knowledge base for [`fabian-hahn/macOS-spelling-apps`](https://github.com/fabian-hahn/macOS-spelling-apps).
 Captures every architectural decision, macOS Finder / Icon Composer / LaunchServices gotcha, and exact build/release command learned while building these apps and their custom-styled DMG disk images.
 
+> **🎯 Current focus: `Document Letters` (`DocumentLetters/`).** It is the primary, actively developed app. `TypeIconScrabble` and `LiquidScrabble` are kept as reference/legacy: don't spend effort on them (e.g. porting DMG fixes) unless explicitly asked, but don't break their builds either.
+
 ---
 
 ## 1. Project Concept & Repository Rules
@@ -14,17 +16,17 @@ Captures every architectural decision, macOS Finder / Icon Composer / LaunchServ
 
 ---
 
-## 2. The Three Apps & Current State
+## 2. The Three Apps & Current State (Document Letters = primary)
 
 | App | Bundle Path | Bundle ID | Extensions | Icon Strategy | DMG Layout & Background |
 |---|---|---|---|---|---|
+| **Document Letters** (ships as **Xmas 2026**) | `DocumentLetters/build/Xmas 2026.app` | `com.effhaa.xmas2026` (UTIs: `com.effhaa.xmas2026.tile.*`) | `._A`..`._Z`, `._0`..`._9`, `._-` (period `.`) | **Single-layer shiny ruby-red glass `.icon` bundles** (37 `Tile*.icon` + Shift-key `AppIcon.icon`) with CoreText-outlined SF Pro Bold white glyphs. `AppIcon.icns` and all 37 `Tile*.icns` are padded to the `412×412 @ (50,50)` app-icon grid so tiles match the Shift app icon size. **No `Assets.car`** — `.icns` only (max 512 px), see §3.6. | Huge uniform light wood (`3400×2200`, `light-wood-bg.png`), `960×664`: `DASBURO.COM` top row (first 7 letters tagged with 7 Finder color labels), `2 0 2 7` centered beneath, generous wood gap, German **QWERTZ** keyboard (`Q..P`, `A..L`, `[Shift App] Y..M`). Period tile is NOT on the keyboard (only in `DASBURO.COM`). |
 | **TypeIconScrabble** | `TypeIconScrabble/build/TypeIconScrabble.app` | `de.iconviewer.typeiconscrabble` | `.A-`..`.Z-`, `.0-`..`.9-` | **Zero pixel assets.** Documents use `UTTypeIconText` + `UTTypeSymbolName` + `ISDocumentIconConfiguration.ISSymbolName` (36 distinct SF Symbols). App icon uses `CFBundleIcons.ISGraphicIconConfiguration.ISSymbolName = "puzzlepiece.fill"` (no background/text → macOS renders default System Blue Liquid Glass squircle). | Plain Finder window (`920×540`), `2 0 2 7` top-center, 3 rows `A–Z` bottom, app bottom-left. |
 | **LiquidScrabble** | `LiquidScrabble/build/LiquidScrabble.app` | `de.iconviewer.liquidscrabble` | `.-A`..`.-Z`, `.-0`..`.-9` | **Multi-layer Liquid Glass `.icon` bundles** (`AppIcon.icon` + 36 `Tile*.icon`): wood tile + rounded glass layer + CoreText-outlined SF Pro Bold SVG glyph. Compiled via `actool` into `Assets.car` + rendered via `ictool` to `.icns`. | Uniform seamless dark walnut wood (`wood-table-bg.png`), `860×540`, app top-left, `2 0 2 7` top-center, 3 rows `A–Z` bottom. |
-| **Document Letters** | `DocumentLetters/build/Document Letters.app` | `de.iconviewer.documentletters` | `._A`..`._Z`, `._0`..`._9`, `._-` (period `.`) | **Single-layer shiny ruby-red glass `.icon` bundles** (37 `Tile*.icon` + Shift-key `AppIcon.icon`) with CoreText-outlined SF Pro Bold white glyphs. All 37 `Tile*.icns` are padded to macOS's `412×412 @ (50,50)` app-icon grid so tiles match the Shift app icon size. | Huge uniform light wood (`3400×2200`, `light-wood-bg.png`), `960×664`: `DASBURO.COM` top row (first 7 letters tagged with 7 Finder color labels), `2 0 2 7` centered beneath, generous wood gap, German **QWERTZ** keyboard (`Q..P`, `A..L`, `[Shift App] Y..M`). Period tile is NOT on the keyboard (only in `DASBURO.COM`). |
 
 > **Important status difference across the 3 DMG builders:**
 > `DocumentLetters/scripts/build_2027_dmg.m` has all the **latest Finder/DMG reliability fixes** (`tell disk volName` → `container window`, binary `.DS_Store` `vstl='icnv'` injection via `-nobrowse` remount, and `bless --folder ... --openfolder ...`).
-> `LiquidScrabble/scripts/build_2027_dmg.m` and `TypeIconScrabble/scripts/build_2027_dmg.m` still use the older `open volAlias / front Finder window` pattern and do **not** yet have `vstl='icnv'` injection or `bless --openfolder` — porting those improvements over is an easy first win.
+> `LiquidScrabble/scripts/build_2027_dmg.m` and `TypeIconScrabble/scripts/build_2027_dmg.m` still use the older `open volAlias / front Finder window` pattern and do **not** yet have `vstl='icnv'` injection or `bless --openfolder`. Porting is **deprioritized** while the focus is Document Letters.
 
 ---
 
@@ -53,7 +55,7 @@ Captures every architectural decision, macOS Finder / Icon Composer / LaunchServ
 - **App Icon vs. Document Icon Sizing Mismatch (Critical!):**
   - On macOS, `.app` icons are automatically inset by macOS into a `412×412 @ (50, 50)` grid inside `512×512` with an OS drop shadow, whereas custom document `.icns` files render full-bleed (`512×512`).
   - Left unadjusted, the `.app` icon looks ~20% smaller than adjacent document tiles!
-  - **Fix (`DocumentLetters/scripts/build_tiles.sh`):** Keep `AppIcon.icns` full-bleed (let macOS frame it), and run the inline `pad_tile` helper on all 37 `Tile*.icns` to draw each `512×512` `ictool` render into `NSMakeRect(50.0, 50.0, 412.0, 412.0)` inside `512×512` with matching drop shadow (`alpha 0.28`, offset `(0, -4)`, blur `7.0`).
+  - **Fix (`DocumentLetters/scripts/build_tiles.sh`):** Run the inline `pad_tile` helper on `AppIcon` **and** all 37 tiles (since Assets.car was dropped, the app icon comes from `AppIcon.icns` and needs the same framing) to draw each `512×512` `ictool` render into `NSMakeRect(50.0, 50.0, 412.0, 412.0)` inside `512×512` with matching drop shadow (`alpha 0.28`, offset `(0, -4)`, blur `7.0`).
   - **Transparent App Icon doesn't work well:** Attempting an almost-invisible transparent app icon looked awkward in Finder; replacing it with a matching red glass **Shift key** icon placed left of `Y` on the QWERTZ keyboard worked much better.
 - **Pixel-less System Icons (`TypeIconScrabble`):**
   - `UTTypeIconText` alone produced weak/inconsistent document icons; adding `UTTypeSymbolName` + `ISDocumentIconConfiguration.ISSymbolName` + `UTTypeIconText` produces crisp vector document icons.
@@ -63,8 +65,8 @@ Captures every architectural decision, macOS Finder / Icon Composer / LaunchServ
   - Rebuilding an app with resized icons on the same Mac can leave individual tiles (e.g., `M` or `Shift`) stuck at stale sizes due to aggressive LaunchServices / IconServices caching. Always test final DMGs on a clean Mac or after flushing icon caches (commands below).
 
 ### 3.4 Finder DMG Background Images
-- **Finder tiles/repeats** window background images whenever the window is resized larger than the image — any vignette, border, or gradient creates ugly visible seams/gaps.
-- **Decision:** Generate a large (`3400×2200`) completely **uniform, tileable** wood grain texture (`light-wood-bg.png` / `wood-table-bg.png`) and store it inside the DMG at `.background/wood.png`.
+- **Finder does not tile/repeat** the DMG window background (per owner): if the window is resized larger than the image, the area beyond it is empty. The background must therefore be **at least as large as a large monitor** — do **not** shrink it to save DMG size.
+- **Decision:** Generate a large (`3400×2200`) completely **uniform** wood grain texture (`light-wood-bg.png` / `wood-table-bg.png`) and store it inside the DMG at `.background/wood.png`. Any themed background (e.g. Christmas) must keep this size.
 
 ### 3.5 Finder DMG `.DS_Store` & Auto-Open Gotchas (Very Important!)
 We hit and solved **four separate macOS Finder/DMG bugs** in `DocumentLetters/scripts/build_2027_dmg.m`:
@@ -74,7 +76,7 @@ We hit and solved **four separate macOS Finder/DMG bugs** in `DocumentLetters/sc
    - **Fix:** Target the volume explicitly:
      ```applescript
      tell application "Finder"
-       tell disk "Document Letters 2027"
+       tell disk "Xmas 2026"
          open
          delay 1.2
          set w to container window
@@ -91,16 +93,29 @@ We hit and solved **four separate macOS Finder/DMG bugs** in `DocumentLetters/sc
 3. **Double-clicking the DMG mounts it without opening the window:**
    - **Fix:** While mounted `-nobrowse`, run:
      ```sh
-     bless --folder "/Volumes/Document Letters 2027" --openfolder "/Volumes/Document Letters 2027"
+     bless --folder "/Volumes/Xmas 2026" --openfolder "/Volumes/Xmas 2026"
      ```
      before final `sync`, `hdiutil detach`, and `hdiutil convert -format UDZO`.
 4. **Finder Color Tags (`label index`) on `DASBURO`:**
    - AppleScript `set label index of item s of volAlias to <N>` writes classic Finder tag dots:
      `2` = Red (`D`), `1` = Orange (`A`), `3` = Yellow (`S`), `6` = Green (`B`), `4` = Blue (`U`), `5` = Purple (`R`), `7` = Gray (`O`).
 5. **RW DMG temp image size:**
-   - Must have enough free space for `.app` + `Assets.car` + 37 `.icns` + wood PNG + `.DS_Store`: `250m` (`DocumentLetters`), `120m` (`LiquidScrabble`), `20m` (`TypeIconScrabble`). Final `UDZO` (`zlib-level=9`) compresses tightly.
+   - Must have enough free space for `.app` + 38 `.icns` + wood PNG + `.DS_Store`: `250m` (`DocumentLetters`), `120m` (`LiquidScrabble`), `20m` (`TypeIconScrabble`). Final `UDZO` (`zlib-level=9`) compresses tightly.
 6. **Note on Finder "Snap to Grid":**
    - Setting `arrangement of opts to snap to grid` fights custom staggered keyboard/banner pixel coordinates; always use `set arrangement of opts to not arranged` for custom DMG layouts.
+
+### 3.6 App Size: `.icns`-only Icons (Document Letters)
+- The DMG was 24–25 MB; ~19 MB of that was the 37 tile `.icns` (each stored the 512 px PNG **twice**: `512x512` and `256x256@2x`), plus a 2 MB `AppIcon.icns` (1024 px, also duplicated) and a 1.9 MB `Assets.car` (only the Liquid Glass app icon — tiles were never in it).
+- **Decisions (owner):** icon images never need to be larger than **512 px**; the background stays full-size (§3.4).
+- **Now:** every `.icns` tops out at `icon_256x256@2x` (512 px), PNGs are losslessly recompressed with `oxipng --opt max --strip safe` (~-33%), and `Assets.car` + `CFBundleIconName` are removed so all macOS versions read `CFBundleIconFile` = `AppIcon.icns`. Result: app 23 MB → 8.3 MB, DMG 25.1 MB → 9.3 MB.
+- **Gotcha:** `iconutil` decodes and re-encodes PNGs, discarding `oxipng` gains → `scripts/repack_icns.py` puts the optimized PNG bytes back into the `.icns` after `iconutil`. `oxipng` is optional (`brew install oxipng`); without it the build still works, just larger.
+- **Verified on macOS 26.5:** without `Assets.car`, the padded `AppIcon.icns` renders at the same size as the tiles and is **not** put into the grey Tahoe "legacy icon" squircle. Pre-Liquid-Glass macOS uses `CFBundleIconFile` natively; still verify on a clean Mac (§6).
+
+### 3.7 Naming & Distribution (Xmas 2026 card)
+- Source folder and scripts keep the `DocumentLetters` name; the **shipped** product is renamed: app `Xmas 2026.app` (executable `Xmas2026`, `CFBundleName`/`DisplayName` = `Xmas 2026`, bundle ID `com.effhaa.xmas2026`, UTIs `com.effhaa.xmas2026.tile.*`, kind strings `Xmas 2026 Letter A`…), DMG volume `Xmas 2026`, file `DocumentLetters/build/Xmas-2026.dmg`. File extensions (`._A`…) are unchanged.
+- The DMG builder places the app via AppleScript `if s starts with "Xmas 2026"` — keep it in sync with the app name.
+- After renaming, unregister stale LaunchServices entries (`lsregister -u <old path>` incl. `/Volumes/<old volume>/<old app>`, then `lsregister -gc`) so two type IDs don't claim the same extensions.
+- **Gmail blocks `.dmg` attachments** (support.google.com/mail/answer/6590), also inside `.zip`/`.tgz` and password-protected archives. Personal Gmail send limit is 25 MB (answer/6584). Distribute the card as a **link** (Google Drive or the GitHub `latest` release), not as an attachment.
 
 ---
 
@@ -124,7 +139,7 @@ We hit and solved **four separate macOS Finder/DMG bugs** in `DocumentLetters/sc
 │   │   └── wood-table-bg.png
 │   └── scripts/
 │       ├── generate_tiles.m                  # CoreText SF Pro Bold SVG + .icon + wood PNG generator
-│       ├── build_tiles.sh                    # actool + ictool + iconutil pipeline
+│       ├── build_tiles.sh                    # actool + ictool + iconutil pipeline (still ships Assets.car)
 │       └── build_2027_dmg.m
 └── DocumentLetters/
     ├── Makefile
@@ -135,7 +150,8 @@ We hit and solved **four separate macOS Finder/DMG bugs** in `DocumentLetters/sc
     │   └── light-wood-bg.png                 # 3400x2200 uniform light wood
     └── scripts/
         ├── generate_tiles.m                  # CoreText SF Pro Bold SVG + red glass .icon + light wood generator
-        ├── build_tiles.sh                    # actool + ictool + 412x412@(50,50) pad_tile + iconutil
+        ├── build_tiles.sh                    # ictool + 412x412@(50,50) pad_tile + iconutil + oxipng (no actool/Assets.car)
+        ├── repack_icns.py                    # swaps oxipng-optimized PNG bytes back into iconutil's .icns
         └── build_2027_dmg.m                  # DASBURO.COM + 2027 + QWERTZ + vstl=icnv injection + bless
 ```
 
@@ -167,7 +183,7 @@ make clean
 make regen-icons
 
 # Compile Assets.car + .icns into the .app bundle
-make icons      # (or `make` / `make all`)
+make            # `make all` (DocumentLetters also has an explicit `make icons`; TypeIconScrabble has no icon targets)
 
 # Build and force-register the .app with LaunchServices
 make register
@@ -181,7 +197,7 @@ make dmg
 
 ### Icon Composer (`actool` & `ictool`) Commands
 ```sh
-# Compile .icon bundles into macOS Assets.car
+# Compile .icon bundles into macOS Assets.car (LiquidScrabble only — Document Letters no longer ships Assets.car)
 xcrun actool Resources/AppIcon.icon Resources/Tile*.icon \
   --compile build/work/actool \
   --output-partial-info-plist build/work/actool/partial-info.plist \
@@ -201,7 +217,7 @@ xcrun actool Resources/AppIcon.icon Resources/Tile*.icon \
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
 # Force-register a built app bundle
-"$LSREGISTER" -f "DocumentLetters/build/Document Letters.app"
+"$LSREGISTER" -f "DocumentLetters/build/Xmas 2026.app"
 
 # Inspect what LaunchServices knows about an extension or app
 "$LSREGISTER" -dump | grep -A 15 -i "documentletters"
@@ -215,16 +231,16 @@ killall Finder Dock
 ### DMG Creation, `.DS_Store` Inspection & Blessing
 ```sh
 # Mount a built DMG read-only without auto-opening to inspect contents
-hdiutil attach -readonly -noverify -noautoopen DocumentLetters/build/DocumentLetters-2027.dmg
+hdiutil attach -readonly -noverify -noautoopen DocumentLetters/build/Xmas-2026.dmg
 
 # Verify `vstl` ('icnv') record is present inside the mounted DMG's .DS_Store
-xxd "/Volumes/Document Letters 2027/.DS_Store" | grep -E "vstl|icnv|vSrn"
+xxd "/Volumes/Xmas 2026/.DS_Store" | grep -E "vstl|icnv|vSrn"
 
 # Verify hidden extension flag on tile files
-GetFileInfo "/Volumes/Document Letters 2027/"*._D
+GetFileInfo "/Volumes/Xmas 2026/"*._D
 
 # Detach
-hdiutil detach "/Volumes/Document Letters 2027"
+hdiutil detach "/Volumes/Xmas 2026"
 ```
 
 ### GitHub Release Management (`gh`)
@@ -239,11 +255,16 @@ make release
 
 ---
 
-## 6. Suggested Next Steps for a New Session
+## 6. Suggested Next Steps (Document Letters)
 
-1. **Port DMG reliability fixes from `DocumentLetters` to `LiquidScrabble` and `TypeIconScrabble`:**
-   - Replace `open volAlias` / `front Finder window` with `tell disk volName` → `set w to container window`.
-   - Add `injectVstlIconView()` (`-nobrowse` remount + `vstl='icnv'` injection) and `bless --folder ... --openfolder ...` so all 3 DMGs reliably auto-open in Icon View.
-2. **Factor shared DMG builder / `.DS_Store` helper:** Extract `injectVstlIconView` and common DMG creation logic into a shared header/script at repo root if expanding to more DMG themes or layouts.
-3. **Verify on a clean macOS machine:** Test opening all 3 DMGs from the `latest` GitHub Release on a fresh Mac (where none of the apps were previously registered) to verify first-launch Finder view, auto-open, icon sizing parity (`AppIcon` vs `Tile*`), and extension hiding.
-4. **Universal Binary builds (optional):** Currently each app compiles host-only (`clang main.m ...`). Add `-arch arm64 -arch x86_64` if distributing DMGs to Intel Macs too.
+1. **Verify on a clean macOS machine:** Download `Xmas-2026.dmg` from the `latest` GitHub Release on a fresh Mac (app never registered) and check: auto-open on mount, Icon View (`vstl='icnv'`), QWERTZ/`DASBURO.COM`/`2027` layout positions, Finder color tags, hidden extensions, and Shift `AppIcon` vs. `Tile*` size parity.
+2. **Universal Binary (optional):** `DocumentLetters/Makefile` compiles host-only (`clang -O2 ... main.m`). Add `-arch arm64 -arch x86_64` if the DMG should run on Intel Macs.
+3. **Factor `.DS_Store` helper (later):** If more Document Letters DMG themes/layouts are added, extract `injectVstlIconView()` from `DocumentLetters/scripts/build_2027_dmg.m` into a reusable helper.
+4. **Deprioritized:** Porting DMG reliability fixes to `LiquidScrabble` / `TypeIconScrabble` — only on explicit request.
+
+---
+
+## 7. Maintaining This File
+
+- Keep `AGENTS.md` up to date in the **same commit** as any change that affects it: new/renamed targets or scripts, changed extensions or bundle IDs, DMG layout/size changes, newly discovered macOS gotchas, or completed "Next Steps" (remove or tick them off, and update the status note in §2).
+- Prefer correcting stale facts over appending; verify commands/paths against the repo before documenting them.

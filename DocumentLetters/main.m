@@ -14,7 +14,7 @@
                                           styleMask:(NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable)
                                             backing:NSBackingStoreBuffered
                                               defer:NO];
-    [_window setTitle:@"Document Letters (._A .. ._Z, ._0 .. ._9, ._-)"];
+    [_window setTitle:@"Xmas 2026 (._A .. ._Z, ._0 .. ._9, ._-)"];
 
     NSTextField *lbl = [[NSTextField alloc] initWithFrame:NSMakeRect(20, 68, 360, 48)];
     [lbl setBezeled:NO];
@@ -39,7 +39,7 @@
 
 - (void)spawnTiles:(id)sender {
     (void)sender;
-    NSString *dir = [NSHomeDirectory() stringByAppendingPathComponent:@"Desktop/DocumentLetters-Tiles"];
+    NSString *dir = [NSHomeDirectory() stringByAppendingPathComponent:@"Desktop/Xmas2026-Tiles"];
     NSFileManager *fm = [NSFileManager defaultManager];
     [fm createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:NULL];
     int i;

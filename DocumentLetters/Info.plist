@@ -5,15 +5,15 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
-	<string>DocumentLetters</string>
+	<string>Xmas2026</string>
 	<key>CFBundleIdentifier</key>
-	<string>de.iconviewer.documentletters</string>
+	<string>com.effhaa.xmas2026</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Document Letters</string>
+	<string>Xmas 2026</string>
 	<key>CFBundleDisplayName</key>
-	<string>Document Letters</string>
+	<string>Xmas 2026</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleSignature</key>
@@ -21,11 +21,9 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
-	<string>5</string>
+	<string>9</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon.icns</string>
-	<key>CFBundleIconName</key>
-	<string>AppIcon</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>11.0</string>
 	<key>NSHighResolutionCapable</key>
@@ -41,7 +39,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.a</string>
+				<string>com.effhaa.xmas2026.tile.a</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -60,7 +58,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.b</string>
+				<string>com.effhaa.xmas2026.tile.b</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -79,7 +77,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.c</string>
+				<string>com.effhaa.xmas2026.tile.c</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -98,7 +96,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.d</string>
+				<string>com.effhaa.xmas2026.tile.d</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -117,7 +115,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.e</string>
+				<string>com.effhaa.xmas2026.tile.e</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -136,7 +134,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.f</string>
+				<string>com.effhaa.xmas2026.tile.f</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -155,7 +153,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.g</string>
+				<string>com.effhaa.xmas2026.tile.g</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -174,7 +172,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.h</string>
+				<string>com.effhaa.xmas2026.tile.h</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -193,7 +191,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.i</string>
+				<string>com.effhaa.xmas2026.tile.i</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -212,7 +210,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.j</string>
+				<string>com.effhaa.xmas2026.tile.j</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -231,7 +229,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.k</string>
+				<string>com.effhaa.xmas2026.tile.k</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -250,7 +248,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.l</string>
+				<string>com.effhaa.xmas2026.tile.l</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -269,7 +267,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.m</string>
+				<string>com.effhaa.xmas2026.tile.m</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -288,7 +286,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.n</string>
+				<string>com.effhaa.xmas2026.tile.n</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -307,7 +305,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.o</string>
+				<string>com.effhaa.xmas2026.tile.o</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -326,7 +324,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.p</string>
+				<string>com.effhaa.xmas2026.tile.p</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -345,7 +343,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.q</string>
+				<string>com.effhaa.xmas2026.tile.q</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -364,7 +362,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.r</string>
+				<string>com.effhaa.xmas2026.tile.r</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -383,7 +381,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.s</string>
+				<string>com.effhaa.xmas2026.tile.s</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -402,7 +400,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.t</string>
+				<string>com.effhaa.xmas2026.tile.t</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -421,7 +419,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.u</string>
+				<string>com.effhaa.xmas2026.tile.u</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -440,7 +438,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.v</string>
+				<string>com.effhaa.xmas2026.tile.v</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -459,7 +457,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.w</string>
+				<string>com.effhaa.xmas2026.tile.w</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -478,7 +476,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.x</string>
+				<string>com.effhaa.xmas2026.tile.x</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -497,7 +495,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.y</string>
+				<string>com.effhaa.xmas2026.tile.y</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -516,7 +514,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.z</string>
+				<string>com.effhaa.xmas2026.tile.z</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -535,7 +533,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.0</string>
+				<string>com.effhaa.xmas2026.tile.0</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -553,7 +551,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.1</string>
+				<string>com.effhaa.xmas2026.tile.1</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -571,7 +569,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.2</string>
+				<string>com.effhaa.xmas2026.tile.2</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -589,7 +587,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.3</string>
+				<string>com.effhaa.xmas2026.tile.3</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -607,7 +605,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.4</string>
+				<string>com.effhaa.xmas2026.tile.4</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -625,7 +623,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.5</string>
+				<string>com.effhaa.xmas2026.tile.5</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -643,7 +641,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.6</string>
+				<string>com.effhaa.xmas2026.tile.6</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -661,7 +659,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.7</string>
+				<string>com.effhaa.xmas2026.tile.7</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -679,7 +677,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.8</string>
+				<string>com.effhaa.xmas2026.tile.8</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -697,7 +695,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.9</string>
+				<string>com.effhaa.xmas2026.tile.9</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -715,7 +713,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>de.iconviewer.documentletters.tile.dot</string>
+				<string>com.effhaa.xmas2026.tile.dot</string>
 			</array>
 			<key>CFBundleTypeExtensions</key>
 			<array>
@@ -729,9 +727,9 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.a</string>
+			<string>com.effhaa.xmas2026.tile.a</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass A</string>
+			<string>Xmas 2026 Letter A</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -749,9 +747,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.b</string>
+			<string>com.effhaa.xmas2026.tile.b</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass B</string>
+			<string>Xmas 2026 Letter B</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -769,9 +767,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.c</string>
+			<string>com.effhaa.xmas2026.tile.c</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass C</string>
+			<string>Xmas 2026 Letter C</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -789,9 +787,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.d</string>
+			<string>com.effhaa.xmas2026.tile.d</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass D</string>
+			<string>Xmas 2026 Letter D</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -809,9 +807,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.e</string>
+			<string>com.effhaa.xmas2026.tile.e</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass E</string>
+			<string>Xmas 2026 Letter E</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -829,9 +827,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.f</string>
+			<string>com.effhaa.xmas2026.tile.f</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass F</string>
+			<string>Xmas 2026 Letter F</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -849,9 +847,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.g</string>
+			<string>com.effhaa.xmas2026.tile.g</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass G</string>
+			<string>Xmas 2026 Letter G</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -869,9 +867,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.h</string>
+			<string>com.effhaa.xmas2026.tile.h</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass H</string>
+			<string>Xmas 2026 Letter H</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -889,9 +887,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.i</string>
+			<string>com.effhaa.xmas2026.tile.i</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass I</string>
+			<string>Xmas 2026 Letter I</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -909,9 +907,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.j</string>
+			<string>com.effhaa.xmas2026.tile.j</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass J</string>
+			<string>Xmas 2026 Letter J</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -929,9 +927,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.k</string>
+			<string>com.effhaa.xmas2026.tile.k</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass K</string>
+			<string>Xmas 2026 Letter K</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -949,9 +947,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.l</string>
+			<string>com.effhaa.xmas2026.tile.l</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass L</string>
+			<string>Xmas 2026 Letter L</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -969,9 +967,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.m</string>
+			<string>com.effhaa.xmas2026.tile.m</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass M</string>
+			<string>Xmas 2026 Letter M</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -989,9 +987,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.n</string>
+			<string>com.effhaa.xmas2026.tile.n</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass N</string>
+			<string>Xmas 2026 Letter N</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1009,9 +1007,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.o</string>
+			<string>com.effhaa.xmas2026.tile.o</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass O</string>
+			<string>Xmas 2026 Letter O</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1029,9 +1027,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.p</string>
+			<string>com.effhaa.xmas2026.tile.p</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass P</string>
+			<string>Xmas 2026 Letter P</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1049,9 +1047,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.q</string>
+			<string>com.effhaa.xmas2026.tile.q</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass Q</string>
+			<string>Xmas 2026 Letter Q</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1069,9 +1067,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.r</string>
+			<string>com.effhaa.xmas2026.tile.r</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass R</string>
+			<string>Xmas 2026 Letter R</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1089,9 +1087,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.s</string>
+			<string>com.effhaa.xmas2026.tile.s</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass S</string>
+			<string>Xmas 2026 Letter S</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1109,9 +1107,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.t</string>
+			<string>com.effhaa.xmas2026.tile.t</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass T</string>
+			<string>Xmas 2026 Letter T</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1129,9 +1127,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.u</string>
+			<string>com.effhaa.xmas2026.tile.u</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass U</string>
+			<string>Xmas 2026 Letter U</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1149,9 +1147,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.v</string>
+			<string>com.effhaa.xmas2026.tile.v</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass V</string>
+			<string>Xmas 2026 Letter V</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1169,9 +1167,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.w</string>
+			<string>com.effhaa.xmas2026.tile.w</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass W</string>
+			<string>Xmas 2026 Letter W</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1189,9 +1187,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.x</string>
+			<string>com.effhaa.xmas2026.tile.x</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass X</string>
+			<string>Xmas 2026 Letter X</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1209,9 +1207,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.y</string>
+			<string>com.effhaa.xmas2026.tile.y</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass Y</string>
+			<string>Xmas 2026 Letter Y</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1229,9 +1227,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.z</string>
+			<string>com.effhaa.xmas2026.tile.z</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass Z</string>
+			<string>Xmas 2026 Letter Z</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1249,9 +1247,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.0</string>
+			<string>com.effhaa.xmas2026.tile.0</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass 0</string>
+			<string>Xmas 2026 Letter 0</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1268,9 +1266,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.1</string>
+			<string>com.effhaa.xmas2026.tile.1</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass 1</string>
+			<string>Xmas 2026 Letter 1</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1287,9 +1285,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.2</string>
+			<string>com.effhaa.xmas2026.tile.2</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass 2</string>
+			<string>Xmas 2026 Letter 2</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1306,9 +1304,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.3</string>
+			<string>com.effhaa.xmas2026.tile.3</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass 3</string>
+			<string>Xmas 2026 Letter 3</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1325,9 +1323,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.4</string>
+			<string>com.effhaa.xmas2026.tile.4</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass 4</string>
+			<string>Xmas 2026 Letter 4</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1344,9 +1342,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.5</string>
+			<string>com.effhaa.xmas2026.tile.5</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass 5</string>
+			<string>Xmas 2026 Letter 5</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1363,9 +1361,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.6</string>
+			<string>com.effhaa.xmas2026.tile.6</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass 6</string>
+			<string>Xmas 2026 Letter 6</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1382,9 +1380,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.7</string>
+			<string>com.effhaa.xmas2026.tile.7</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass 7</string>
+			<string>Xmas 2026 Letter 7</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1401,9 +1399,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.8</string>
+			<string>com.effhaa.xmas2026.tile.8</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass 8</string>
+			<string>Xmas 2026 Letter 8</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1420,9 +1418,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.9</string>
+			<string>com.effhaa.xmas2026.tile.9</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass 9</string>
+			<string>Xmas 2026 Letter 9</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1439,9 +1437,9 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>de.iconviewer.documentletters.tile.dot</string>
+			<string>com.effhaa.xmas2026.tile.dot</string>
 			<key>UTTypeDescription</key>
-			<string>Document Letters Red Glass Period</string>
+			<string>Xmas 2026 Letter Period</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>

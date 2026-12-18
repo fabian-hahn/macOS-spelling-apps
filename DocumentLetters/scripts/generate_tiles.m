@@ -1,5 +1,5 @@
 /*
- * Generates assets for "Document Letters.app":
+ * Generates assets for "Xmas 2026.app":
  *   - 37 single-layer shiny ruby-red glass .icon bundles (TileA..Z, Tile0..9, TileDot)
  *     using Apple's real SF Pro Bold system font outlined via CoreText.
  *   - 1 single-layer shiny ruby-red glass Shift-key AppIcon.icon.
