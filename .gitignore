@@ -3,3 +3,17 @@ build/
 .DS_Store
 *.dmg
 *.o
+
+# Code-signing material: never leaves this machine (keychain holds the real key)
+*.certSigningRequest
+*.csr
+*.cer
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+
+# Personal editor settings
+.vscode/

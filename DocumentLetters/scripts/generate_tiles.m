@@ -1,7 +1,7 @@
 /*
  * Generates assets for "Xmas 2026.app":
  *   - 44 candy-red keycap .icon bundles (TileA..Z, Tile0..9, TileDot, TileComma, TileExcl, TileDash, TileAE/OE/UE/SZ)
- *     with Fira Code Bold glyphs outlined via CoreText. Single edge: the shading layer is
+ *     with Fira Sans Bold glyphs outlined via CoreText. Single edge: the shading layer is
  *     full-bleed, so the icon mask is the only outline.
  *   - 1 matching Shift-key AppIcon.icon.
  *   - optionally (--wood) the 3400x2200 uniform light wood base (light-wood-bg.png).
@@ -44,12 +44,12 @@ static void svgPathApplier(void *info, const CGPathElement *el) {
     }
 }
 
-/* Keycap font: Fira Code Bold (SIL OFL; outlines are embedded as SVG paths). Falls back to SF Pro Bold. */
+/* Keycap font: Fira Sans Bold (SIL OFL; outlines are embedded as SVG paths). Falls back to SF Pro Bold. */
 static CTFontRef keycapFont(CGFloat size) {
-    CTFontRef f = CTFontCreateWithName(CFSTR("FiraCode-Bold"), size, NULL);
+    CTFontRef f = CTFontCreateWithName(CFSTR("FiraSans-Bold"), size, NULL);
     NSString *ps = CFBridgingRelease(CTFontCopyPostScriptName(f));
-    if (![ps isEqualToString:@"FiraCode-Bold"]) {
-        fprintf(stderr, "warning: Fira Code Bold not installed, falling back to SF Pro Bold\n");
+    if (![ps isEqualToString:@"FiraSans-Bold"]) {
+        fprintf(stderr, "warning: Fira Sans Bold not installed, falling back to SF Pro Bold\n");
         CFRelease(f);
         NSFont *sys = [NSFont systemFontOfSize:size weight:NSFontWeightBold];
         f = (CTFontRef)CFRetain((__bridge CTFontRef)sys);
@@ -293,7 +293,7 @@ int main(int argc, const char *argv[]) {
         /* The light wood base is regenerated only on request (it feeds generate_xmas_bg). */
         if (withWood) writeLightWoodBackground([resDir stringByAppendingPathComponent:@"light-wood-bg.png"]);
 
-        printf("Generated 44 Fira Code Bold candy-red keycaps (A-Z, 0-9, . , ! en dash, Ä Ö Ü ẞ) + Shift-key AppIcon + 2027 VolumeIcon in %s\n",
+        printf("Generated 44 Fira Sans Bold candy-red keycaps (A-Z, 0-9, . , ! en dash, Ä Ö Ü ẞ) + Shift-key AppIcon + 2027 VolumeIcon in %s\n",
                [resDir UTF8String]);
     }
     return 0;

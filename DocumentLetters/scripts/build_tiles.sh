@@ -34,7 +34,7 @@ int main(int argc, const char *argv[]) {
         [NSGraphicsContext setCurrentContext:ctx];
         [ctx setImageInterpolation:NSImageInterpolationHigh];
         NSShadow *sh = [[NSShadow alloc] init];
-        [sh setShadowColor:[NSColor colorWithCalibratedRed:0.40 green:0.0 blue:0.03 alpha:0.32]]; /* red candy shadow */
+        [sh setShadowColor:[NSColor colorWithCalibratedRed:0.40 green:0.0 blue:0.03 alpha:0.22]]; /* red candy shadow */
         [sh setShadowOffset:NSMakeSize(0.0, -4.0)];
         [sh setShadowBlurRadius:7.0];
         [sh set];

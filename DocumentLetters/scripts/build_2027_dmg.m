@@ -214,6 +214,24 @@ int main(int argc, const char *argv[]) {
         }
         [coordList appendString:@"}"];
 
+        /* Finder color labels per tile (same order as coords; 0 = none). With invisible names a label
+         * shows as a small colored dot/glow under the icon.
+         * 2 red, 1 orange, 3 yellow, 6 green, 4 blue, 5 purple, 7 gray.
+         *   - HAPPY 2027! (the first 10 tiles): rainbow
+         *   - F and J on the keyboard: gray, for the small tactile dents on F and J of a real German keyboard */
+        const int rainbow[] = { 2, 1, 3, 6, 4, 5 };
+        NSUInteger nMsg = 0;
+        for (NSString *e in msgExts) if ([e length] > 0) nMsg++;
+        NSMutableString *labelList = [NSMutableString stringWithString:@"{"];
+        for (NSUInteger i = 0; i < [placements count]; i++) {
+            NSArray *p = placements[i];
+            int label = 0;
+            if (i < nMsg) label = rainbow[i % 6];
+            else if ([p[2] intValue] == 556 && ([p[0] isEqualToString:@"F_"] || [p[0] isEqualToString:@"J_"])) label = 7;
+            [labelList appendFormat:@"%@%d", i > 0 ? @", " : @"", label];
+        }
+        [labelList appendString:@"}"];
+
         /* 4. Apply Finder .DS_Store layout using `tell disk volName` -> `container window`
          *    so it ALWAYS targets the DMG window regardless of other open Finder windows.
          */
@@ -221,6 +239,7 @@ int main(int argc, const char *argv[]) {
             @"set volAlias to POSIX file \"%@\" as alias\n"
             @"set bgAlias to POSIX file \"%@\" as alias\n"
             @"set coords to %@\n"
+            @"set tileTags to %@\n"
             @"tell application \"Finder\"\n"
             @"  tell disk \"%@\"\n"
             @"    open\n"
@@ -248,6 +267,7 @@ int main(int argc, const char *argv[]) {
             @"          set idx to (offset of \".\" in s) - 1\n"
             @"          if idx ≥ 1 and idx ≤ (count of coords) then\n"
             @"            set position of item s of volAlias to item idx of coords\n"
+            @"            if item idx of tileTags > 0 then set label index of item s of volAlias to item idx of tileTags\n"
             @"          end if\n"
             @"        end if\n"
             @"      end try\n"
@@ -260,7 +280,7 @@ int main(int argc, const char *argv[]) {
             @"    close\n"
             @"  end tell\n"
             @"end tell\n",
-            mountDir, bgDst, coordList, volName, 160 + W, 90 + H + 28, appPos];
+            mountDir, bgDst, coordList, labelList, volName, 160 + W, 90 + H + 28, appPos];
 
         NSString *scptFile = @"/tmp/style_dl_2027_dmg.applescript";
         [appleScript writeToFile:scptFile atomically:YES encoding:NSUTF8StringEncoding error:NULL];

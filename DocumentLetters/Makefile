@@ -1,12 +1,13 @@
 APP_BUNDLE = build/Xmas 2026.app
 DMG_OUT = build/Xmas-2026.dmg
-# Signing/notarization (optional): auto-detects a "Developer ID Application" certificate in the keychain.
+# Signing (optional): "make dmg" signs with an auto-detected "Developer ID Application" certificate;
+# "make notarize" (extra step, release only) uploads the DMG to Apple and staples the ticket.
 # One-time: xcrun notarytool store-credentials xmas2026 --apple-id <id> --team-id <team>
 SIGN_ID ?= $(shell security find-identity -v -p codesigning 2>/dev/null | sed -n 's/.*"\(Developer ID Application:[^"]*\)".*/\1/p' | head -1)
 NOTARY_PROFILE ?= xmas2026
 LSREGISTER = /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
-.PHONY: all app icons register tiles dmg regen-icons clean
+.PHONY: all app icons register tiles dmg notarize regen-icons clean
 
 all: app icons
 	@echo "Built $(APP_BUNDLE)"
@@ -57,13 +58,20 @@ dmg: register build/xmas-bg.png
 	./build/build_2027_dmg "$(APP_BUNDLE)" build/xmas-bg.png "$(DMG_OUT)" build/work/VolumeIcon.icns
 	@if [ -n "$(SIGN_ID)" ]; then \
 		codesign --force --timestamp --sign "$(SIGN_ID)" "$(DMG_OUT)" && \
-		if xcrun notarytool history --keychain-profile "$(NOTARY_PROFILE)" >/dev/null 2>&1; then \
-			echo "Notarizing $(DMG_OUT) (usually 1-5 min)..."; \
-			xcrun notarytool submit "$(DMG_OUT)" --keychain-profile "$(NOTARY_PROFILE)" --wait && \
-			xcrun stapler staple "$(DMG_OUT)" && \
-			spctl -a -vvv -t open --context context:primary-signature "$(DMG_OUT)"; \
-		else echo "WARNING: notarytool profile '$(NOTARY_PROFILE)' missing - DMG signed but NOT notarized"; fi; \
+		echo "Signed $(DMG_OUT) (not notarized: run 'make notarize' before publishing)"; \
 	fi
+
+# Extra step, only for builds that leave this Mac: uploads the DMG to Apple's notary service
+# (~2-5 min), staples the ticket and checks with Gatekeeper. Test builds skip it.
+notarize:
+	@test -f "$(DMG_OUT)" || { echo "ERROR: $(DMG_OUT) missing - run 'make dmg' first"; exit 1; }
+	@test -n "$(SIGN_ID)" || { echo "ERROR: no Developer ID Application certificate in the keychain"; exit 1; }
+	@xcrun notarytool history --keychain-profile "$(NOTARY_PROFILE)" >/dev/null 2>&1 || \
+		{ echo "ERROR: notarytool profile '$(NOTARY_PROFILE)' missing"; exit 1; }
+	@echo "Uploading $(DMG_OUT) to Apple's notary service (usually 1-5 min)..."
+	xcrun notarytool submit "$(DMG_OUT)" --keychain-profile "$(NOTARY_PROFILE)" --wait
+	xcrun stapler staple "$(DMG_OUT)"
+	spctl -a -vvv -t open --context context:primary-signature "$(DMG_OUT)"
 
 clean:
 	rm -rf build

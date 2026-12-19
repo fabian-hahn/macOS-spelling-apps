@@ -1045,7 +1045,7 @@ static void drawSignature(NSString *path, double x, double y, double w) {
     CGContextScaleCTM(C, 1, -1);
     CGRect r = CGRectMake(0, 0, w, h);
     CGContextClipToMask(C, r, mask);
-    CGColorRef ink = rgba(0.04, 0.10, 0.36, 0.96);   /* darker, bluer than the hint text */
+    CGColorRef ink = rgba(0.12, 0.12, 0.13, 0.95);   /* near-black dark gray, like a felt pen */
     CGContextSetFillColorWithColor(C, ink);
     CGContextFillRect(C, r);
     CGColorRelease(ink);

@@ -40,7 +40,7 @@ int main(int argc, const char *argv[]) {
             return 1;
         }
         double A = argc > 4 ? atof(argv[4]) : 0.85;   /* body alpha in the middle */
-        double E = argc > 5 ? atof(argv[5]) : 0.66;    /* where the denser rim starts (0..1) */
+        double E = argc > 5 ? atof(argv[5]) : 0.88;    /* where the denser rim starts (0..1) */
         size_t w, h, w2, h2;
         uint8_t *f = loadRGBA(@(argv[1]), &w, &h);
         uint8_t *b = loadRGBA(@(argv[2]), &w2, &h2);
@@ -68,8 +68,8 @@ int main(int argc, const char *argv[]) {
                 double rim = sstep(E, 0.99, r);                     /* glass is denser at the edge */
 
                 /* see-through body: the glyph-less render, deeper red towards the rim */
-                double cr = br * (1 - 0.45 * rim), cg = bg * (1 - 0.6 * rim), cb = bb * (1 - 0.6 * rim);
-                double a = A + (0.96 - A) * rim;
+                double cr = br * (1 - 0.25 * rim), cg = bg * (1 - 0.35 * rim), cb = bb * (1 - 0.35 * rim);
+                double a = A + (0.93 - A) * rim;
                 /* caustic: light gathering in the lower half, like the candy photo */
                 double glow = sstep(0.45, 0.95, yn) * (1 - rim);
                 cr += 0.22 * glow; cg += 0.05 * glow; cb += 0.05 * glow;
@@ -77,7 +77,7 @@ int main(int argc, const char *argv[]) {
                 double spec = sstep(0.40, 0.80, lumB);
                 a = fmax(a, spec);
                 /* thin bright inner edge on the upper half (fresnel highlight) */
-                double edge = exp(-pow((r - 0.945) / 0.018, 2)) * sstep(0.75, 0.15, yn) * 0.55;
+                double edge = exp(-pow((r - 0.962) / 0.010, 2)) * sstep(0.75, 0.15, yn) * 0.45;
                 cr += (1 - cr) * edge; cg += (1 - cg) * edge; cb += (1 - cb) * edge;
                 a = fmax(a, edge);
                 /* glyph shadow: slightly darker and a bit denser, glyph: opaque white */
