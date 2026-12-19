@@ -1,6 +1,6 @@
 /*
  * Generates assets for "Xmas 2026.app":
- *   - 38 dark-red Liquid Glass keycap .icon bundles (TileA..Z, Tile0..9, TileDot, TileExcl)
+ *   - 44 candy-red keycap .icon bundles (TileA..Z, Tile0..9, TileDot, TileComma, TileExcl, TileDash, TileAE/OE/UE/SZ)
  *     with Fira Code Bold glyphs outlined via CoreText. Single edge: the shading layer is
  *     full-bleed, so the icon mask is the only outline.
  *   - 1 matching Shift-key AppIcon.icon.
@@ -59,8 +59,13 @@ static CTFontRef keycapFont(CGFloat size) {
 
 /* Outlines one character; horizontally centered on its bounding box, vertically placed so the
  * font's cap height is centered on cyTarget (so "." sits on the baseline and "!" spans cap height). */
+static NSString *svgPathForText(CTFontRef ctFont, NSString *text, CGFloat cxTarget, CGFloat cyTarget, CGFloat *outWidth);
 static NSString *svgPathForKeycapChar(NSString *text, CGFloat fontSize, CGFloat cxTarget, CGFloat cyTarget) {
-    CTFontRef ctFont = keycapFont(fontSize);
+    return svgPathForText(keycapFont(fontSize), text, cxTarget, cyTarget, NULL);
+}
+
+/* Outlines a string in the given font (consumes ctFont); see svgPathForKeycapChar for placement. */
+static NSString *svgPathForText(CTFontRef ctFont, NSString *text, CGFloat cxTarget, CGFloat cyTarget, CGFloat *outWidth) {
     NSDictionary *attrs = @{ (id)kCTFontAttributeName: (__bridge id)ctFont };
     NSAttributedString *attrStr = [[NSAttributedString alloc] initWithString:text attributes:attrs];
     CTLineRef line = CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)attrStr);
@@ -88,6 +93,7 @@ static NSString *svgPathForKeycapChar(NSString *text, CGFloat fontSize, CGFloat 
     CFRelease(ctFont);
 
     CGRect bbox = CGPathGetPathBoundingBox(combined);
+    if (outWidth) *outWidth = bbox.size.width;
     SVGPathCtx sctx;
     sctx.d = [NSMutableString string];
     sctx.offsetX = cxTarget - CGRectGetMidX(bbox);
@@ -105,6 +111,22 @@ static NSString *keycapGlyphSVG(NSString *ch) {
             @"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\n"
             @"  <path d=\"%@\" fill=\"#FFFFFF\"/>\n"
             @"</svg>\n", glyphPath];
+}
+
+/* Disk-image volume icon: "2027" in Fira Sans Bold (four digits on one key, unlike the Shift-arrow app icon,
+ * so the mounted disk is not mistaken for the app). Sized so the digits span ~70% of the key. */
+static NSString *volumeIconGlyphSVG(void) {
+    CTFontRef probe = CTFontCreateWithName(CFSTR("FiraSans-Bold"), 100, NULL);
+    NSString *ps = CFBridgingRelease(CTFontCopyPostScriptName(probe));
+    if (![ps isEqualToString:@"FiraSans-Bold"]) fprintf(stderr, "warning: Fira Sans Bold not installed, using %s\n", ps.UTF8String);
+    CGFloat w100 = 0;
+    svgPathForText(probe, @"2027", 512, 512, &w100);
+    CGFloat size = 100.0 * 720.0 / w100;
+    NSString *d = svgPathForText(CTFontCreateWithName(CFSTR("FiraSans-Bold"), size, NULL), @"2027", 512, 512, NULL);
+    return [NSString stringWithFormat:
+            @"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\n"
+            @"  <path d=\"%@\" fill=\"#FFFFFF\"/>\n"
+            @"</svg>\n", d];
 }
 
 /* Shift key arrow (⇧) glyph layer. */
@@ -204,8 +226,8 @@ static void writeKeycapIconBundle(NSString *bundleDir, NSString *glyphSVG, NSStr
     NSDictionary *iconJSON = @{
         @"fill": @{
             @"linear-gradient": @[
-                @"display-p3:0.74,0.08,0.12,1.000",
-                @"display-p3:0.50,0.03,0.07,1.000"
+                @"display-p3:0.90,0.08,0.12,1.000",
+                @"display-p3:0.62,0.02,0.07,1.000"
             ],
             @"orientation": @{
                 @"start": @{ @"x": @0.5, @"y": @0.0 },
@@ -250,17 +272,28 @@ int main(int argc, const char *argv[]) {
             writeKeycapIconBundle([resDir stringByAppendingPathComponent:[NSString stringWithFormat:@"Tile%@.icon", ch]],
                                   keycapGlyphSVG(ch), [NSString stringWithFormat:@"Glyph%@", ch]);
         }
-        /* "." for extension "._-" and "!" for extension "._!" */
+        /* "." (.dot_), "," (.komma_) and "!" (.!_) */
         writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"TileDot.icon"], keycapGlyphSVG(@"."), @"GlyphDot");
+        writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"TileComma.icon"], keycapGlyphSVG(@","), @"GlyphComma");
         writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"TileExcl.icon"], keycapGlyphSVG(@"!"), @"GlyphExcl");
+        /* German letters: Ä Ö Ü and capital sharp s ẞ (U+1E9E) for extensions .AE_ .OE_ .UE_ .SZ_ */
+        writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"TileAE.icon"], keycapGlyphSVG(@"\u00C4"), @"GlyphAE");
+        writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"TileOE.icon"], keycapGlyphSVG(@"\u00D6"), @"GlyphOE");
+        writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"TileUE.icon"], keycapGlyphSVG(@"\u00DC"), @"GlyphUE");
+        writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"TileSZ.icon"], keycapGlyphSVG(@"\u1E9E"), @"GlyphSZ");
+        /* en dash "–" (U+2013) for the "-" key, extension ".enhyp_" */
+        writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"TileDash.icon"], keycapGlyphSVG(@"\u2013"), @"GlyphDash");
 
         /* Shift-key AppIcon */
         writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"AppIcon.icon"], shiftKeyGlyphSVG(), @"ShiftKey");
 
+        /* "2027" volume icon for the mounted DMG (not part of the app bundle) */
+        writeKeycapIconBundle([resDir stringByAppendingPathComponent:@"VolumeIcon.icon"], volumeIconGlyphSVG(), @"Glyph2027");
+
         /* The light wood base is regenerated only on request (it feeds generate_xmas_bg). */
         if (withWood) writeLightWoodBackground([resDir stringByAppendingPathComponent:@"light-wood-bg.png"]);
 
-        printf("Generated 38 Fira Code Bold dark-red Liquid Glass keycaps (A-Z, 0-9, ., !) + Shift-key AppIcon in %s\n",
+        printf("Generated 44 Fira Code Bold candy-red keycaps (A-Z, 0-9, . , ! en dash, Ä Ö Ü ẞ) + Shift-key AppIcon + 2027 VolumeIcon in %s\n",
                [resDir UTF8String]);
     }
     return 0;

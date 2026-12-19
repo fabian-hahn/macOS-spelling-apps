@@ -4,35 +4,20 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
-	<key>CFBundleExecutable</key>
-	<string>Xmas2026</string>
-	<key>CFBundleIdentifier</key>
-	<string>com.effhaa.xmas2026</string>
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
-	<key>CFBundleName</key>
-	<string>Xmas 2026</string>
 	<key>CFBundleDisplayName</key>
 	<string>Xmas 2026</string>
-	<key>CFBundlePackageType</key>
-	<string>APPL</string>
-	<key>CFBundleSignature</key>
-	<string>DLET</string>
-	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
-	<key>NSHumanReadableCopyright</key>
-	<string>Frohe Weihnachten und ein gutes Jahr 2027!</string>
-	<key>CFBundleVersion</key>
-	<string>10</string>
-	<key>CFBundleIconFile</key>
-	<string>AppIcon.icns</string>
-	<key>LSMinimumSystemVersion</key>
-	<string>11.0</string>
-	<key>NSHighResolutionCapable</key>
-	<true/>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>A_</string>
+				<string>a_</string>
+				<string>_A</string>
+				<string>_a</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileA.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter A</string>
 			<key>CFBundleTypeRole</key>
@@ -43,15 +28,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.a</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_A</string>
-				<string>_a</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileA.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>B_</string>
+				<string>b_</string>
+				<string>_B</string>
+				<string>_b</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileB.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter B</string>
 			<key>CFBundleTypeRole</key>
@@ -62,15 +49,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.b</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_B</string>
-				<string>_b</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileB.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>C_</string>
+				<string>c_</string>
+				<string>_C</string>
+				<string>_c</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileC.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter C</string>
 			<key>CFBundleTypeRole</key>
@@ -81,15 +70,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.c</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_C</string>
-				<string>_c</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileC.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>D_</string>
+				<string>d_</string>
+				<string>_D</string>
+				<string>_d</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileD.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter D</string>
 			<key>CFBundleTypeRole</key>
@@ -100,15 +91,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.d</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_D</string>
-				<string>_d</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileD.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>E_</string>
+				<string>e_</string>
+				<string>_E</string>
+				<string>_e</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileE.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter E</string>
 			<key>CFBundleTypeRole</key>
@@ -119,15 +112,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.e</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_E</string>
-				<string>_e</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileE.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>F_</string>
+				<string>f_</string>
+				<string>_F</string>
+				<string>_f</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileF.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter F</string>
 			<key>CFBundleTypeRole</key>
@@ -138,15 +133,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.f</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_F</string>
-				<string>_f</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileF.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>G_</string>
+				<string>g_</string>
+				<string>_G</string>
+				<string>_g</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileG.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter G</string>
 			<key>CFBundleTypeRole</key>
@@ -157,15 +154,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.g</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_G</string>
-				<string>_g</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileG.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>H_</string>
+				<string>h_</string>
+				<string>_H</string>
+				<string>_h</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileH.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter H</string>
 			<key>CFBundleTypeRole</key>
@@ -176,15 +175,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.h</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_H</string>
-				<string>_h</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileH.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>I_</string>
+				<string>i_</string>
+				<string>_I</string>
+				<string>_i</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileI.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter I</string>
 			<key>CFBundleTypeRole</key>
@@ -195,15 +196,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.i</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_I</string>
-				<string>_i</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileI.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>J_</string>
+				<string>j_</string>
+				<string>_J</string>
+				<string>_j</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileJ.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter J</string>
 			<key>CFBundleTypeRole</key>
@@ -214,15 +217,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.j</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_J</string>
-				<string>_j</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileJ.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>K_</string>
+				<string>k_</string>
+				<string>_K</string>
+				<string>_k</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileK.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter K</string>
 			<key>CFBundleTypeRole</key>
@@ -233,15 +238,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.k</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_K</string>
-				<string>_k</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileK.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>L_</string>
+				<string>l_</string>
+				<string>_L</string>
+				<string>_l</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileL.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter L</string>
 			<key>CFBundleTypeRole</key>
@@ -252,15 +259,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.l</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_L</string>
-				<string>_l</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileL.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>M_</string>
+				<string>m_</string>
+				<string>_M</string>
+				<string>_m</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileM.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter M</string>
 			<key>CFBundleTypeRole</key>
@@ -271,15 +280,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.m</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_M</string>
-				<string>_m</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileM.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>N_</string>
+				<string>n_</string>
+				<string>_N</string>
+				<string>_n</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileN.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter N</string>
 			<key>CFBundleTypeRole</key>
@@ -290,15 +301,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.n</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_N</string>
-				<string>_n</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileN.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>O_</string>
+				<string>o_</string>
+				<string>_O</string>
+				<string>_o</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileO.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter O</string>
 			<key>CFBundleTypeRole</key>
@@ -309,15 +322,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.o</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_O</string>
-				<string>_o</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileO.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>P_</string>
+				<string>p_</string>
+				<string>_P</string>
+				<string>_p</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileP.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter P</string>
 			<key>CFBundleTypeRole</key>
@@ -328,15 +343,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.p</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_P</string>
-				<string>_p</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileP.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>Q_</string>
+				<string>q_</string>
+				<string>_Q</string>
+				<string>_q</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileQ.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter Q</string>
 			<key>CFBundleTypeRole</key>
@@ -347,15 +364,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.q</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_Q</string>
-				<string>_q</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileQ.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>R_</string>
+				<string>r_</string>
+				<string>_R</string>
+				<string>_r</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileR.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter R</string>
 			<key>CFBundleTypeRole</key>
@@ -366,15 +385,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.r</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_R</string>
-				<string>_r</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileR.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>S_</string>
+				<string>s_</string>
+				<string>_S</string>
+				<string>_s</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileS.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter S</string>
 			<key>CFBundleTypeRole</key>
@@ -385,15 +406,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.s</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_S</string>
-				<string>_s</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileS.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>T_</string>
+				<string>t_</string>
+				<string>_T</string>
+				<string>_t</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileT.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter T</string>
 			<key>CFBundleTypeRole</key>
@@ -404,15 +427,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.t</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_T</string>
-				<string>_t</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileT.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>U_</string>
+				<string>u_</string>
+				<string>_U</string>
+				<string>_u</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileU.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter U</string>
 			<key>CFBundleTypeRole</key>
@@ -423,15 +448,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.u</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_U</string>
-				<string>_u</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileU.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>V_</string>
+				<string>v_</string>
+				<string>_V</string>
+				<string>_v</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileV.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter V</string>
 			<key>CFBundleTypeRole</key>
@@ -442,15 +469,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.v</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_V</string>
-				<string>_v</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileV.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>W_</string>
+				<string>w_</string>
+				<string>_W</string>
+				<string>_w</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileW.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter W</string>
 			<key>CFBundleTypeRole</key>
@@ -461,15 +490,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.w</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_W</string>
-				<string>_w</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileW.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>X_</string>
+				<string>x_</string>
+				<string>_X</string>
+				<string>_x</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileX.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter X</string>
 			<key>CFBundleTypeRole</key>
@@ -480,15 +511,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.x</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_X</string>
-				<string>_x</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileX.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>Y_</string>
+				<string>y_</string>
+				<string>_Y</string>
+				<string>_y</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileY.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter Y</string>
 			<key>CFBundleTypeRole</key>
@@ -499,15 +532,17 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.y</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_Y</string>
-				<string>_y</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileY.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>Z_</string>
+				<string>z_</string>
+				<string>_Z</string>
+				<string>_z</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileZ.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter Z</string>
 			<key>CFBundleTypeRole</key>
@@ -518,15 +553,15 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.z</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_Z</string>
-				<string>_z</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileZ.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>0_</string>
+				<string>_0</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>Tile0.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter 0</string>
 			<key>CFBundleTypeRole</key>
@@ -537,14 +572,15 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.0</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_0</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Tile0.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>1_</string>
+				<string>_1</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>Tile1.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter 1</string>
 			<key>CFBundleTypeRole</key>
@@ -555,14 +591,15 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.1</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_1</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Tile1.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>2_</string>
+				<string>_2</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>Tile2.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter 2</string>
 			<key>CFBundleTypeRole</key>
@@ -573,14 +610,15 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.2</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_2</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Tile2.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>3_</string>
+				<string>_3</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>Tile3.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter 3</string>
 			<key>CFBundleTypeRole</key>
@@ -591,14 +629,15 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.3</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_3</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Tile3.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>4_</string>
+				<string>_4</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>Tile4.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter 4</string>
 			<key>CFBundleTypeRole</key>
@@ -609,14 +648,15 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.4</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_4</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Tile4.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>5_</string>
+				<string>_5</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>Tile5.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter 5</string>
 			<key>CFBundleTypeRole</key>
@@ -627,14 +667,15 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.5</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_5</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Tile5.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>6_</string>
+				<string>_6</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>Tile6.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter 6</string>
 			<key>CFBundleTypeRole</key>
@@ -645,14 +686,15 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.6</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_6</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Tile6.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>7_</string>
+				<string>_7</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>Tile7.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter 7</string>
 			<key>CFBundleTypeRole</key>
@@ -663,14 +705,15 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.7</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_7</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Tile7.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>8_</string>
+				<string>_8</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>Tile8.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter 8</string>
 			<key>CFBundleTypeRole</key>
@@ -681,14 +724,15 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.8</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_8</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Tile8.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>9_</string>
+				<string>_9</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>Tile9.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter 9</string>
 			<key>CFBundleTypeRole</key>
@@ -699,14 +743,16 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.9</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_9</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Tile9.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>dot_</string>
+				<string>DOT_</string>
+				<string>_-</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileDot.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter Period</string>
 			<key>CFBundleTypeRole</key>
@@ -717,14 +763,34 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.dot</string>
 			</array>
-			<key>CFBundleTypeExtensions</key>
-			<array>
-				<string>_-</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>TileDot.icns</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>komma_</string>
+				<string>KOMMA_</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileComma.icns</string>
+			<key>CFBundleTypeName</key>
+			<string>Xmas 2026 Letter Comma</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.effhaa.xmas2026.tile.comma</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>!_</string>
+				<string>_!</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileExcl.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Xmas 2026 Letter Exclamation</string>
 			<key>CFBundleTypeRole</key>
@@ -735,750 +801,987 @@
 			<array>
 				<string>com.effhaa.xmas2026.tile.excl</string>
 			</array>
+		</dict>
+		<dict>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>_!</string>
+				<string>enhyp_</string>
+				<string>ENHYP_</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
-			<string>TileExcl.icns</string>
+			<string>TileDash.icns</string>
+			<key>CFBundleTypeName</key>
+			<string>Xmas 2026 Letter En Dash</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.effhaa.xmas2026.tile.dash</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Xmas 2026 Letter Ä</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.effhaa.xmas2026.tile.ae</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>AE_</string>
+				<string>ae_</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileAE.icns</string>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Xmas 2026 Letter Ö</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.effhaa.xmas2026.tile.oe</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>OE_</string>
+				<string>oe_</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileOE.icns</string>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Xmas 2026 Letter Ü</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.effhaa.xmas2026.tile.ue</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>UE_</string>
+				<string>ue_</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileUE.icns</string>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Xmas 2026 Letter ẞ</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.effhaa.xmas2026.tile.sz</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>SZ_</string>
+				<string>sz_</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>TileSZ.icns</string>
 		</dict>
 	</array>
+	<key>CFBundleExecutable</key>
+	<string>Xmas2026</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.effhaa.xmas2026</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Xmas 2026</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleSignature</key>
+	<string>DLET</string>
+	<key>CFBundleVersion</key>
+	<string>13</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>11.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Frohe Weihnachten und ein gutes Jahr 2027!</string>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.a</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter A</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter A</string>
+			<key>UTTypeIconFile</key>
+			<string>TileA.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.a</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>A_</string>
+					<string>a_</string>
 					<string>_A</string>
 					<string>_a</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileA.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.b</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter B</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter B</string>
+			<key>UTTypeIconFile</key>
+			<string>TileB.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.b</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>B_</string>
+					<string>b_</string>
 					<string>_B</string>
 					<string>_b</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileB.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.c</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter C</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter C</string>
+			<key>UTTypeIconFile</key>
+			<string>TileC.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.c</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>C_</string>
+					<string>c_</string>
 					<string>_C</string>
 					<string>_c</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileC.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.d</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter D</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter D</string>
+			<key>UTTypeIconFile</key>
+			<string>TileD.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.d</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>D_</string>
+					<string>d_</string>
 					<string>_D</string>
 					<string>_d</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileD.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.e</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter E</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter E</string>
+			<key>UTTypeIconFile</key>
+			<string>TileE.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.e</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>E_</string>
+					<string>e_</string>
 					<string>_E</string>
 					<string>_e</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileE.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.f</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter F</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter F</string>
+			<key>UTTypeIconFile</key>
+			<string>TileF.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.f</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>F_</string>
+					<string>f_</string>
 					<string>_F</string>
 					<string>_f</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileF.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.g</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter G</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter G</string>
+			<key>UTTypeIconFile</key>
+			<string>TileG.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.g</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>G_</string>
+					<string>g_</string>
 					<string>_G</string>
 					<string>_g</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileG.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.h</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter H</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter H</string>
+			<key>UTTypeIconFile</key>
+			<string>TileH.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.h</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>H_</string>
+					<string>h_</string>
 					<string>_H</string>
 					<string>_h</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileH.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.i</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter I</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter I</string>
+			<key>UTTypeIconFile</key>
+			<string>TileI.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.i</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>I_</string>
+					<string>i_</string>
 					<string>_I</string>
 					<string>_i</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileI.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.j</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter J</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter J</string>
+			<key>UTTypeIconFile</key>
+			<string>TileJ.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.j</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>J_</string>
+					<string>j_</string>
 					<string>_J</string>
 					<string>_j</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileJ.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.k</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter K</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter K</string>
+			<key>UTTypeIconFile</key>
+			<string>TileK.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.k</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>K_</string>
+					<string>k_</string>
 					<string>_K</string>
 					<string>_k</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileK.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.l</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter L</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter L</string>
+			<key>UTTypeIconFile</key>
+			<string>TileL.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.l</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>L_</string>
+					<string>l_</string>
 					<string>_L</string>
 					<string>_l</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileL.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.m</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter M</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter M</string>
+			<key>UTTypeIconFile</key>
+			<string>TileM.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.m</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>M_</string>
+					<string>m_</string>
 					<string>_M</string>
 					<string>_m</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileM.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.n</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter N</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter N</string>
+			<key>UTTypeIconFile</key>
+			<string>TileN.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.n</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>N_</string>
+					<string>n_</string>
 					<string>_N</string>
 					<string>_n</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileN.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.o</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter O</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter O</string>
+			<key>UTTypeIconFile</key>
+			<string>TileO.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.o</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>O_</string>
+					<string>o_</string>
 					<string>_O</string>
 					<string>_o</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileO.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.p</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter P</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter P</string>
+			<key>UTTypeIconFile</key>
+			<string>TileP.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.p</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>P_</string>
+					<string>p_</string>
 					<string>_P</string>
 					<string>_p</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileP.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.q</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter Q</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter Q</string>
+			<key>UTTypeIconFile</key>
+			<string>TileQ.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.q</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>Q_</string>
+					<string>q_</string>
 					<string>_Q</string>
 					<string>_q</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileQ.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.r</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter R</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter R</string>
+			<key>UTTypeIconFile</key>
+			<string>TileR.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.r</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>R_</string>
+					<string>r_</string>
 					<string>_R</string>
 					<string>_r</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileR.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.s</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter S</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter S</string>
+			<key>UTTypeIconFile</key>
+			<string>TileS.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.s</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>S_</string>
+					<string>s_</string>
 					<string>_S</string>
 					<string>_s</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileS.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.t</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter T</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter T</string>
+			<key>UTTypeIconFile</key>
+			<string>TileT.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.t</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>T_</string>
+					<string>t_</string>
 					<string>_T</string>
 					<string>_t</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileT.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.u</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter U</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter U</string>
+			<key>UTTypeIconFile</key>
+			<string>TileU.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.u</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>U_</string>
+					<string>u_</string>
 					<string>_U</string>
 					<string>_u</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileU.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.v</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter V</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter V</string>
+			<key>UTTypeIconFile</key>
+			<string>TileV.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.v</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>V_</string>
+					<string>v_</string>
 					<string>_V</string>
 					<string>_v</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileV.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.w</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter W</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter W</string>
+			<key>UTTypeIconFile</key>
+			<string>TileW.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.w</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>W_</string>
+					<string>w_</string>
 					<string>_W</string>
 					<string>_w</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileW.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.x</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter X</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter X</string>
+			<key>UTTypeIconFile</key>
+			<string>TileX.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.x</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>X_</string>
+					<string>x_</string>
 					<string>_X</string>
 					<string>_x</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileX.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.y</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter Y</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter Y</string>
+			<key>UTTypeIconFile</key>
+			<string>TileY.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.y</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>Y_</string>
+					<string>y_</string>
 					<string>_Y</string>
 					<string>_y</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileY.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.z</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter Z</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter Z</string>
+			<key>UTTypeIconFile</key>
+			<string>TileZ.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.z</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>Z_</string>
+					<string>z_</string>
 					<string>_Z</string>
 					<string>_z</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>TileZ.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.0</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter 0</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter 0</string>
+			<key>UTTypeIconFile</key>
+			<string>Tile0.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.0</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>0_</string>
 					<string>_0</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>Tile0.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.1</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter 1</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter 1</string>
+			<key>UTTypeIconFile</key>
+			<string>Tile1.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.1</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>1_</string>
 					<string>_1</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>Tile1.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.2</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter 2</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter 2</string>
+			<key>UTTypeIconFile</key>
+			<string>Tile2.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.2</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>2_</string>
 					<string>_2</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>Tile2.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.3</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter 3</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter 3</string>
+			<key>UTTypeIconFile</key>
+			<string>Tile3.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.3</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>3_</string>
 					<string>_3</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>Tile3.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.4</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter 4</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter 4</string>
+			<key>UTTypeIconFile</key>
+			<string>Tile4.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.4</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>4_</string>
 					<string>_4</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>Tile4.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.5</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter 5</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter 5</string>
+			<key>UTTypeIconFile</key>
+			<string>Tile5.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.5</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>5_</string>
 					<string>_5</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>Tile5.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.6</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter 6</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter 6</string>
+			<key>UTTypeIconFile</key>
+			<string>Tile6.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.6</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>6_</string>
 					<string>_6</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>Tile6.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.7</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter 7</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter 7</string>
+			<key>UTTypeIconFile</key>
+			<string>Tile7.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.7</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>7_</string>
 					<string>_7</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>Tile7.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.8</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter 8</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter 8</string>
+			<key>UTTypeIconFile</key>
+			<string>Tile8.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.8</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>8_</string>
 					<string>_8</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>Tile8.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.9</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter 9</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter 9</string>
+			<key>UTTypeIconFile</key>
+			<string>Tile9.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.9</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>9_</string>
 					<string>_9</string>
 				</array>
 			</dict>
-			<key>UTTypeIconFile</key>
-			<string>Tile9.icns</string>
 		</dict>
 		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.dot</string>
-			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter Period</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
 			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter Period</string>
+			<key>UTTypeIconFile</key>
+			<string>TileDot.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.dot</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>dot_</string>
+					<string>DOT_</string>
 					<string>_-</string>
 				</array>
 			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter Comma</string>
 			<key>UTTypeIconFile</key>
-			<string>TileDot.icns</string>
+			<string>TileComma.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.comma</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>komma_</string>
+					<string>KOMMA_</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter Exclamation</string>
+			<key>UTTypeIconFile</key>
+			<string>TileExcl.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.excl</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>!_</string>
+					<string>_!</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter En Dash</string>
+			<key>UTTypeIconFile</key>
+			<string>TileDash.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.dash</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>enhyp_</string>
+					<string>ENHYP_</string>
+				</array>
+			</dict>
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>com.effhaa.xmas2026.tile.excl</string>
+			<string>com.effhaa.xmas2026.tile.ae</string>
 			<key>UTTypeDescription</key>
-			<string>Xmas 2026 Letter Exclamation</string>
+			<string>Xmas 2026 Letter Ä</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -1487,11 +1790,72 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>_!</string>
+					<string>AE_</string>
+					<string>ae_</string>
 				</array>
 			</dict>
 			<key>UTTypeIconFile</key>
-			<string>TileExcl.icns</string>
+			<string>TileAE.icns</string>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.oe</string>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter Ö</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>OE_</string>
+					<string>oe_</string>
+				</array>
+			</dict>
+			<key>UTTypeIconFile</key>
+			<string>TileOE.icns</string>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.ue</string>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter Ü</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>UE_</string>
+					<string>ue_</string>
+				</array>
+			</dict>
+			<key>UTTypeIconFile</key>
+			<string>TileUE.icns</string>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.effhaa.xmas2026.tile.sz</string>
+			<key>UTTypeDescription</key>
+			<string>Xmas 2026 Letter ẞ</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>SZ_</string>
+					<string>sz_</string>
+				</array>
+			</dict>
+			<key>UTTypeIconFile</key>
+			<string>TileSZ.icns</string>
 		</dict>
 	</array>
 </dict>

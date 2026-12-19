@@ -100,19 +100,20 @@ static BOOL injectVstlIconView(NSString *dsStorePath) {
  *   - "HAPPY 2027!" dark-red keycap tiles across the top row
  *   - German QWERTZ keyboard rows along the bottom (Q..P, A..L, Y..M) = drag-out letter palette
  *   - "Xmas 2026.app" (Shift key icon) placed left next to Y on the bottom row
- *   - 3400x2200 Christmas wood background (.background/xmas.png, from generate_xmas_bg)
+ *   - 3400x2200 snow-landscape background (.background/xmas.png, from generate_xmas_bg)
  *
- * Usage: build_2027_dmg <path/to/Xmas 2026.app> <path/to/xmas-bg.png> <out.dmg>
+ * Usage: build_2027_dmg <path/to/Xmas 2026.app> <path/to/xmas-bg.png> <out.dmg> <VolumeIcon.icns>
  */
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
-        if (argc < 4) {
-            fprintf(stderr, "Usage: %s <Xmas 2026.app> <xmas-bg.png> <out.dmg>\n", argv[0]);
+        if (argc < 5) {
+            fprintf(stderr, "Usage: %s <Xmas 2026.app> <xmas-bg.png> <out.dmg> <VolumeIcon.icns>\n", argv[0]);
             return 1;
         }
         NSString *appSrc = [[NSString stringWithUTF8String:argv[1]] stringByStandardizingPath];
         NSString *woodSrc = [[NSString stringWithUTF8String:argv[2]] stringByStandardizingPath];
         NSString *finalDmg = [[NSString stringWithUTF8String:argv[3]] stringByStandardizingPath];
+        NSString *volIconSrc = [[NSString stringWithUTF8String:argv[4]] stringByStandardizingPath];
 
         NSString *volName = @"Xmas 2026";
         NSString *mountDir = [NSString stringWithFormat:@"/Volumes/%@", volName];
@@ -145,50 +146,62 @@ int main(int argc, const char *argv[]) {
         NSString *bgDst = [bgDir stringByAppendingPathComponent:@"xmas.png"];
         [fm copyItemAtPath:woodSrc toPath:bgDst error:NULL];
 
+        /* Volume icon (shown for the mounted disk on the Desktop / Finder sidebar): the app's
+         * "2027" keycap (Fira Sans, deliberately different from the app's Shift key) as .VolumeIcon.icns + the "custom icon" Finder flag on the volume root. */
+        NSString *volIcon = [mountDir stringByAppendingPathComponent:@".VolumeIcon.icns"];
+        if (![fm copyItemAtPath:volIconSrc toPath:volIcon error:NULL]) {
+            fprintf(stderr, "cannot copy volume icon %s\n", volIconSrc.UTF8String); return 1;
+        }
+        system([[NSString stringWithFormat:@"SetFile -a C \"%@\"", mountDir] UTF8String]);
+
         /* 3. Create the tile files (layout must match scripts/generate_xmas_bg.m, WIN_W x WIN_H):
          *    Top row:       H A P P Y   2 0 2 7 !   (half-step gap between words)
-         *    Keyboard rows: Q W E R T Z U I O P     (German QWERTZ, right of the Christmas tree)
-         *                   A S D F G H J K L       (staggered)
-         *                   [Shift App] Y X C V B N M
+         *    (signature drawn into the background between the rows, next to the sled)
+         *    Keyboard rows: Q W E R T Z U I O P Ü ẞ   (German QWERTZ incl. umlauts; ẞ next to Ü;
+         *                   A S D F G H J K L Ö Ä      right end aligned with "!", overlaps the tree a bit)
+         *                   [Shift App] Y X C V B N M , . -   (.komma_ .dot_ .enhyp_)
          */
         NSMutableArray *placements = [NSMutableArray array];
         const int W = 1160;
-        const int H = 664;
-        const int stepX = 78;
-        const int cx = 730;            /* center of the area right of the tree */
+        const int H = 744;
+        const int stepX = 72;          /* = Finder icon size (see AppleScript below) */
+        const int cx = 730;            /* center of the HAPPY 2027! row */
 
-        NSArray *msgExts = @[@"_H", @"_A", @"_P", @"_P", @"_Y", @"", @"_2", @"_0", @"_2", @"_7", @"_!"];
-        int mx = cx - 370;             /* 9 full steps + 1 half step = 741 pt wide */
+        NSArray *msgExts = @[@"H_", @"A_", @"P_", @"P_", @"Y_", @"", @"2_", @"0_", @"2_", @"7_", @"!_"];
+        int mx = cx - (9 * stepX + stepX / 2) / 2;   /* 9 full steps + 1 half step: 388..1072 */
         for (NSString *e in msgExts) {
             if ([e length] == 0) { mx += stepX / 2; continue; }
-            [placements addObject:@[e, @(mx), @(120)]];
+            [placements addObject:@[e, @(mx), @(130)]];
             mx += stepX;
         }
+        /* No name tiles: the handwritten signature is part of the background
+         * (generate_xmas_bg.m, right of the sled between HAPPY 2027! and the keyboard). */
 
-        NSArray *row1 = @[@"_Q",@"_W",@"_E",@"_R",@"_T",@"_Z",@"_U",@"_I",@"_O",@"_P"];
-        int r1StartX = cx - ((int)[row1 count] - 1) * stepX / 2; /* 379..1081 */
+        NSArray *row1 = @[@"Q_",@"W_",@"E_",@"R_",@"T_",@"Z_",@"U_",@"I_",@"O_",@"P_",@"UE_",@"SZ_"];
+        int lastTopX = mx - stepX;                                    /* the "!" (1072) */
+        int r1StartX = lastTopX - ((int)[row1 count] - 1) * stepX;    /* 280..1072 */
         for (NSUInteger c = 0; c < [row1 count]; c++) {
-            [placements addObject:@[row1[c], @(r1StartX + (int)c * stepX), @(388)]];
+            [placements addObject:@[row1[c], @(r1StartX + (int)c * stepX), @(468)]];
         }
 
-        NSArray *row2 = @[@"_A",@"_S",@"_D",@"_F",@"_G",@"_H",@"_J",@"_K",@"_L"];
+        NSArray *row2 = @[@"A_",@"S_",@"D_",@"F_",@"G_",@"H_",@"J_",@"K_",@"L_",@"OE_",@"AE_"];
         int r2StartX = r1StartX + (stepX / 2);
         for (NSUInteger c = 0; c < [row2 count]; c++) {
-            [placements addObject:@[row2[c], @(r2StartX + (int)c * stepX), @(476)]];
+            [placements addObject:@[row2[c], @(r2StartX + (int)c * stepX), @(556)]];
         }
 
-        NSArray *row3 = @[@"_Y",@"_X",@"_C",@"_V",@"_B",@"_N",@"_M"];
+        NSArray *row3 = @[@"Y_",@"X_",@"C_",@"V_",@"B_",@"N_",@"M_",@"komma_",@"dot_",@"enhyp_"];
         int r3StartX = r1StartX + stepX; /* Shift key (the app) sits left of Y at r1StartX */
         for (NSUInteger c = 0; c < [row3 count]; c++) {
-            [placements addObject:@[row3[c], @(r3StartX + (int)c * stepX), @(564)]];
+            [placements addObject:@[row3[c], @(r3StartX + (int)c * stepX), @(644)]];
         }
-        NSString *appPos = [NSString stringWithFormat:@"{%d, 564}", r1StartX];
+        NSString *appPos = [NSString stringWithFormat:@"{%d, 644}", r1StartX];
 
         NSMutableString *coordList = [NSMutableString stringWithString:@"{"];
         for (NSUInteger i = 0; i < [placements count]; i++) {
             NSArray *p = placements[i];
             NSString *ext = p[0];
-            /* Unique invisible stem (1..30 hair spaces) + hidden .xx extension */
+            /* Unique invisible stem (1..N hair spaces) + hidden extension (.x_, .xx_, .komma_ ...) */
             NSMutableString *stem = [NSMutableString string];
             for (NSUInteger k = 0; k <= i; k++) [stem appendString:@"\u200A"];
             NSString *fname = [NSString stringWithFormat:@"%@.%@", stem, ext];
@@ -216,10 +229,10 @@ int main(int argc, const char *argv[]) {
             @"    set current view of w to icon view\n"
             @"    set toolbar visible of w to false\n"
             @"    set statusbar visible of w to false\n"
-            @"    set bounds of w to {160, 120, %d, %d}\n"
+            @"    set bounds of w to {160, 90, %d, %d}\n"
             @"    set opts to icon view options of w\n"
             @"    set arrangement of opts to not arranged\n"
-            @"    set icon size of opts to 78\n"
+            @"    set icon size of opts to 72\n"
             @"    set text size of opts to 10\n"
             @"    set shows item info of opts to false\n"
             @"    set background picture of opts to bgAlias\n"
@@ -230,8 +243,9 @@ int main(int argc, const char *argv[]) {
             @"      try\n"
             @"        if s starts with \"Xmas 2026\" then\n"
             @"          set position of item s of volAlias to %@\n"
+            @"          set comment of item s of volAlias to \"Diese App hat 26 Datei-Endungen registriert. Damit bekommen die Dateitypen .x_ ihr Bild.\"\n"
             @"        else\n"
-            @"          set idx to (length of s) - 3\n"
+            @"          set idx to (offset of \".\" in s) - 1\n"
             @"          if idx ≥ 1 and idx ≤ (count of coords) then\n"
             @"            set position of item s of volAlias to item idx of coords\n"
             @"          end if\n"
@@ -246,7 +260,7 @@ int main(int argc, const char *argv[]) {
             @"    close\n"
             @"  end tell\n"
             @"end tell\n",
-            mountDir, bgDst, coordList, volName, 160 + W, 120 + H + 28, appPos];
+            mountDir, bgDst, coordList, volName, 160 + W, 90 + H + 28, appPos];
 
         NSString *scptFile = @"/tmp/style_dl_2027_dmg.applescript";
         [appleScript writeToFile:scptFile atomically:YES encoding:NSUTF8StringEncoding error:NULL];

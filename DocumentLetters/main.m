@@ -71,30 +71,29 @@
     int i;
     for (i = 0; i < 26; i++) {
         char ch = (char)('A' + i);
-        NSString *name = [NSString stringWithFormat:@"%02d._%c", i + 1, ch];
+        NSString *name = [NSString stringWithFormat:@"%02d.%c_", i + 1, ch];
         NSString *p = [dir stringByAppendingPathComponent:name];
         [@"" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL];
         [fm setAttributes:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:NSFileExtensionHidden]
              ofItemAtPath:p error:NULL];
     }
     for (i = 0; i < 10; i++) {
-        NSString *name = [NSString stringWithFormat:@"%02d._%d", 27 + i, i];
+        NSString *name = [NSString stringWithFormat:@"%02d.%d_", 27 + i, i];
         NSString *p = [dir stringByAppendingPathComponent:name];
         [@"" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL];
         [fm setAttributes:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:NSFileExtensionHidden]
              ofItemAtPath:p error:NULL];
     }
     {
-        NSString *p = [dir stringByAppendingPathComponent:@"37._-"];
-        [@"" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL];
-        [fm setAttributes:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:NSFileExtensionHidden]
-             ofItemAtPath:p error:NULL];
-    }
-    {
-        NSString *p = [dir stringByAppendingPathComponent:@"38._!"];
-        [@"" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL];
-        [fm setAttributes:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:NSFileExtensionHidden]
-             ofItemAtPath:p error:NULL];
+        /* punctuation (. , ! -) and German letters Ä Ö Ü ẞ */
+        NSArray *more = [NSArray arrayWithObjects:@"37.dot_", @"38.komma_", @"39.!_", @"40.enhyp_",
+                         @"41.AE_", @"42.OE_", @"43.UE_", @"44.SZ_", nil];
+        for (i = 0; i < (int)[more count]; i++) {
+            NSString *p = [dir stringByAppendingPathComponent:[more objectAtIndex:(NSUInteger)i]];
+            [@"" writeToFile:p atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+            [fm setAttributes:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:NSFileExtensionHidden]
+                 ofItemAtPath:p error:NULL];
+        }
     }
     [[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:dir]];
 }

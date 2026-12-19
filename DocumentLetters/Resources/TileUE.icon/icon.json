@@ -1,0 +1,51 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.90,0.08,0.12,1.000",
+      "display-p3:0.62,0.02,0.07,1.000"
+    ],
+    "orientation" : {
+      "start" : {
+        "x" : 0.5,
+        "y" : 0
+      },
+      "stop" : {
+        "x" : 0.5,
+        "y" : 1
+      }
+    }
+  },
+  "groups" : [
+    {
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.45000000000000001
+      },
+      "name" : "Glyph",
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.14999999999999999
+      },
+      "layers" : [
+        {
+          "image-name" : "GlyphUE.svg",
+          "name" : "GlyphUE",
+          "glass" : true
+        }
+      ]
+    },
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "KeycapShade.svg",
+          "name" : "KeycapShade"
+        }
+      ],
+      "name" : "Keycap"
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}
