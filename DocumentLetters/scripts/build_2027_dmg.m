@@ -104,6 +104,32 @@ static BOOL injectVstlIconView(NSString *dsStorePath) {
  *
  * Usage: build_2027_dmg <path/to/Xmas 2026.app> <path/to/xmas-bg.png> <out.dmg> <VolumeIcon.icns>
  */
+/* HFS+ volume header (at partition start + 1024, and the alternate one 1024 bytes before the end of the volume):
+ * finderInfo[2] (offset 0x58) = CNID of the folder Finder opens on mount; 2 = root. Works on a detached UDRW image,
+ * whose file holds the raw disk sectors (GPT + HFS+ partition) uncompressed. */
+static BOOL setOpenFolderInImage(NSString *imgPath) {
+    FILE *f = fopen(imgPath.fileSystemRepresentation, "r+b");
+    if (!f) return NO;
+    uint8_t hdr[512];
+    long part = -1;
+    for (long off = 0; off < (4L << 20); off += 512) {
+        if (fseek(f, off + 1024, SEEK_SET) != 0 || fread(hdr, 1, sizeof hdr, f) != sizeof hdr) break;
+        if (hdr[0] == 'H' && (hdr[1] == '+' || hdr[1] == 'X') && hdr[2] == 0 && (hdr[3] == 4 || hdr[3] == 5)) { part = off; break; }
+    }
+    if (part < 0) { fclose(f); return NO; }
+    long alt = part + (long)readBE32(hdr + 40) * (long)readBE32(hdr + 44) - 1024;
+    uint8_t altSig[2] = {0};
+    if (fseek(f, alt, SEEK_SET) != 0 || fread(altSig, 1, 2, f) != 2 || altSig[0] != 'H') { fclose(f); return NO; }
+    uint8_t two[4];
+    writeBE32(two, 2);
+    BOOL ok = YES;
+    long heads[2] = { part + 1024, alt };
+    for (int i = 0; i < 2; i++)
+        if (fseek(f, heads[i] + 0x58, SEEK_SET) != 0 || fwrite(two, 1, 4, f) != 4) ok = NO;
+    if (fclose(f) != 0) ok = NO;
+    return ok;
+}
+
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
         if (argc < 5) {
@@ -146,13 +172,8 @@ int main(int argc, const char *argv[]) {
         NSString *bgDst = [bgDir stringByAppendingPathComponent:@"xmas.png"];
         [fm copyItemAtPath:woodSrc toPath:bgDst error:NULL];
 
-        /* Volume icon (shown for the mounted disk on the Desktop / Finder sidebar): the app's
-         * "2027" keycap (Fira Sans, deliberately different from the app's Shift key) as .VolumeIcon.icns + the "custom icon" Finder flag on the volume root. */
-        NSString *volIcon = [mountDir stringByAppendingPathComponent:@".VolumeIcon.icns"];
-        if (![fm copyItemAtPath:volIconSrc toPath:volIcon error:NULL]) {
-            fprintf(stderr, "cannot copy volume icon %s\n", volIconSrc.UTF8String); return 1;
-        }
-        system([[NSString stringWithFormat:@"SetFile -a C \"%@\"", mountDir] UTF8String]);
+        /* The volume icon is added later, in the -nobrowse remount (step 5): Finder deletes a
+         * .VolumeIcon.icns copied in here while it applies the AppleScript styling (seen on macOS 26). */
 
         /* 3. Create the tile files (layout must match scripts/generate_xmas_bg.m, WIN_W x WIN_H):
          *    Top row:       H A P P Y   2 0 2 7 !   (half-step gap between words)
@@ -302,12 +323,24 @@ int main(int argc, const char *argv[]) {
             } else {
                 fprintf(stderr, "Warning: could not inject vstl=icnv into %s\n", [dsPath UTF8String]);
             }
-            /* Bless the volume root as the auto-open folder when double-clicking the DMG */
-            system("bless --folder \"/Volumes/Xmas 2026\" --openfolder \"/Volumes/Xmas 2026\" >/dev/null 2>&1 || true");
+            /* Volume icon (shown for the mounted disk on the Desktop / Finder sidebar): the "2027" keycap
+             * (Fira Sans, deliberately different from the app's Shift key) as .VolumeIcon.icns + the "custom icon"
+             * flag on the volume root. Done here, while Finder does not see the volume. */
+            NSString *volIcon = [mountDir stringByAppendingPathComponent:@".VolumeIcon.icns"];
+            if (![fm copyItemAtPath:volIconSrc toPath:volIcon error:NULL]) {
+                fprintf(stderr, "cannot copy volume icon %s\n", volIconSrc.UTF8String); return 1;
+            }
+            system([[NSString stringWithFormat:@"SetFile -a C \"%@\"", mountDir] UTF8String]);
             system("sync");
             rc = system("hdiutil detach \"/Volumes/Xmas 2026\" >/dev/null");
             if (rc != 0) system("hdiutil detach \"/Volumes/Xmas 2026\" -force >/dev/null");
         }
+
+        /* 6. Auto-open the window when the DMG is mounted: `bless --openfolder` is refused on Apple Silicon
+         *    ("not supported"), so write the open-folder CNID (2 = volume root) into the HFS+ volume headers
+         *    of the detached, uncompressed image directly. */
+        if (setOpenFolderInImage(rwDmg)) printf("Set open-folder (auto-open window) in the volume header\n");
+        else { fprintf(stderr, "could not set open-folder in %s\n", rwDmg.UTF8String); return 1; }
 
         NSString *convCmd = [NSString stringWithFormat:
             @"hdiutil convert \"%@\" -format UDZO -imagekey zlib-level=9 -o \"%@\" >/dev/null",
