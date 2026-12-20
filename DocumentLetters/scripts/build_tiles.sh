@@ -49,7 +49,10 @@ int main(int argc, const char *argv[]) {
 EOF
 clang -fobjc-arc -O2 "$WORK_DIR/pad_tile.m" -o "$PAD_HELPER" -framework Cocoa
 
-# Candy look: ictool renders opaque icons, candy_tile makes the keycap body see-through
+# Candy look: ictool renders opaque icons, candy_tile makes the keycap body see-through.
+# Switched OFF (owner decision 2026-12-20): macOS 26 puts a translucent app icon into the grey "legacy"
+# frame, so all icons are opaque now for a uniform look. OPAQUE_ICONS=0 brings the candy glass back.
+OPAQUE_ICONS="${OPAQUE_ICONS:-1}"
 # (glyph found as the difference to a render without the "Glyph" group).
 CANDY_HELPER="$WORK_DIR/candy_tile"
 clang -fobjc-arc -O2 "$SCRIPT_DIR/candy_tile.m" -o "$CANDY_HELPER" -framework Cocoa
@@ -91,6 +94,7 @@ render_one_icon() {
     ICON_BUNDLE="$1"
     PAD_TO_APP_GRID="$2"
     OUT_DIR="${3:-$APP_RES}"
+    OPAQUE="${4:-$OPAQUE_ICONS}"   # 1 = keep ictool's opaque render (no candy translucency)
     BASE="$(basename "$ICON_BUNDLE" .icon)"
     TMP_PNG="$WORK_DIR/iconsets/${BASE}_512.png"
     FINAL_PNG="$WORK_DIR/iconsets/${BASE}_final.png"
@@ -102,6 +106,9 @@ render_one_icon() {
     "$ICTOOL" "$ICON_BUNDLE" \
         --export-image --output-file "$FULL_PNG" \
         --platform macOS --rendition Default --width 256 --height 256 --scale 2 >/dev/null
+    if [ "$OPAQUE" = "1" ]; then
+        mv "$FULL_PNG" "$TMP_PNG"
+    else
     rm -rf "$BODY_BUNDLE"
     cp -R "$ICON_BUNDLE" "$BODY_BUNDLE"
     python3 -c 'import json,sys; p=sys.argv[1]+"/icon.json"; j=json.load(open(p)); j["groups"]=[g for g in j["groups"] if g.get("name")!="Glyph"]; json.dump(j,open(p,"w"))' "$BODY_BUNDLE"
@@ -110,6 +117,7 @@ render_one_icon() {
         --platform macOS --rendition Default --width 256 --height 256 --scale 2 >/dev/null
     "$CANDY_HELPER" "$FULL_PNG" "$BODY_PNG" "$TMP_PNG"
     rm -rf "$BODY_BUNDLE" "$BODY_PNG" "$FULL_PNG"
+    fi
 
     if [ "$PAD_TO_APP_GRID" = "1" ]; then
         "$PAD_HELPER" "$TMP_PNG" "$FINAL_PNG"
@@ -121,7 +129,8 @@ render_one_icon() {
     fi
 }
 
-render_one_icon "$RES_SRC/AppIcon.icon" 1
+# App icon (Shift key) is ALWAYS opaque: macOS 26 puts a translucent app icon into the grey "legacy" frame
+render_one_icon "$RES_SRC/AppIcon.icon" 1 "$APP_RES" 1
 # "2027" disk-image volume icon: rendered next to the work files, NOT into the app bundle
 if [ -d "$RES_SRC/VolumeIcon.icon" ]; then
     render_one_icon "$RES_SRC/VolumeIcon.icon" 1 "$WORK_DIR"
@@ -140,4 +149,4 @@ for b in "$RES_SRC"/Tile*.icon; do
 done
 for p in $PIDS; do wait "$p"; done
 
-echo "Compiled Shift-key AppIcon.icns + $COUNT candy-red Tile*.icns into $APP_RES"
+echo "Compiled Shift-key AppIcon.icns + $COUNT red keycap Tile*.icns into $APP_RES"
