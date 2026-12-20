@@ -1,5 +1,5 @@
 APP_BUNDLE = build/Xmas 2026.app
-DMG_OUT = build/Xmas-2026.dmg
+DMG_OUT = build/Frohe-Weihnachten.dmg
 # Signing (optional): "make dmg" signs with an auto-detected "Developer ID Application" certificate;
 # "make notarize" (extra step, release only) uploads the DMG to Apple and staples the ticket.
 # One-time: xcrun notarytool store-credentials xmas2026 --apple-id <id> --team-id <team>

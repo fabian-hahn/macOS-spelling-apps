@@ -13,7 +13,7 @@ RELEASE_NOTES ?= Rolling release containing TypeIconScrabble, LiquidScrabble, an
 
 DMG_1 = TypeIconScrabble/build/TypeIconScrabble-2027.dmg
 DMG_2 = LiquidScrabble/build/LiquidScrabble-2027.dmg
-DMG_3 = DocumentLetters/build/Xmas-2026.dmg
+DMG_3 = DocumentLetters/build/Frohe-Weihnachten.dmg
 
 .PHONY: all dmg notarize release publish-release clean
 

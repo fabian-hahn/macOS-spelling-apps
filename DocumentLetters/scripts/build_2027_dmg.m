@@ -96,7 +96,7 @@ static BOOL injectVstlIconView(NSString *dsStorePath) {
 }
 
 /*
- * Builds Xmas-2026.dmg containing:
+ * Builds Frohe-Weihnachten.dmg containing:
  *   - "HAPPY 2027!" dark-red keycap tiles across the top row
  *   - German QWERTZ keyboard rows along the bottom (Q..P, A..L, Y..M) = drag-out letter palette
  *   - "Xmas 2026.app" (Shift key icon) placed left next to Y on the bottom row
