@@ -14,7 +14,7 @@ all: app icons
 
 app:
 	@mkdir -p "$(APP_BUNDLE)/Contents/MacOS" "$(APP_BUNDLE)/Contents/Resources"
-	clang -O2 -Wall -Wextra -fno-objc-arc -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 main.m -o "$(APP_BUNDLE)/Contents/MacOS/Xmas2026" -framework Cocoa
+	clang -O2 -Wall -Wextra -fno-objc-arc -arch arm64 -arch x86_64 -mmacosx-version-min=10.13 main.m -o "$(APP_BUNDLE)/Contents/MacOS/Xmas2026" -framework Cocoa
 	cp Info.plist "$(APP_BUNDLE)/Contents/Info.plist"
 	printf 'APPLDLET' > "$(APP_BUNDLE)/Contents/PkgInfo"
 

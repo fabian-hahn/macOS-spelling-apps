@@ -20,8 +20,14 @@
     NSButton *btn = [[NSButton alloc] initWithFrame:NSZeroRect];
     [btn setTitle:@"Ordner mit allen Buchstaben öffnen"];
     [btn setBezelStyle:NSBezelStylePush];
-    [btn setControlSize:NSControlSizeLarge];
-    [btn setFont:[NSFont systemFontOfSize:[NSFont systemFontSizeForControlSize:NSControlSizeLarge]]];
+    /* Large buttons exist from macOS 11; older Macs (10.13+, e.g. Mojave on Intel) get a regular one with a larger font */
+    if (@available(macOS 11.0, *)) {
+        [btn setControlSize:NSControlSizeLarge];
+        [btn setFont:[NSFont systemFontOfSize:[NSFont systemFontSizeForControlSize:NSControlSizeLarge]]];
+    } else {
+        [btn setControlSize:NSControlSizeRegular];
+        [btn setFont:[NSFont systemFontOfSize:15]];
+    }
     [btn sizeToFit];
     NSRect bf = [btn frame];
     bf.size.width += 24;
